@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My 2027 hopes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../assets/yib.css">
+<link rel="stylesheet" href="../assets/yib2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
+<style>
+body{margin:0;background:#FAF7F0}
+a{color:#2445FF}a:hover{color:#1530c0}
+input::placeholder{color:rgba(23,20,43,.38)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#FAF7F0;color:#17142B"><div style="position:absolute;left:16px;right:16px;top:18px;height:44px;display:flex;align-items:center;justify-content:space-between"><a href="NewYearHome.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#17142B"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:16px">My {{ yr }} hopes</span><span style="min-width:44px;display:flex;justify-content:flex-end"></span></div>
+<div style="position:absolute;left:0;right:0;top:76px;bottom:110px;overflow-y:auto;padding:0 22px 16px;display:flex;flex-direction:column;gap:14px">
+<sc-if value="{{ hasWord }}" hint-placeholder-val="{{ true }}"><div style="background:#fff;border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;color:#4A4560">My word</span><span style="font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.02em;font-size:40px;font-weight:900;line-height:1;color:#2445FF">{{ word }}</span><sc-if value="{{ hasWhy }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;font-size:20px;line-height:1.25">{{ ww }}</span></sc-if></div></sc-if>
+<sc-if value="{{ has }}" hint-placeholder-val="{{ true }}"><div style="font-family:'Archivo',sans-serif;font-size:14px;color:#4A4560">{{ count }}</div><div style="background:#fff;border-radius:24px;padding:4px 16px"><sc-for list="{{ list }}" as="h" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid rgba(23,20,43,.08)"><span style="display:flex;align-items:center;gap:8px;font-family:'Archivo',sans-serif;font-weight:700;font-size:14px"><span style="width:10px;height:10px;border-radius:50%;background:{{ h.c }}"></span>{{ h.n }}</span><span style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;font-size:21px;line-height:1.2">{{ h.h }}</span></div></sc-for></div></sc-if>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div style="font-family:'Archivo',sans-serif;font-size:16px;line-height:1.4">No hopes planted yet. Plant one for any petal, any time.</div></sc-if>
+<sc-if value="{{ letter }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:12px;background:#FFF2F7;border-radius:20px;padding:14px 16px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#FF4FB0;flex:none"></span><span style="font-family:'Archivo',sans-serif;font-size:15px;line-height:1.4">Your letter is sealed. It opens with your next recap.</span></div></sc-if>
+</div>
+<div style="position:absolute;left:24px;right:24px;bottom:30px"><a href="PlantHopes.dc.html" class="yb-btn" style="display:block;text-align:center;background:#17142B;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;padding:18px;border-radius:999px;text-decoration:none;">Edit my hopes</a></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals(){const G=(typeof YIB!=='undefined'&&YIB&&YIB.live)?YIB:null;const PA=[{"k": "love", "n": "Love", "c": "#FF4FB0", "sug": ["More time with the people I love", "Phones down at dinner", "Say it more often"]}, {"k": "family", "n": "Family", "c": "#FF9A3C", "sug": ["Monthly dinner with Ah Ma", "Call home every Sunday", "Plan a family trip"]}, {"k": "friends", "n": "Friends", "c": "#4CC2FF", "sug": ["Host one supper a month", "Visit Jas in Melbourne", "Reply faster, love harder"]}, {"k": "health", "n": "Health", "c": "#FF7A66", "sug": ["Swim once a week", "Sleep by 12", "Run a 10k, slowly"]}, {"k": "work", "n": "Work & study", "c": "#2445FF", "sug": ["Find work that fits me", "Learn one new skill", "Leave on time on Fridays"]}, {"k": "money", "n": "Money", "c": "#FFE14D", "sug": ["Feel calmer about money", "Start an emergency fund", "Spend on what matters"]}, {"k": "growth", "n": "Personal growth", "c": "#18B26B", "sug": ["Read 12 books", "Say no without guilt", "Start therapy"]}, {"k": "fun", "n": "Fun & leisure", "c": "#B69CFF", "sug": ["Try a pottery class", "One new hobby", "More beach days"]}, {"k": "makan", "n": "Food", "c": "#FF9A3C", "sug": ["Cook one new dish a month", "Try every hawker in Tiong Bahru", "Bake bread"]}];const HS={"love": "A weekend away, just us", "family": "Monthly dinner with Ah Ma", "health": "Swim once a week", "work": "Lead one project I\u2019m proud of", "money": "Save for Japan", "fun": "Try a pottery class"};const A=(G&&G.petals&&G.petals.length)?G.petals:PA;const HP=G?(G.hopes||{}):HS;const w=G?(G.word||''):'rest';const ww=G?(G.wordWhy||''):'2026 was a sprint. I want a year that feels like a long walk.';const L=A.filter(a=>(HP[a.k]||'').trim()).map(a=>({n:a.n,c:a.c,h:HP[a.k]}));const yr=G?(G.year||2027):2027;return {yr:String(yr),word:w,hasWord:!!w,ww:ww,hasWhy:!!ww,list:L,has:L.length>0,none:!L.length&&!w,letter:G?!!(G.letter||'').trim():true,count:L.length+' of '+A.length+' petals have a hope'};}
+}
+</script>
+</body>
+</html>

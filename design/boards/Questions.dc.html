@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your year type (bonus)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../assets/yib.css">
+<link rel="stylesheet" href="../assets/yib2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
+<style>
+body{margin:0;background:#FAF7F0}
+a{color:#2445FF}a:hover{color:#1530c0}
+input::placeholder{color:rgba(23,20,43,.38)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#FAF7F0;color:#17142B"><div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:360px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)"><div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;background:#F1F6FF">
+<div class="yb-blob yb-drift" style="width:85%;height:58%;left:-22%;top:-10%;background:#9EC5FF;filter:blur(55px);opacity:.9"></div>
+<div class="yb-blob yb-drift2" style="width:72%;height:55%;right:-26%;top:14%;background:#CBB9FF;filter:blur(55px);opacity:.85"></div>
+<div class="yb-blob yb-drift" style="width:90%;height:50%;left:-8%;bottom:-18%;background:#B4F0DD;filter:blur(55px);opacity:.85"></div>
+<div class="yb-blob yb-drift2" style="width:50%;height:40%;left:28%;top:36%;background:#FFD3E8;filter:blur(44px);opacity:.75"></div>
+<div class="yb-morph" style="width:46%;height:30%;left:8%;top:30%;background:#E3F3FF;opacity:.45;filter:blur(16px)"></div>
+<div class="yb-morph" style="width:38%;height:26%;right:6%;bottom:22%;background:#FFFFFF;opacity:.4;filter:blur(13px);animation-delay:-5s"></div>
+<div class="yb-iri" style="background:conic-gradient(rgba(190,220,255,.75),rgba(225,210,255,.75),rgba(200,255,235,.75),rgba(255,220,240,.75),rgba(190,220,255,.75))"></div>
+<div class="yb-pearl" style="width:60%;height:40%;left:20%;top:8%"></div>
+<div class="yb-grain"></div></div><svg viewBox="0 0 20 30" aria-hidden="true" class="yb-petal" style="left:16%;width:14px;height:21px;animation-delay:-5.4s;animation-duration:12.5s"><path d="M10 29Q-4.6 13.6 10 1Q24.6 13.6 10 29z" fill="#FFFFFF" opacity=".8"></path><path d="M10 4V26" stroke="#fff" stroke-width="1" opacity=".6"></path></svg><svg viewBox="0 0 20 30" aria-hidden="true" class="yb-petal" style="left:56%;width:17px;height:25px;animation-delay:-11.0s;animation-duration:15.9s"><path d="M10 29Q-4.6 13.6 10 1Q24.6 13.6 10 29z" fill="#CBB9FF" opacity=".8"></path><path d="M10 4V26" stroke="#fff" stroke-width="1" opacity=".6"></path></svg><svg viewBox="0 0 20 30" aria-hidden="true" class="yb-petal" style="left:60%;width:10px;height:15px;animation-delay:-2.4s;animation-duration:13.2s"><path d="M10 29Q-4.6 13.6 10 1Q24.6 13.6 10 29z" fill="#B4F0DD" opacity=".8"></path><path d="M10 4V26" stroke="#fff" stroke-width="1" opacity=".6"></path></svg><svg viewBox="0 0 20 30" aria-hidden="true" class="yb-petal" style="left:-4%;width:11px;height:16px;animation-delay:-4.8s;animation-duration:13.5s"><path d="M10 29Q-4.6 13.6 10 1Q24.6 13.6 10 29z" fill="#FFFFFF" opacity=".8"></path><path d="M10 4V26" stroke="#fff" stroke-width="1" opacity=".6"></path></svg><svg viewBox="0 0 20 30" aria-hidden="true" class="yb-petal" style="left:13%;width:13px;height:19px;animation-delay:-10.3s;animation-duration:11.4s"><path d="M10 29Q-4.6 13.6 10 1Q24.6 13.6 10 29z" fill="#CBB9FF" opacity=".8"></path><path d="M10 4V26" stroke="#fff" stroke-width="1" opacity=".6"></path></svg></div>
+<div style="position:absolute;left:16px;right:16px;top:18px;height:44px;display:flex;align-items:center;justify-content:space-between;z-index:2"><a href="DecWheel.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="#17142B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:14px;color:#5C5670">Bonus · just for fun</span><a href="DecPrompts.dc.html" style="font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;color:#17142B;text-decoration:none;min-width:44px;text-align:right">Skip</a></div><sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:20px;right:20px;top:96px;bottom:24px;display:flex;flex-direction:column;gap:18px">
+<div class="yb-rise" style="display:flex;flex-direction:column;gap:8px;padding:0 4px"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.02em;font-weight:900;font-size:30px;line-height:1.05">{{ q.q }}</h1><p style="margin:0;font-family:'Archivo',sans-serif;font-size:17px;line-height:24px">{{ q.h }}</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{ opts }}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:54px;padding:6px 16px 6px 10px;border-radius:20px;background:{{ o.bg }};outline:{{ o.ring }};outline-offset:-2px;box-shadow:0 1px 0 rgba(23,20,43,.06);transform:{{ o.tf }};transition:transform .25s cubic-bezier(.3,1.6,.5,1)"><svg viewBox="0 0 64 64" aria-hidden="true" style="width:40px;height:40px;flex:none;overflow:visible"><path d="{{ o.shape }}" fill="{{ o.col }}" stroke="#fff" stroke-width="3"></path><g transform="translate(18.4 18.4) scale(1.13)" fill="none" stroke="{{ o.fg }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ o.icon }}"></path></g></svg><span style="flex:1;font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;line-height:23px;color:#17142B">{{ o.n }}</span></button></sc-for></div></div></sc-if><sc-if value="{{ isReveal }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;right:0;top:96px;display:flex;justify-content:center"><div class="yb-pop"><svg viewBox="0 0 64 64" aria-hidden="true" class="yb-stk" style="width:140px;height:140px;overflow:visible;transform:rotate(0deg)"><path d="M32 5c2 0 3 1 4 3l22 42c2 4 0 7-4 7H10c-4 0-6-3-4-7L28 8c1-2 2-3 4-3z" fill="#B69CFF" stroke="#fff" stroke-width="3" stroke-linejoin="round"></path><g transform="translate(18.4 18.4) scale(1.13)" fill="none" stroke="#17142B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 5 3 7 8 9-5 2-7 4-8 9-1-5-3-7-8-9 5-2 7-4 8-9z"></path></g></svg></div></div>
+<div style="position:absolute;left:24px;right:24px;top:270px;display:flex;flex-direction:column;gap:10px">
+<div class="yb-rise" style="font-family:'Archivo',sans-serif;font-weight:700;font-size:16px">Your 2026 year type</div>
+<h1 class="yb-rise2" style="margin:0;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.02em;font-weight:900;font-size:36px;line-height:1">{{ typeName }}</h1>
+<p class="yb-rise2" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;font-size:26px;line-height:1.15">{{ typeLine }}</p>
+<div class="yb-rise3" style="font-family:'Archivo',sans-serif;font-size:15px;line-height:1.4;color:#5C5670">Not a label, just a lens. It can change every year.</div></div>
+<div style="position:absolute;left:20px;right:20px;bottom:30px;display:flex;flex-direction:column;gap:6px;align-items:center">
+<a href="DecPrompts.dc.html" class="yb-btn" style="align-self:stretch;text-align:center;background:#17142B;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;padding:18px;border-radius:999px;text-decoration:none">Add to my recap</a>
+<button type="button" onClick="{{ restart }}" style="all:unset;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;padding:10px">Pick again</button></div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals(){
+const s=this.state||{};const Q=[{"k": "good", "q": "2026 was mostly about\u2026", "h": "One tap. It names your year type for the recap.", "o": [{"v": "achieve", "n": "Getting things done", "shape": "M32 6a13 13 0 0 1 13 13 13 13 0 0 1 0 26 13 13 0 0 1-26 0 13 13 0 0 1 0-26A13 13 0 0 1 32 6z", "icon": "M12 20v-8M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2.5-5 6-5 0 3-2.5 5-6 5z", "col": "#18B26B", "fg": "#fff"}, {"v": "people", "n": "Being close to my people", "shape": "M32 4c15 0 27 10 27 25S48 61 31 60 4 50 5 34 17 4 32 4z", "icon": "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", "col": "#FF4FB0", "fg": "#17142B"}, {"v": "peace", "n": "Finding some peace", "shape": "M56 40A25 25 0 1 1 25 7a19 19 0 0 0 31 33z", "icon": "M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z", "col": "#B69CFF", "fg": "#17142B"}, {"v": "adventure", "n": "Adventures and new places", "shape": "M32 4c15 0 27 10 27 25S48 61 31 60 4 50 5 34 17 4 32 4z", "icon": "M3 13l18-7-6 15-3-6zM12 15l3-3", "col": "#4CC2FF", "fg": "#17142B"}, {"v": "flow", "n": "Taking things as they come", "shape": "M32 5c2 0 3 1 4 3l22 42c2 4 0 7-4 7H10c-4 0-6-3-4-7L28 8c1-2 2-3 4-3z", "icon": "M12 3c1 5 3 7 8 9-5 2-7 4-8 9-1-5-3-7-8-9 5-2 7-4 8-9z", "col": "#B69CFF", "fg": "#17142B"}]}];const T={"achieve": ["The Achiever", "You measure a good year in things made real."], "people": ["The Heart Keeper", "Your year is counted in people, not plans."], "peace": ["The Gardener", "You grow best when life has room to breathe."], "adventure": ["The Wanderer", "You collect your year in places and firsts."], "flow": ["The Free Spirit", "You let the year unfold, and find beauty in the unfinished."]};const st=s.st||0;const a=s.a||{};const q=Q[0];const cur=a[q.k]||null;
+const pick=(v)=>{this.setState({a:Object.assign({},a,{[q.k]:v})});setTimeout(()=>this.setState({st:1}),300);};
+const on=(v)=>cur===v;const ty=T[a.good||'flow'];
+return {asking:st===0,isReveal:st===1,q:q,
+opts:q.o.map(o=>({...o,on:on(o.v),bg:on(o.v)?'#FFFFFF':'rgba(255,255,255,.82)',ring:on(o.v)?'2.5px solid #17142B':'0px solid transparent',tf:on(o.v)?'scale(1.02)':'none',pick:()=>pick(o.v)})),
+restart:()=>this.setState({st:0}),typeName:ty[0],typeLine:ty[1]};
+}
+}
+</script>
+</body>
+</html>

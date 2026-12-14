@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>December, a few questions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../assets/yib.css">
+<link rel="stylesheet" href="../assets/yib2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
+<style>
+body{margin:0;background:#FAF7F0}
+a{color:#2445FF}a:hover{color:#1530c0}
+input::placeholder{color:rgba(23,20,43,.38)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#F4F6FC;color:#17142B"><div style="position:absolute;left:0;right:0;top:0;height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)"><div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;background:#F1F6FF">
+<div class="yb-blob yb-drift" style="width:85%;height:58%;left:-22%;top:-10%;background:#9EC5FF;filter:blur(50px);opacity:.9"></div>
+<div class="yb-blob yb-drift2" style="width:72%;height:55%;right:-26%;top:14%;background:#CBB9FF;filter:blur(50px);opacity:.85"></div>
+<div class="yb-blob yb-drift" style="width:90%;height:50%;left:-8%;bottom:-18%;background:#B4F0DD;filter:blur(50px);opacity:.85"></div>
+<div class="yb-blob yb-drift2" style="width:50%;height:40%;left:28%;top:36%;background:#FFD3E8;filter:blur(40px);opacity:.75"></div>
+<div class="yb-morph" style="width:46%;height:30%;left:8%;top:30%;background:#E3F3FF;opacity:.45;filter:blur(15px)"></div>
+<div class="yb-morph" style="width:38%;height:26%;right:6%;bottom:22%;background:#FFFFFF;opacity:.4;filter:blur(12px);animation-delay:-5s"></div>
+<div class="yb-iri" style="background:conic-gradient(rgba(190,220,255,.75),rgba(225,210,255,.75),rgba(200,255,235,.75),rgba(255,220,240,.75),rgba(190,220,255,.75))"></div>
+<div class="yb-pearl" style="width:60%;height:40%;left:20%;top:8%"></div>
+<div class="yb-grain"></div></div></div>
+<div style="position:absolute;left:16px;right:16px;top:18px;height:44px;display:flex;align-items:center;justify-content:space-between"><a href="WheelReflect.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#17142B"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:16px"><span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:14px;color:#4A4560">Wrap 2026 · 4 of 4</span></span><span style="min-width:44px;display:flex;justify-content:flex-end"><a href="RecapA.dc.html" style="font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;color:#17142B;text-decoration:none">Skip</a></span></div>
+<div style="position:absolute;left:24px;right:24px;top:82px;display:flex;flex-direction:column;gap:8px"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.02em;font-size:30px;line-height:1.05;font-weight:900">A few<br>questions</h1><div style="font-family:'Archivo',sans-serif;font-size:16px;line-height:1.4;color:#17142B">All optional. Answer one, all or none.</div></div>
+
+<div style="position:absolute;left:0;right:0;top:204px;bottom:104px;overflow-y:auto;padding:0 20px 16px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ qs }}" as="q" hint-placeholder-count="4"><label style="background:#fff;border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;line-height:1.25">{{ q.q }}</span><textarea rows="2" value="{{ q.v }}" onChange="{{ q.t }}" placeholder="{{ q.ph }}" style="all:unset;box-sizing:border-box;width:100%;min-height:56px;font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;font-size:21px;line-height:1.3;color:#17142B;resize:none"></textarea></label></sc-for>
+<div style="font-family:'Archivo',sans-serif;font-size:15px;line-height:1.4;color:#4A4560;padding:2px 6px">If this year feels heavy, talking helps. Samaritans of Singapore: call 1767, any time.</div>
+</div>
+<div style="position:absolute;left:24px;right:24px;bottom:30px"><a href="RecapA.dc.html" class="yb-btn" style="display:block;text-align:center;background:#17142B;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;padding:18px;border-radius:999px;text-decoration:none;">Play my recap</a></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals(){const s=this.state||{};const G=(typeof YIB!=='undefined'&&YIB&&YIB.live)?YIB:null;const Q=[["proud", "What are you proud of?", "A line is enough"], ["hard", "What was hard?", "Only if you want to. It stays on this phone."], ["who", "Who made your year better?", "A name, or a few"], ["book", "If 2026 were a book, its title would be\u2026", "The Year I\u2026"]];const a=s.a||(G?(G.prompts||{}):{proud:'Saying no to the wrong project, and yes to the right one.'});return {qs:Q.map(([k,q,ph])=>({q:q,ph:ph,v:a[k]||'',t:(e)=>{const n=Object.assign({},a,{[k]:e.target.value});if(G)G.prompts=n;this.setState({a:n});}}))};}
+}
+</script>
+</body>
+</html>

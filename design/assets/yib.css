@@ -1,0 +1,32 @@
+@keyframes yb-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes yb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes yb-drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(8%,-6%) scale(1.12)}66%{transform:translate(-6%,6%) scale(.94)}}
+@keyframes yb-pop{0%{transform:scale(.3) rotate(-8deg);opacity:0}60%{transform:scale(1.14) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes yb-spark{0%{transform:scale(0) rotate(0);opacity:1}70%{opacity:1}100%{transform:scale(1.5) rotate(120deg);opacity:0}}
+@keyframes yb-bloom{0%{filter:blur(22px);opacity:0;transform:scale(.8)}100%{filter:blur(0);opacity:1;transform:scale(1)}}
+@keyframes yb-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes yb-spin{to{transform:rotate(360deg)}}
+@keyframes yb-breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+@keyframes yb-wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.yb-sway{animation:yb-sway 5s ease-in-out infinite;transform-origin:50% 100%}
+.yb-float{animation:yb-float 6s ease-in-out infinite}
+.yb-drift{animation:yb-drift 16s ease-in-out infinite}
+.yb-drift2{animation:yb-drift 21s ease-in-out infinite reverse}
+.yb-pop{animation:yb-pop .55s cubic-bezier(.3,1.6,.5,1) both}
+.yb-spark{animation:yb-spark .8s ease-out both}
+.yb-bloom{animation:yb-bloom 1.6s cubic-bezier(.2,.8,.2,1) both}
+.yb-rise{animation:yb-rise .9s cubic-bezier(.2,.8,.2,1) both}
+.yb-rise2{animation:yb-rise .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.yb-rise3{animation:yb-rise .9s .5s cubic-bezier(.2,.8,.2,1) both}
+.yb-spin{animation:yb-spin 40s linear infinite}
+.yb-breathe{animation:yb-breathe 5s ease-in-out infinite}
+.yb-wiggle{animation:yb-wiggle 3.5s ease-in-out infinite}
+.yb-grain{position:absolute;inset:0;pointer-events:none;background-image:url(/_blob/ade263e337933d99d9ff94758daa9ee3);background-size:240px;mix-blend-mode:overlay;opacity:.7}
+.yb-fl{transform-box:fill-box;transform-origin:50% 100%;animation:yb-sway 4.5s ease-in-out infinite}
+.yb-fl:nth-of-type(2n){animation-duration:5.5s;animation-direction:reverse}
+.yb-blob{position:absolute;border-radius:50%;filter:blur(38px)}
+.yb-stk{filter:drop-shadow(0 2px 0 rgba(23,20,43,.18));transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.yb-stk:hover{transform:scale(1.08) rotate(-4deg)}
+.yb-btn{transition:transform .12s,box-shadow .12s}
+.yb-btn:active{transform:translate(1px,2px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}

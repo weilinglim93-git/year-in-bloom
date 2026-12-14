@@ -1,0 +1,17 @@
+#!/bin/bash
+# Regenerates the boards changed in the 15 Dec review into ./stage/project.
+# Each generator writes every board it knows to ./out/project; only the boards it owns are kept.
+# copypass.py is a one-time string pass over freshly generated boards (it is not idempotent).
+set -e
+cd "$(dirname "$0")"
+rm -rf stage/project && mkdir -p stage && cp -r ../../design/boards stage/project
+run(){ g=$1; shift; python3 $g.py >/dev/null; for b in "$@"; do cp out/project/$b.dc.html stage/project/; done; }
+run wol WheelIntro DecWheel DecWheelNew DecWheelHopes WheelCheckIn WheelReflect Wheel WheelEmpty WheelPetal
+run petals Petals DecPetals PetalReveal WheelAreas
+run plant PlantHopes PlantIntro DecAhead
+run seededit SeedEdit
+run review DecWords DecMomentsNew DecPrompts MyHopes Nudges Backup
+run recap RecapA
+python3 copypass.py stage/project
+python3 canvasadd.py stage/project
+echo "Boards in tools/generators/stage/project"
