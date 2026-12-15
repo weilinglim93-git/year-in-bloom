@@ -18,7 +18,7 @@ def wr(b, s): open(P + b + '.dc.html', 'w', encoding='utf-8').write(s)
 for b in HOMES:
     s = rd(b)
     if s is None: continue
-    s = s.replace('>A few words…</span>', '>' + ROT + '</span>', 1)
+    if 'yb-cue-rot"' not in s: s = s.replace('>A few words…</span>', '>' + ROT + '</span>', 1)
     if '/*yb-cue*/' not in s: s = s.replace('</style>', CSS + '</style>', 1)
     wr(b, s)
 HINT = {

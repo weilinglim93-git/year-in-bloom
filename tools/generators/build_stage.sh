@@ -46,6 +46,7 @@ python3 promptpass.py /root/stage/project
 python3 seedcue.py /root/stage/project
 python3 seasonpass.py /root/stage/project
 (cd "$(dirname "$0")" && python3 markpass.py /root/stage/project)
+python3 firstmin.py /root/stage/project
 python3 readpass.py /root/stage/project
 python3 noscrollbar.py /root/stage/project
 python3 canvasadd.py /root/stage/project
