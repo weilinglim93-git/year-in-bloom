@@ -133,7 +133,7 @@ function src(name,s){let t=s;
   if(G&&!ff&&name==='Backup')t=t.replace(/Last saved 2 Dec[^<]*/,'Not saved yet');
   if(G&&!ff&&G.wrapped&&name==='DecHomeNew')t=t.split('A single word is enough. Or wrap 2026 from what you remember.').join('A single word is enough. Today, yesterday or months ago.');
   if(G&&!ff&&name==='CaptureA'&&G.petals.length){t=t.replace(/const C=\[\{.*?\}\];/s,'const C='+JSON.stringify(G.petals.map(p=>({k:p.k,n:p.n,col:p.c,tint:p.c+'33',fg:'#17142B'})))+';')}
-  if(uname&&!/^Name/.test(name)){t=t.replace(/\bJun\b/g,uname).replace(/(font-weight:800;font-size:\d+px;[^"]*">)J</g,'$1'+uname[0].toUpperCase()+'<')}
+  if(uname&&!/^Name/.test(name)){t=t.replace(/\bJun\b/g,uname[0].toUpperCase()+uname.slice(1)).replace(/(font-weight:800;font-size:\d+px;[^"]*">)J</g,'$1'+uname[0].toUpperCase()+'<')}
   if(person.shift&&!(person.noShift||[]).includes(name))t=shiftYears(t);
   for(const [a,b] of ((person.sub||{})[name]||[]))t=t.split(a).join(b);
   return t}
@@ -212,13 +212,13 @@ function inject(){
   if(!HOMES.includes(cur)&&!/^Seeds/.test(cur)&&cur!=='RecapShare')return;
   const live=G&&!ff;
   if(HOMES.includes(cur)&&G){
-    scr.querySelectorAll('[data-yb=hopes],[data-yb=nudge]').forEach(x=>x.remove());
+    scr.querySelectorAll('[data-yb=hopes],[data-yb=nudge]:not([data-yb-keep])').forEach(x=>x.remove());const keep=scr.querySelector('[data-yb-keep]');if(keep&&(!live||G.nudge||G.nudgeOff))keep.remove();
     const cards=[];
     if(hopesN()||G.word)cards.push(`<a data-yb="hopes" href="MyHopes.dc.html" style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:8px 14px 8px 10px;text-decoration:none;color:#17142B">${PETAL}<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:16px">My ${G.year} hopes</span><span style="font-family:'Archivo',sans-serif;font-size:14px;color:#4A4560">${hopesSub()}</span></span><span style="color:#4A4560">${CHEV}</span></a>`);
-    if(live&&!G.nudge&&!G.nudgeOff)cards.push(`<div data-yb="nudge" style="background:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:16px">Want a gentle nudge?</span><span style="font-family:'Archivo',sans-serif;font-size:14px;line-height:1.35;color:#4A4560">Monthly for seeds, and once in June for your Wheel of Life.</span></span><span style="flex:none;display:flex;flex-direction:column;align-items:center;gap:4px"><a href="Nudges.dc.html" style="background:#2445FF;color:#fff;border-radius:999px;padding:9px 14px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;text-decoration:none">Nudge me</a><a href="#" data-yb="nudge-off" style="font-family:'Archivo',sans-serif;font-weight:600;font-size:14px;color:#2445FF;text-decoration:none;padding:2px 6px">Not now</a></span></div>`);
+    if(live&&!G.nudge&&!G.nudgeOff&&!scr.querySelector('[data-yb-keep]'))cards.push(`<div data-yb="nudge" style="background:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:16px">Want a gentle nudge?</span><span style="font-family:'Archivo',sans-serif;font-size:14px;line-height:1.35;color:#4A4560">Monthly for seeds, and once in June for your Wheel of Life.</span></span><span style="flex:none;display:flex;flex-direction:column;align-items:center;gap:4px"><a href="Nudges.dc.html" style="background:#2445FF;color:#fff;border-radius:999px;padding:9px 14px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;text-decoration:none">Nudge me</a><a href="#" data-yb="nudge-off" style="font-family:'Archivo',sans-serif;font-weight:600;font-size:14px;color:#2445FF;text-decoration:none;padding:2px 6px">Not now</a></span></div>`);
     if(cards.length){const box=document.createElement('div');box.style.cssText='display:flex;flex-direction:column;gap:10px';box.innerHTML=cards.join('');
       const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026)$/.test(x.textContent.trim()));
-      if(h)h.parentElement.before(box);else{const p=[...scr.querySelectorAll('p')].find(x=>/^New here\?/.test(x.textContent.trim()));if(p)p.after(box)}}
+      const sl=scr.querySelector('[data-yb-slot]');if(h)h.parentElement.before(box);else if(sl)sl.after(box);else{const p=[...scr.querySelectorAll('p')].find(x=>/^New here\?/.test(x.textContent.trim()));if(p)p.after(box)}}
   }
   if(cur==='RecapShare'&&viaShare){[...scr.querySelectorAll('*')].filter(x=>x.childElementCount<3&&/Saved to your photos/.test(x.textContent)&&x.textContent.trim().length<30).forEach(x=>x.style.visibility='hidden')}
   if(HOMES.includes(cur)){const inp=scr.querySelector('input[type=text],input:not([type])');if(inp){if(draft&&!inp.value){inp.value=draft;inp.dispatchEvent(new Event('input',{bubbles:true}))}}}
@@ -276,7 +276,7 @@ function draw(){
 document.getElementById('who').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(PEOPLE[+b.dataset.i])});
 document.getElementById('back').addEventListener('click',()=>{if(hist.length)go(hist.pop(),false)});
 document.getElementById('restart').addEventListener('click',()=>pick(person));
-document.getElementById('june').addEventListener('click',()=>{go('HomeJune',true)});
+document.getElementById('june').addEventListener('click',()=>{G.juneOpen=true;G.juneAt=JSON.stringify(G.scores||{});go('HomeJune',true)});
 document.getElementById('ff').addEventListener('click',()=>{ff=!ff;hist=[];cur=null;mine=[];ctx='year';sampleView=false;G=ff?sampleG():newG();go(ff?'HomeC':person.start,false);draw()});
 const scr=document.getElementById('screen'),pw=document.getElementById('pw');
 function fit(){const avail=Math.min(window.innerHeight-90,pw.parentElement.clientWidth*844/390-40);const k=Math.max(.5,Math.min(1,avail/844));host.style.transform=`scale(${k})`;scr.style.width=390*k+'px';scr.style.height=844*k+'px'}

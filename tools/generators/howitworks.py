@@ -5,7 +5,7 @@ D = sys.argv[1]
 A = "font-family:'Archivo',sans-serif"
 PET = 'M12 3c4 3 6 7 4.5 11S12 21 12 21s-3-3-4.5-7S8 6 12 3z'
 ROWS = [('#FF4FB0', 'Seed', 'A moment you save. A few words is enough.'),
-        ('#18B26B', 'Plant', 'Saving a seed. Any day you like, no streaks.'),
+        ('#18B26B', 'Plant', 'Saving a seed. Any day you like, no stress.'),
         ('#FF9A3C', 'Petal', 'One part of your life, like Family or Health.'),
         ('#2445FF', 'Wheel of Life', 'All your petals together. You score each one in December, and in June if you like.'),
         ('#B69CFF', 'Hope', 'What you wish for a petal next year. Sealed till your wrap.'),
