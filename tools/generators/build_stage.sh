@@ -14,5 +14,6 @@ run review DecWords DecMomentsNew DecPrompts MyHopes Nudges Backup
 run recap RecapA
 python3 copypass.py stage/project
 python3 backpass.py stage/project
+python3 lastpass.py stage/project
 python3 canvasadd.py stage/project
 echo "Boards in tools/generators/stage/project"
