@@ -59,16 +59,16 @@ def markup(bonus):
     out.append('<sc-if value="{{ hasSeeds }}" hint-placeholder-val="{{ true }}">'
                '<sc-if value="{{ peek2 }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;left:24px;right:24px;top:534px;height:128px;border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(23,20,43,.06);transform:rotate(1.5deg);opacity:.7"></div></sc-if>'
                '<sc-if value="{{ peek1 }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;left:22px;right:22px;top:531px;height:128px;border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(23,20,43,.06);transform:rotate(-2deg);opacity:.85"></div></sc-if>'
-               f'<button type="button" onClick="{{{{ nextSeed }}}}" style="all:unset;cursor:pointer;position:absolute;left:20px;right:20px;top:528px;height:128px;box-sizing:border-box;border-radius:20px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 14px rgba(23,20,43,.06)">'
+               f'<div role="button" tabindex="0" onClick="{{{{ nextSeed }}}}" style="cursor:pointer;position:absolute;left:20px;right:20px;top:528px;height:128px;box-sizing:border-box;border-radius:20px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 14px rgba(23,20,43,.06)">'
                f'<sc-if value="{{{{ seedHasM }}}}" hint-placeholder-val="{{{{ false }}}}"><span style="{A};font-weight:600;font-size:12px;color:rgba(23,20,43,.5)">{{{{ seedM }}}}</span></sc-if>'
-               f'<span style="{A};font-size:{{{{ seedFs }}}};line-height:{{{{ seedLh }}}};color:#17142B;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:{{{{ seedClamp }}}};overflow:hidden">{{{{ seedT }}}}</span></button></sc-if>'
-               f'<sc-if value="{{{{ noSeeds }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="position:absolute;left:20px;right:20px;top:528px;height:128px;box-sizing:border-box;border-radius:20px;border:1.5px dashed rgba(23,20,43,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center">'
-               '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3c4 3 6 7 4.5 11S12 21 12 21s-3-3-4.5-7S8 6 12 3z" fill="#B69CFF" stroke="#17142B" stroke-width="1.4"></path></svg>'
-               f'<span style="{S};font-size:18px;line-height:1.25;color:#3C3752">No {{{{ name }}}} seeds yet. Go with your gut.</span></div></sc-if>')
+               f'<div style="{A};font-size:{{{{ seedFs }}}};line-height:{{{{ seedLh }}}};color:#17142B;max-height:{{{{ seedMax }}}};overflow:hidden">{{{{ seedT }}}}</div></div></sc-if>'
+               f'<sc-if value="{{{{ noSeeds }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="position:absolute;left:20px;right:20px;top:528px;height:128px;box-sizing:border-box;border-radius:20px;background:{{{{ jogBg }}}};display:flex;gap:12px;align-items:flex-start;padding:16px">'
+               '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 3c4 3 6 7 4.5 11S12 21 12 21s-3-3-4.5-7S8 6 12 3z" fill="{{ col }}" stroke="#17142B" stroke-width="1.4"></path></svg>'
+               f'<div style="display:flex;flex-direction:column;gap:6px"><span style="{A};font-weight:600;font-size:12px;color:rgba(23,20,43,.55)">No {{{{ name }}}} seeds yet. A thought to start:</span><span style="{S};font-size:20px;line-height:1.25;color:#17142B">{{{{ jog }}}}</span></div></div></sc-if>')
     # decide later + primary
-    LATER = f'style="all:unset;cursor:pointer;display:block;text-align:center;{A};font-weight:600;font-size:15px;color:rgba(23,20,43,.6);text-decoration:none;padding:12px 0"'
+    LATER = f'style="all:unset;cursor:pointer;display:block;text-align:right;{A};font-weight:600;font-size:15px;color:rgba(23,20,43,.6);text-decoration:none;padding:12px 0"'
     BTN = f"display:block;box-sizing:border-box;width:100%;text-align:center;{A};font-weight:700;font-size:17px;padding:18px;border-radius:999px;text-decoration:none;"
-    out.append('<div style="position:absolute;left:24px;right:24px;top:668px;display:flex;justify-content:center">'
+    out.append('<div style="position:absolute;left:24px;right:24px;top:668px;display:flex;justify-content:space-between;align-items:center">'f'<sc-if value="{{{{ notFirst }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" onClick="{{{{ prev }}}}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:4px;{A};font-weight:600;font-size:15px;color:#17142B;padding:12px 0"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>{{{{ prevName }}}}</button></sc-if>'f'<sc-if value="{{{{ firstP }}}}" hint-placeholder-val="{{{{ true }}}}"><span></span></sc-if>'
                f'<sc-if value="{{{{ notLast }}}}" hint-placeholder-val="{{{{ true }}}}"><button type="button" onClick="{{{{ next }}}}" {LATER}>Decide later</button></sc-if>'
                f'<sc-if value="{{{{ last }}}}" hint-placeholder-val="{{{{ false }}}}"><a href="WheelReflect.dc.html" {LATER}>Decide later</a></sc-if></div>'
                '<div style="position:absolute;left:24px;right:24px;bottom:30px">'
@@ -95,7 +95,8 @@ for k in range(1, 11):
 LOGIC = ("const DP=" + str(DISCS) + ";const ARC=(n)=>{const th=Math.PI*(180-20*(n-1))/180;return 'M" + str(CX - R) + " " + str(CY) + " A" + str(R) + " " + str(R) + " 0 0 1 '+(" + str(CX) + "+" + str(R) + "*Math.cos(th)).toFixed(1)+' '+(" + str(CY) + "-" + str(R) + "*Math.sin(th)).toFixed(1);};"
          "const SO=(G&&G.seeds)?G.seeds.filter(x=>x&&x.k===cur.k).map(x=>({t:x.t,m:x.m||''})):cur.s.map(t=>({t:t,m:''}));const SO3=SO.slice(0,3);"
          "const si=(s.si===undefined?0:s.si)%(SO3.length||1);const sd=SO3[si]||{t:'',m:''};const longS=sd.t.length>90;"
-         "const go=(j)=>{this.setState({i:j,ws:false,si:0});};")
+         "const go=(j)=>{this.setState({i:j,ws:false,si:0});};"
+         "const JOG={love:'Think of one moment this year when you felt close to someone.',family:'Think of one time with family this year that stayed with you.',friends:'Who did you laugh with most this year?',health:'How have your body and mind felt on most days lately?',work:'Think of one day at work or school this year that stood out.',money:'How does money feel day to day lately?',growth:'What is one thing you learnt about yourself this year?',fun:'When did you last lose track of time doing something you enjoy?',makan:'Which meal this year do you still think about?',home:'How does it feel to walk through your door lately?',rest:'When did you last feel truly rested?',travel:'Which trip or outing this year do you still think about?',pets:'What is a small moment with your pet you smiled at?',faith:'When did you feel most at peace this year?',creativity:'What did you make or try this year?',community:'When did you feel part of something bigger this year?',side:'What did you build or start this year?'};")
 RET = ("discs:DP.map((p,k)=>{const n=k+1;return {n:n,x:p[0]+'px',y:p[1]+'px',on:n===v,pick:()=>set(n),"
        "st:n===v?'background:#17142B;color:#FAF7F0;box-shadow:0 4px 12px rgba(23,20,43,.18);transform:scale(1.06)':(v&&n<v?'background:'+cur.c+'2E;color:#17142B;box-shadow:inset 0 0 0 1px rgba(23,20,43,.08)':'background:rgba(255,255,255,.75);color:#17142B;box-shadow:inset 0 0 0 1px rgba(23,20,43,.08)')};}),"
        "trackD:v?ARC(v):'',glow:cur.c,flowerCls:slow?'yb-fbreath':'',mini:PET(A,sc,i,false),"
@@ -104,7 +105,8 @@ RET = ("discs:DP.map((p,k)=>{const n=k+1;return {n:n,x:p[0]+'px',y:p[1]+'px',on:
        "hintShow:!v&&!slow,calmShow:!v&&slow,"
        "whyLabel:wl.length?('✓ '+wl.join(', ')):'Want to say why?',sheetOpen:!!s.ws&&v>0&&v<=4,openSheet:()=>this.setState({ws:true}),closeSheet:()=>this.setState({ws:false}),"
        "hasSeeds:SO3.length>0,noSeeds:SO3.length===0,manySeeds:SO3.length>1,peek1:SO3.length>1,peek2:SO3.length>2,seedPos:(si+1)+' of '+SO3.length,"
-       "nextSeed:()=>{if(SO3.length>1)this.setState({si:(si+1)%SO3.length});},seedT:sd.t,seedM:sd.m,seedHasM:!!sd.m,seedFs:longS?'14px':'16px',seedLh:longS?'18px':'24px',seedClamp:longS?'4':'3',"
+       "nextSeed:()=>{if(SO3.length>1)this.setState({si:(si+1)%SO3.length});},seedT:sd.t,seedM:sd.m,seedHasM:!!sd.m,seedFs:longS?'14px':'16px',seedLh:longS?'18px':'24px',seedMax:longS?'72px':'72px',"
+       "jog:(JOG[cur.k]||'Think of one moment this year in this part of life.'),jogBg:cur.c+'1F',notFirst:i>0,firstP:i===0,prevName:i>0?A[i-1].n:'',"
        "nextLabel:i<A.length-1?('Next: '+A[i+1].n):'See my shape',canNext:!!v&&i<A.length-1,lastHas:!!v&&i===A.length-1,bonusShow:done===A.length&&!slow,")
 for b in ('WheelCheckIn', 'DecWheel', 'DecWheelNew'):
     p = os.path.join(D, b + '.dc.html'); t = open(p).read()
@@ -115,5 +117,9 @@ for b in ('WheelCheckIn', 'DecWheel', 'DecWheelNew'):
     t = t[:a] + markup(bonus) + t[z:]
     i = t.index('</style>'); t = t[:i] + CSS + t[i:]
     t = one(t, "return {slowOn:slow,", LOGIC + "return {" + RET + "slowOn:slow,")
+    import re as _re
+    m = _re.search(r'<a href="[^"]+" aria-label="Back"[^>]*>.*?</a>', t[:t.index('data-yb-arch')], _re.S)
+    anc = m.group(0); sty = _re.search(r'style="([^"]*)"', anc).group(1); svg = anc[anc.index('<svg'):anc.rindex('</a>')]
+    t = t.replace(anc, '<sc-if value="{{ firstP }}" hint-placeholder-val="{{ true }}">' + anc + '</sc-if><sc-if value="{{ notFirst }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ prev }}" aria-label="Previous petal" style="all:unset;cursor:pointer;box-sizing:border-box;' + sty + '">' + svg + '</button></sc-if>', 1)
     t = one(t, "next:()=>this.setState({i:Math.min(A.length-1,i+1)})", "next:()=>this.setState({i:Math.min(A.length-1,i+1),ws:false,si:0})")
     open(p, 'w').write(t); print(b + ': the arch')
