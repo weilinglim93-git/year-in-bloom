@@ -25,6 +25,7 @@ python3 slowpass.py stage/project
 python3 shapekey.py stage/project
 python3 scorepass.py stage/project
 python3 archpass.py stage/project
+python3 whypass.py stage/project
 python3 noscrollbar.py stage/project
 python3 canvasadd.py stage/project
 echo "Boards in tools/generators/stage/project"
