@@ -42,7 +42,7 @@ else:
             'A short petal can mean a hard season, not a failing.</div></sc-if>')
     KEY = (KIND + '<div style="display:flex;flex-direction:column;align-items:center;gap:10px">'
            f'<button type="button" onClick="{{{{ toggleKey }}}}" aria-expanded="{{{{ keyOpen }}}}" style="all:unset;cursor:pointer;{A};font-weight:700;font-size:15px;color:#2445FF;padding:8px 12px">{{{{ keyLabel }}}}</button>'
-           '<sc-if value="{{ keyOpen }}" hint-placeholder-val="{{ false }}"><div style="align-self:stretch;background:rgba(255,255,255,.8);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:8px">'
+           '<sc-if value="{{ keyOpen }}" hint-placeholder-val="{{ false }}"><div style="align-self:stretch;background:rgba(255,255,255,.8);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">'
            f'<sc-for list="{{{{ keyRows }}}}" as="r" hint-placeholder-count="9"><div style="display:flex;align-items:center;gap:8px;min-width:0;{A};font-size:15px;color:#17142B">'
            '<span aria-hidden="true" style="width:9px;height:9px;border-radius:50%;flex:none;{{ r.dot }}"></span>'
            '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.n }}</span>'
