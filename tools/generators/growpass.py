@@ -1,4 +1,7 @@
-"""growpass: she didn't like the Wheel of Life scoring page (15 Dec 2pm). Council (7 of 7): one petal
+"""growpass: (15 Dec 2:20pm: she found dragging odd and the seed pills unreadable; research favours tap
+buttons over sliders. Now: one petal per screen, bigger whole flower, one row of 1 to 10 that fills up,
+seeds as full-text cards. Drag version kept in growpass_drag.py.)
+ she didn't like the Wheel of Life scoring page (15 Dec 2pm). Council (7 of 7): one petal
 per screen, a big petal you drag to grow, no 1 to 10 grid, no disclaimer block. Direction "Grow the
 petal": progress dashes, petal name big, her question, a big draggable petal (number + weather word
 appear at its tip), - and + buttons, the year's mini flower, seeds as a reminder, a quiet "Want to say
@@ -26,27 +29,24 @@ def markup(bonus):
            f'<h1 style="margin:0;{X};font-size:{{{{ nameFs }}}};line-height:1.05;display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:14px;height:14px;border-radius:50%;flex:none;background:{{{{ col }}}}"></span>{{{{ name }}}}</h1>'
            f'<div style="{A};font-weight:600;font-size:16px;line-height:1.35;color:#17142B">How satisfied do you feel with this part of life right now?</div>'
            f'<sc-if value="{{{{ slowOn }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="{S};font-size:19px;line-height:1.3;color:#3C3752;animation:yb-fadein .8s ease-out">{{{{ calm }}}}</div>' + MUS + '</sc-if></div>')
-    STAGE = ('<div role="slider" tabindex="0" aria-label="Score for {{ name }}" aria-valuemin="1" aria-valuemax="10" aria-valuenow="{{ num }}" onPointerDown="{{ down }}" onKeyDown="{{ key }}" '
-             'style="position:absolute;left:0;right:0;top:{{ stageTop }};bottom:{{ stageBot }};touch-action:none;cursor:ns-resize;outline:none">'
-             '<svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="position:absolute;left:0;right:0;top:0;width:100%;height:100%;overflow:visible">'
-             '<path d="{{ ghost }}" fill="none" stroke="{{ col }}" stroke-width="1.6" stroke-dasharray="4 5" opacity=".8"></path>'
-             '<path d="{{ petal }}" fill="{{ col }}" fill-opacity="{{ pfo }}" stroke="#17142B" stroke-width="{{ psw }}" style="transition:d .18s ease-out"></path>'
-             '<circle cx="100" cy="385" r="13" fill="#FFE14D" stroke="#17142B" stroke-width="1.6"></circle></svg>'
-             f'<sc-if value="{{{{ has }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="position:absolute;left:calc(50% + 58px);top:{{{{ tipTop }}}};transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none">'
-             f'<span style="{X};font-size:64px;line-height:.9">{{{{ num }}}}</span><span style="{A};font-weight:700;font-size:14px;background:#fff;border-radius:999px;padding:4px 10px">{{{{ wx }}}}</span></div></sc-if>'
-             f'<sc-if value="{{{{ none }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="position:absolute;left:calc(50% + 50px);top:46%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;pointer-events:none;{A};font-weight:600;font-size:15px;line-height:1.3;color:#4A4560;max-width:120px">'
-             '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"></path></svg>Drag the petal up or down</div></sc-if>'
-             '<svg viewBox="-6 -6 212 212" aria-hidden="true" style="position:absolute;left:20px;top:0;width:64px;height:64px;overflow:visible;pointer-events:none"><sc-for list="{{ mini }}" as="p" hint-placeholder-count="8"><path d="{{ p.d }}" transform="{{ p.t }}" fill="{{ p.fill }}" fill-opacity="{{ p.fo }}" stroke="{{ p.st }}" stroke-width="{{ p.sw }}" stroke-dasharray="{{ p.dash }}"></path></sc-for><circle cx="100" cy="100" r="14" fill="#FFE14D" stroke="#17142B" stroke-width="3"></circle></svg>'
-             '<div style="position:absolute;right:20px;bottom:6px;display:flex;flex-direction:column;gap:8px">'
-             f'<button type="button" onClick="{{{{ inc }}}}" onPointerDown="{{{{ stop }}}}" aria-label="One more" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #DAD4E6;display:flex;align-items:center;justify-content:center;{A};font-weight:700;font-size:22px">+</button>'
-             f'<button type="button" onClick="{{{{ dec }}}}" onPointerDown="{{{{ stop }}}}" aria-label="One less" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #DAD4E6;display:flex;align-items:center;justify-content:center;{A};font-weight:700;font-size:22px">−</button></div></div>')
-    LOWER = ('<div style="position:absolute;left:20px;right:20px;bottom:148px;display:flex;flex-direction:column;gap:8px;z-index:2">'
-             f'<sc-if value="{{{{ whyShut }}}}" hint-placeholder-val="{{{{ true }}}}"><sc-if value="{{{{ hasSeeds }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="display:flex;align-items:center;gap:6px;overflow:hidden;{A};font-size:14px"><span style="flex:none;font-weight:600;color:#4A4560">Your seeds:</span>'
-             '<sc-for list="{{ seeds2 }}" as="m" hint-placeholder-count="2"><span style="flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;border-radius:999px;padding:5px 11px;box-shadow:inset 0 0 0 1px #E6E1EF">{{ m.t }}</span></sc-for></div></sc-if>'
-             f'<sc-if value="{{{{ noSeeds }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="{A};font-size:14px;color:#4A4560">No seeds here yet. Go with your gut.</div></sc-if>'
-             f'<sc-if value="{{{{ low }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" onClick="{{{{ openWhy }}}}" style="all:unset;cursor:pointer;align-self:flex-start;{A};font-weight:700;font-size:15px;color:#2445FF">Want to say why?</button></sc-if></sc-if>'
-             f'<sc-if value="{{{{ whyOpen }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="display:flex;align-items:center;justify-content:space-between"><span style="{A};font-weight:700;font-size:15px">What’s behind this? <span style="font-weight:500;color:#4A4560">· optional</span></span><button type="button" onClick="{{{{ shutWhy }}}}" style="all:unset;cursor:pointer;{A};font-weight:700;font-size:14px;color:#2445FF">Done</button></div>'
-             f'<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{{{ whys }}}}" as="w" hint-placeholder-count="6"><button type="button" onClick="{{{{ w.t }}}}" style="all:unset;cursor:pointer;height:34px;padding:0 12px;border-radius:999px;{A};font-size:14px;{{{{ w.st }}}}">{{{{ w.n }}}}</button></sc-for></div></sc-if></div>')
+    STAGE = ('<div style="position:absolute;left:0;right:0;top:{{ stageTop }};bottom:150px;overflow-y:auto;padding:0 20px 16px;display:flex;flex-direction:column;gap:12px">'
+             '<div style="flex:none;display:flex;justify-content:center"><svg viewBox="-6 -6 212 212" role="img" aria-label="Your Wheel of Life so far" style="width:160px;height:160px;overflow:visible">'
+             '<sc-for list="{{ mini }}" as="p" hint-placeholder-count="8"><path d="{{ p.d }}" transform="{{ p.t }}" fill="{{ p.fill }}" fill-opacity="{{ p.fo }}" stroke="{{ p.st }}" stroke-width="{{ p.sw }}" stroke-dasharray="{{ p.dash }}"></path></sc-for>'
+             '<circle cx="100" cy="100" r="11" fill="#FFE14D" stroke="#17142B" stroke-width="1.5"></circle></svg></div>'
+             '<div style="flex:none;height:40px;display:flex;align-items:center;justify-content:center;gap:10px">'
+             f'<sc-if value="{{{{ has }}}}" hint-placeholder-val="{{{{ true }}}}"><span style="{X};font-size:42px;line-height:1">{{{{ num }}}}</span><span style="{A};font-weight:700;font-size:14px;background:#fff;border-radius:999px;padding:4px 10px">{{{{ wx }}}}</span></sc-if>'
+             f'<sc-if value="{{{{ none }}}}" hint-placeholder-val="{{{{ false }}}}"><span style="{A};font-weight:600;font-size:15px;color:#4A4560">Tap a number. The petal grows with it.</span></sc-if></div>'
+             '<div role="radiogroup" aria-label="Score for {{ name }}" style="flex:none;display:flex;border-radius:16px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #DAD4E6">'
+             f'<sc-for list="{{{{ bar }}}}" as="b" hint-placeholder-count="10"><button type="button" role="radio" aria-checked="{{{{ b.on }}}}" onClick="{{{{ b.pick }}}}" style="all:unset;cursor:pointer;flex:1;height:54px;display:flex;align-items:center;justify-content:center;{A};font-size:18px;{{{{ b.st }}}}">{{{{ b.n }}}}</button></sc-for></div>'
+             f'<div style="flex:none;display:flex;justify-content:space-between;{A};font-weight:600;font-size:15px;color:#3C3752;margin-top:-4px"><span>1 = not at all</span><span>10 = fully</span></div>'
+             f'<sc-if value="{{{{ low }}}}" hint-placeholder-val="{{{{ false }}}}"><sc-if value="{{{{ whyShut }}}}" hint-placeholder-val="{{{{ true }}}}"><button type="button" onClick="{{{{ openWhy }}}}" style="all:unset;cursor:pointer;align-self:flex-start;{A};font-weight:700;font-size:15px;color:#2445FF">Want to say why?</button></sc-if></sc-if>'
+             f'<sc-if value="{{{{ whyOpen }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="flex:none;display:flex;flex-direction:column;gap:8px"><span style="{A};font-weight:700;font-size:15px">What’s behind this? <span style="font-weight:500;color:#4A4560">· optional</span></span>'
+             f'<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{{{ whys }}}}" as="w" hint-placeholder-count="6"><button type="button" onClick="{{{{ w.t }}}}" style="all:unset;cursor:pointer;height:36px;padding:0 14px;border-radius:999px;{A};font-size:15px;{{{{ w.st }}}}">{{{{ w.n }}}}</button></sc-for></div></div></sc-if>'
+             f'<div style="flex:none;display:flex;flex-direction:column;gap:8px;margin-top:4px"><span style="{A};font-weight:700;font-size:15px">Your {{{{ name }}}} seeds</span>'
+             f'<sc-if value="{{{{ hasSeeds }}}}" hint-placeholder-val="{{{{ true }}}}"><sc-for list="{{{{ seeds }}}}" as="m" hint-placeholder-count="3"><div style="background:#fff;border-radius:14px;padding:9px 14px;{A};font-size:15px;line-height:1.35;color:#17142B;box-shadow:inset 0 0 0 1px #EEEAF4">{{{{ m.t }}}}</div></sc-for>'
+             f'<sc-if value="{{{{ hasMore }}}}" hint-placeholder-val="{{{{ false }}}}"><span style="{A};font-size:14px;color:#4A4560">{{{{ more }}}}</span></sc-if></sc-if>'
+             f'<sc-if value="{{{{ noSeeds }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="{A};font-size:15px;color:#4A4560">No seeds here yet. Go with your gut.</div></sc-if></div></div>')
+    LOWER = ''
     BON = (f'<sc-if value="{{{{ allDone }}}}" hint-placeholder-val="{{{{ false }}}}"><a href="Questions.dc.html" style="{A};font-weight:700;font-size:15px;color:#2445FF;text-decoration:none">Bonus: your year type</a></sc-if>' if bonus else '')
     NOTSURE = f'style="all:unset;cursor:pointer;{A};font-weight:700;font-size:16px;color:#4A4560;text-decoration:none;padding:8px 0"'
     BTN = f"display:block;box-sizing:border-box;width:100%;text-align:center;{A};font-weight:700;font-size:18px;padding:18px;border-radius:999px;text-decoration:none;"
@@ -69,10 +69,10 @@ LOGIC = ("const BASE=385,TOPY=20;const PL=(n)=>(BASE-TOPY)*n/10;const HW=(L)=>Ma
          "const key=(e)=>{if(e.key==='ArrowUp'||e.key==='ArrowRight'){inc();e.preventDefault();}else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){dec();e.preventDefault();}};"
          "const go=(j)=>{this.setState({i:j,wo:false});};")
 RET = ("dashes:A.map((a,j)=>({n:a.n,go:()=>go(j),st:j===i?'background:#17142B':(sc[a.k]?'background:'+a.c:'background:rgba(23,20,43,.14)')})),"
-       "nameFs:cur.n.length>12?'27px':'34px',stageTop:slow?'318px':'250px',stageBot:(s.wo&&v>0&&v<=4)?'300px':'200px',"
+       "nameFs:cur.n.length>12?'27px':'34px',stageTop:slow?'322px':'246px',"
        "ghost:soft(BASE,TOPY,HW(PL(10))),petal:soft(BASE,BASE-PL(showV),HW(PL(showV))),pfo:v?.92:.22,psw:v?1.6:0,"
        "tipTop:(((BASE-PL(v||5))/400)*100).toFixed(1)+'%',down:down,key:key,inc:inc,dec:dec,stop:(e)=>{if(e.stopPropagation)e.stopPropagation();},"
-       "mini:PET(A,sc,i,false),seeds2:cur.s.slice(0,2).map(t=>({t:t})),"
+       "mini:PET(A,sc,i,false),hasMore:cur.s.length>3,bar:[1,2,3,4,5,6,7,8,9,10].map(n=>({n:n,on:n===v,pick:()=>set(n),st:(n>1?'box-shadow:inset 1px 0 0 #EEEAF4;':'')+(n===v?'background:#2445FF;color:#fff;font-weight:800':(v&&n<v?'background:rgba(36,69,255,.13);color:#17142B;font-weight:600':'background:transparent;color:#17142B;font-weight:600'))})),"
        "whyOpen:!!s.wo&&v>0&&v<=4,whyShut:!(s.wo&&v>0&&v<=4),openWhy:()=>this.setState({wo:true}),shutWhy:()=>this.setState({wo:false}),"
        "keepNext:!!v&&i<A.length-1,keepLast:!!v&&i===A.length-1,")
 for b in ('WheelCheckIn', 'DecWheel', 'DecWheelNew'):
