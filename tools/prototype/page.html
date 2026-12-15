@@ -65,7 +65,7 @@ const SAMPLEG=/*SAMPLEG*/null;
 const PEOPLE=[
  {id:'feb',date:'10 Feb 2027',today:'10 Feb',mon:'Feb',line:'Opens it in February, a normal month',start:'WelcomeB',shift:true,ff:true,
   map:{HomeC:'HomeEmpty',Seeds:'SeedsEmpty'},
-  noShift:['PlantHopes','PlantIntro','DecAhead','MyHopes','PetalReveal','WheelReflect'],
+  noShift:['PlantHopes','PlantIntro','DecAhead','LetterSeal','MyHopes','PetalReveal','WheelReflect'],
   sub:{DecAhead:[['A letter to you, next December','A letter to you, this December']]},
   tips:['Onboarding: your name, then pick 6 to 12 petals.','After the reveal, plant a hope for any petal, or skip.','Plant a first seed on Home with the arrow.','Wheel tab: Check in scores each petal 1 to 10.','Then jump to October to see a year with seeds.']},
  {id:'jan',date:'2 Jan 2027',today:'2 Jan',mon:'Jan',line:'Opens it just after New Year',start:'JanWelcome',
@@ -153,6 +153,7 @@ function resolve(n){
   return person.map[n]||n}
 function route(n,via){
   if(!G)return n;
+  if(n==='LetterSeal'&&!(G.letter||'').trim()&&!Object.values(G.hopes||{}).some(x=>(x||'').trim()))n='RecapDone';
   const wrap=ctx==='wrap';
   if(n==='DecPetals'&&cur==='DecMomentsNew'&&!G.seenIntro&&!G.scoredOn)return 'WheelIntro';
   if(n==='DecWheel'&&wrap&&cur==='WheelIntro'&&!G.picked)return 'DecPetals';
@@ -165,7 +166,7 @@ function route(n,via){
   if(n==='DecPrompts'&&!wrap)return 'Wheel';
   if(n==='PlantIntro'&&G.planted)return 'RecapDone';
   if(n==='PlantIntro'&&!wrap)return 'PetalReveal';
-  if(n==='RecapDone'&&(cur==='DecAhead'||cur==='PlantIntro'||cur==='PlantHopes')&&!wrap)return home();
+  if(n==='RecapDone'&&(cur==='DecAhead'||cur==='LetterSeal'||cur==='PlantIntro'||cur==='PlantHopes')&&!wrap)return home();
   if(n==='RecapDone'&&!ff&&!G.wrapped)return resolve('RecapTab');
   if(n==='Name'&&ctx==='fresh')return home();
   if(cur==='MyHopes'&&HOMES.includes(n))return home();

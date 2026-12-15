@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plant 2027: sealed</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../assets/yib.css">
+<link rel="stylesheet" href="../assets/yib2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
+<style>
+body{margin:0;background:#FAF7F0}
+a{color:#2445FF}a:hover{color:#1530c0}
+input::placeholder{color:rgba(23,20,43,.38)}
+@keyframes ls-in{0%,12%{transform:translateY(-250px)}55%,100%{transform:translateY(14px)}}
+@keyframes ls-flap{0%,58%{transform:rotateX(180deg);z-index:0}74%{transform:rotateX(90deg);z-index:0}74.5%{z-index:3}90%,100%{transform:rotateX(0deg);z-index:3}}
+@keyframes ls-seal{0%,70%{opacity:0;transform:scale(1.9) rotate(-14deg)}84%{opacity:1;transform:scale(.92) rotate(3deg)}92%{transform:scale(1.04) rotate(-1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes ls-text{0%,76%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+.ls-letter{animation:ls-in 2.4s ease-in-out both}
+.ls-flap{transform-origin:50% 0;animation:ls-flap 2.4s linear both;backface-visibility:visible}
+.ls-seal{animation:ls-seal 3.2s ease-out both}
+.ls-text{animation:ls-text 4s ease-out both}
+@media (prefers-reduced-motion:reduce){.ls-letter,.ls-flap,.ls-seal,.ls-text{animation:none}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#EEF2FF;color:#17142B"><div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;background:#F8F8FF">
+<div class="yb-blob yb-drift" style="width:85%;height:58%;left:-22%;top:-10%;background:#D3E3FF;filter:blur(50px);opacity:.9"></div>
+<div class="yb-blob yb-drift2" style="width:72%;height:55%;right:-26%;top:14%;background:#E2D5FF;filter:blur(50px);opacity:.85"></div>
+<div class="yb-blob yb-drift" style="width:90%;height:50%;left:-8%;bottom:-18%;background:#C9F5EA;filter:blur(50px);opacity:.85"></div>
+<div class="yb-blob yb-drift2" style="width:50%;height:40%;left:28%;top:36%;background:#FFDCEB;filter:blur(40px);opacity:.75"></div>
+<div class="yb-morph" style="width:46%;height:30%;left:8%;top:30%;background:#FFFFFF;opacity:.45;filter:blur(15px)"></div>
+<div class="yb-morph" style="width:38%;height:26%;right:6%;bottom:22%;background:#FFFFFF;opacity:.4;filter:blur(12px);animation-delay:-5s"></div>
+<div class="yb-iri" style="background:conic-gradient(rgba(200,225,255,.75),rgba(235,215,255,.75),rgba(205,255,240,.75),rgba(255,225,240,.75),rgba(200,225,255,.75))"></div>
+<div class="yb-pearl" style="width:60%;height:40%;left:20%;top:8%"></div>
+<div class="yb-grain"></div></div>
+<div style="position:absolute;left:45px;top:250px;width:300px;height:196px;perspective:900px">
+<div style="position:absolute;inset:0;border-radius:16px;background:#F3EBDD;box-shadow:0 16px 36px rgba(23,20,43,.14)"></div>
+<div class="ls-letter" style="position:absolute;z-index:1;left:16px;right:16px;top:12px;height:166px;border-radius:10px;background:#FFFDF8;box-shadow:0 2px 8px rgba(23,20,43,.08);padding:18px 18px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;overflow:hidden">
+<span style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;font-size:20px;line-height:1.1">Dear next-December me,</span>
+<span style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;font-size:16px;line-height:1.3;color:#3C3752;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ preview }}</span></div>
+<svg viewBox="0 0 300 196" aria-hidden="true" style="position:absolute;inset:0;z-index:2;width:100%;height:100%;overflow:visible"><path d="M0 16 Q0 196 16 196 L284 196 Q300 196 300 180 L300 16 L150 116 Z" fill="#FBF4E8"></path><path d="M0 188 L130 104 M300 188 L170 104" stroke="rgba(23,20,43,.08)" stroke-width="1.5" fill="none"></path></svg>
+<svg class="ls-flap" viewBox="0 0 300 128" aria-hidden="true" style="position:absolute;left:0;top:0;width:300px;height:128px;overflow:visible"><path d="M10 0 L290 0 Q300 0 300 10 L300 18 L160 122 Q150 130 140 122 L0 18 L0 10 Q0 0 10 0 Z" fill="#EFE3CF"></path></svg>
+<div class="ls-seal" style="position:absolute;z-index:4;left:108px;top:84px"><div style="position:relative;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF7CC6,#FF4FB0 55%,#D92E8D);box-shadow:0 6px 16px rgba(217,46,141,.35),inset 0 0 0 5px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center"><div style="width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;"><div style="width:100px;height:100px;transform:scale(0.64);transform-origin:0 0"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:100%;height:100%;display:block"><rect width="100" height="100" fill="none"></rect><g transform="translate(50 50) scale(0.9) translate(-59 -45)"><path d="M35.5 7 C36.3 28 36.8 50 36.7 64 C36.6 76 42 79 59.7 63.8" fill="none" stroke="#FFF6E6" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" ></path><path d="M36.4 33 C40.5 24 47.5 15 57.5 7" fill="none" stroke="#FFF6E6" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" ></path><path d="M58.6 61.7 Q51.0 56.0 43.7 64.2 Q53.3 69.5 58.6 61.7 M60.7 57.4 Q63.8 48.5 53.7 44.0 Q51.6 54.8 60.7 57.4 M65.3 58.1 Q74.9 58.1 75.9 47.0 Q64.8 48.5 65.3 58.1 M66.0 62.9 Q68.7 72.5 80.0 70.4 Q75.5 59.9 66.0 62.9 M61.8 64.9 Q53.9 70.2 59.2 79.9 Q67.5 72.6 61.8 64.9 " fill="none" stroke="#FFF6E6" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" ></path><circle cx="62.5" cy="61" r="4.6" fill="#2445FF"></circle></g></svg></div></div></div></div>
+</div>
+<div class="ls-text" style="position:absolute;left:32px;right:32px;top:498px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+<span style="font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1">Sealed till next <i>December.</i></span>
+<span style="font-family:'Archivo',sans-serif;font-size:16px;line-height:1.45;color:#5C5670">{{ inside }} It opens at your 2027 wrap.</span></div>
+<a href="RecapDone.dc.html" class="yb-btn ls-text" style="position:absolute;left:24px;right:24px;bottom:34px;display:block;text-align:center;background:#17142B;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;padding:18px;border-radius:999px;text-decoration:none">Continue</a></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals(){const G=(typeof YIB!=='undefined'&&YIB&&YIB.live)?YIB:null;const n=G?Object.values(G.hopes||{}).filter(x=>(x||'').trim()).length:6;const lt=G?(G.letter||'').trim():'I hope you went for more swims, called home more, and stopped apologising for resting.';const hp=n===1?'1 hope':n+' hopes';const inside=lt&&n?'Your letter and '+hp+' are inside.':lt?'Your letter is inside.':n?'Your '+hp+(n===1?' is':' are')+' inside.':'';return {preview:lt||'Your hopes for 2027, kept safe.',inside:inside};}
+}
+</script>
+</body>
+</html>
