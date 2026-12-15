@@ -83,6 +83,7 @@ const TEXT={'RecapA|Save card':'RecapShare','RecapA|Share':'RecapShare'};let via
 let person=PEOPLE[0],ff=false,uname='',mine=[],seedSel='',cur=null,comp=null,tplEl=null,hist=[],G=null,ctx='onboard',sampleView=false;
 function newG(){return {live:true,year:2027,today:person.today,petals:[],scores:{},scoredOn:'',why:{},notice:'',lift:'',step:'',liftPlanted:false,hopes:{},hwhy:{},word:'',wordWhy:'',letter:'',words:[],seeds:[],jot:['','',''],prompts:{},type:'',sel:'',seedSel:'',seedK:{},nudge:null,nudgeOff:false,lastScores:{},planted:false,wrapped:false,started:false}}
 function sampleG(){const g=newG();g.today='14 Oct';g.petals=SAMPLEG.petals.map(p=>Object.assign({},p));g.seeds=SAMPLEG.seeds.map(x=>Object.assign({},x));g.started=true;return g}
+function cut80(v){return v.length>80?v.slice(0,79).trimEnd()+'…':v}
 function syncSeeds(){if(!G)return;const base=ff?SAMPLEG.seeds.map(x=>Object.assign({},x)):[];
   const own=mine.map(m=>({t:m.t,k:G.seedK[m.t]||m.k||'',m:m.m,when:m.when}));
   const jot=(G.jot||[]).map(t=>(t||'').trim()).filter(Boolean).map(t=>({t:t,k:G.seedK[t]||'',m:'',when:''}));
@@ -116,12 +117,13 @@ function build(n,sc,out){
 }
 const shiftYears=s=>s.replace(/202[5-7]/g,m=>String(+m+1));
 const cap=w=>w?w[0].toUpperCase()+w.slice(1).toLowerCase():'';
-function wordsLine(){if(G.card&&G.card.words===false)return 'In bloom.';const w=(G.words||[]).slice(0,5).map((x,i)=>i?x.toLowerCase():cap(x));return w.length?w.join(', ')+'.':'In bloom.'}
+function wordsLine(){if(G.card&&G.card.words===false)return 'In bloom.';const w=(G.words||[]).map((x,i)=>i?x.toLowerCase():cap(x));return w.length?w.join(', ')+'.':'In bloom.'}
 function seedsLine(){if(!(G.card&&G.card.seeds))return '';const L=(G.seeds||[]).slice(0,3).map(x=>x.t);return L.map(esc).join(' · ')}
 function hopesN(){return Object.values(G.hopes||{}).filter(x=>(x||'').trim()).length}
 function hopesSub(){const n=hopesN();const p=[];if(n)p.push(n+(n>1?' hopes':' hope'));if(G.word)p.push('Word: '+esc(G.word));return p.join(' · ')||'Not yet'}
 function src(name,s){let t=s;
   if(seedSel&&/^Seed(Edit|Date|Delete)$/.test(name)){t=t.split('Penang food trip').join(esc(seedSel));if(mine.some(m=>m.t===seedSel)){t=t.split('12 Oct 2026').join('Today').split("s.sel===undefined?'makan'").join("s.sel===undefined?''")}}
+  if(G&&!sampleView&&/^Recap(Share|Done)$/.test(name)){const n=(G.card&&G.card.words===false)?2:(G.words||[]).length;const big=name==='RecapShare';const fs=big?(n<=3?28:n<=5?24:n<=8?20:16):(n<=3?16:n<=5?14:n<=8?12:11);t=t.replace(/font-size:(28|16)px;font-weight:900;line-height:1">Full, tender\./,'font-size:'+fs+'px;font-weight:900;line-height:1.05">Full, tender.').replace(/(font-style:italic;font-size:(18|11)px;line-height:1\.15)(">Penang food trip)/,'$1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden$3')}
   if(G&&!sampleView&&/^Recap(Share|Done)$/.test(name)){t=t.split('Full, tender.').join(esc(wordsLine())).split('Penang food trip · new role · Ah Ma’s 90th').join(seedsLine()).split('>The Free Spirit<').join('>'+esc((G.card&&G.card.type===false)?'':(G.type||''))+'<').split('>6 hopes · rest<').join('>'+hopesSub()+'<');if(!G.planted)t=t.split('<a href="MyHopes.dc.html"').join('<a href="PlantIntro.dc.html"').split('>My 2027 hopes<').join('>Plant 2027<')}
   if(G&&!ff&&G.wrapped&&name==='DecHomeNew'){t=t.split('Time to wrap').join('You wrapped').split('Your words, your seeds, one recap.').join('Play it again any time.').split('<a href="DecWords.dc.html"').join('<a href="RecapDone.dc.html"').split('Wrap my year').join('See my recap')}
   if(G&&ctx!=='wrap'&&name==='WheelReflect')t=t.replace(/Wrap 202\d · 3 of 4/g,'Check in');
@@ -239,7 +241,7 @@ sr.addEventListener('click',e=>{
   const inp=[...sr.querySelectorAll('input,textarea')].find(x=>/seed|plant|words/i.test((x.getAttribute('aria-label')||'')+(x.getAttribute('placeholder')||'')))||sr.querySelector('input');
   const v=inp&&inp.value.trim();if(!v)return;
   let k='';const on=sr.querySelector('button[aria-pressed=true]');if(on&&G){const p=G.petals.find(p=>p.n===on.textContent.trim());if(p)k=p.k}
-  draft='';mine.unshift({t:v.slice(0,60),when:'Just now',m:person.mon,k:k});if(G&&k)G.seedK[v.slice(0,60)]=k;
+  draft='';mine.unshift({t:cut80(v),when:'Just now',m:person.mon,k:k});if(G&&k)G.seedK[cut80(v)]=k;
 },true);
 sr.addEventListener('keydown',e=>{if(e.key==='Enter'&&HOMES.includes(cur)&&e.target.localName==='input'){const b=sr.querySelector('button[aria-label="Save seed"]');if(b){e.preventDefault();b.click()}}});
 sr.addEventListener('input',e=>{if(HOMES.includes(cur)&&e.target.localName==='input')draft=e.target.value;if(/^Name/.test(cur)&&e.target.localName==='input'){const v=e.target.value.trim().replace(/[<>&"']/g,'');uname=v.slice(0,20)}});
