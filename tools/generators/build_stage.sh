@@ -38,6 +38,7 @@ python3 keepcopy.py /root/stage/project
 python3 sharepass.py /root/stage/project
 python3 round3b.py /root/stage/project
 python3 keeppass.py /root/stage/project
+python3 welcomecopy.py /root/stage/project
 (cd "$(dirname "$0")" && python3 markpass.py /root/stage/project)
 python3 readpass.py /root/stage/project
 python3 noscrollbar.py /root/stage/project
