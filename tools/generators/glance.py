@@ -2,7 +2,7 @@
 """Walk-through after Name: three swipe cards (Plant a seed / Watch it bloom / Keep your year).
 Replaces the 'at a glance' timeline (council of wellness coach + UX copywriter + UI designer, 15 Dec 7pm).
 Board name stays YearGlance so routing keeps working. Idempotent (rewrites the board)."""
-import sys, json, math
+import sys, json, math, re
 sys.path.insert(0, '/mnt/project-files/yib-playground/gen')
 from common import page, BQ, INK, PAPER, COB, SKY, PINK, YEL, GRN, LIL, CORAL, ORG, DISP, SERIF, BODY
 from almond import soft
@@ -37,17 +37,17 @@ trail = f'<path d="M70 176 Q120 200 160 250 M322 162 Q280 200 236 246 M310 420 Q
 ART2 = f'<svg viewBox="0 0 390 520" aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:520px;overflow:visible">{trail}{seeds}{fl}</svg>' + chip('Family', 236, 430, 4, '#fff') + STAR(YEL, 40, -8, 40, 400)
 
 # card 3: her bouquet + stickers
-ART3 = (f'<div class="yb-gl-sway" style="position:absolute;left:85px;top:118px;width:220px;height:340px">{BQ.replace("<svg", "<svg style=\"width:100%;height:100%;overflow:visible\"", 1)}</div>'
-        + STAR(PINK, 50, 10, 300, 150) + STAR(COB, 34, -14, 48, 210) + STAR(YEL, 28, 20, 70, 420)
+ART3 = (f'<div class="yb-gl-sway" style="position:absolute;left:100px;top:96px;width:190px;height:300px">{BQ.replace("<svg", "<svg style=\"width:100%;height:100%;overflow:visible\"", 1)}</div>'
+        + STAR(PINK, 50, 10, 296, 130) + STAR(COB, 34, -14, 52, 190) + STAR(YEL, 28, 20, 76, 380)
 )
 
 CARDS = [
     ('c0', f'radial-gradient(120% 70% at 0% 0%,#7FA0FF 0%,rgba(127,160,255,0) 60%),radial-gradient(90% 60% at 100% 30%,{SKY} 0%,rgba(76,194,255,0) 70%),linear-gradient(170deg,{COB} 0%,#3D63FF 50%,#5AA8FF 100%)', '#fff', ART1,
-     'Plant a seed.', 'A few words about a moment, any day. The heavy ones count too.'),
+     'Plant a seed.', 'The good bits fade fast. Keep a few words about a moment, any day. Heavy ones too.'),
     ('c1', f'radial-gradient(100% 60% at 100% 0%,#FFB3DC 0%,rgba(255,179,220,0) 60%),radial-gradient(90% 60% at 0% 100%,{ORG} 0%,rgba(255,154,60,0) 70%),linear-gradient(170deg,{PINK} 0%,#FF6A9A 55%,{CORAL} 100%)', '#fff', ART2,
      'Watch it bloom.', 'Each seed lands on a petal, a part of your life. See what feels full, and what needs care.'),
     ('c2', f'radial-gradient(100% 60% at 0% 0%,#FFF2A6 0%,rgba(255,242,166,0) 60%),radial-gradient(90% 60% at 100% 55%,#B9F0C8 0%,rgba(185,240,200,0) 70%),linear-gradient(170deg,{YEL} 0%,#D8F27A 45%,#CDBBFF 100%)', INK, ART3,
-     'Keep your year.', 'Each December, wrap your seeds into a recap to keep. Then plant hopes for the year ahead.'),
+     'Keep your year.', '{{ keepLine }}'),
 ]
 
 def dots(i, col):
@@ -59,19 +59,19 @@ def dots(i, col):
 
 body = '<div data-yb-glance style="width:390px;height:844px;position:relative;overflow:hidden;background:#FAF7F0">'
 for i, (k, bg, fg, art, title, line) in enumerate(CARDS):
-    back = ('<a href="Name.dc.html" aria-label="Back"' if i == 0 else '<button type="button" onClick="{{ prev }}" aria-label="Previous card"') + \
-        f' style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:{INK};cursor:pointer;padding:0">{BACK}' + ('</a>' if i == 0 else '</button>')
+    back = '<span style="width:44px;height:44px"></span>' if i == 0 else ('<button type="button" onClick="{{ prev }}" aria-label="Previous card"' + \
+        f' style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:{INK};cursor:pointer;padding:0">{BACK}</button>')
     if i < 2:
         foot = (f'<div style="position:absolute;left:28px;right:28px;bottom:40px;display:flex;align-items:center;justify-content:space-between">{dots(i, fg)}'
                 f'<button type="button" onClick="{{{{ next }}}}" aria-label="Next" class="yb-btn" style="width:64px;height:64px;border-radius:50%;border:0;background:{INK if fg == INK else "#fff"};color:{"#fff" if fg == INK else INK};display:flex;align-items:center;justify-content:center;cursor:pointer">{ARROW}</button></div>')
     else:
         foot = (f'<div style="position:absolute;left:28px;right:28px;bottom:40px;display:flex;flex-direction:column;gap:18px">{dots(i, fg)}'
-                f'<a href="{{{{ goHref }}}}" data-yb-glancego class="yb-btn" style="display:block;text-align:center;background:{INK};color:#fff;{BODY};font-weight:700;font-size:18px;padding:19px;border-radius:999px;text-decoration:none">{{{{ goLabel }}}}</a></div>')
+                f'<a href="{{{{ goHref }}}}" data-yb-glancego class="yb-btn" style="display:block;text-align:center;background:{INK};color:#fff;{BODY};font-weight:700;font-size:18px;padding:19px;border-radius:999px;text-decoration:none">Let’s go</a><p style="margin:-4px 0 0;text-align:center;{BODY};font-size:14px;line-height:20px;color:{INK}">Free, and all yours. Your year lives on this phone.</p></div>')
     skip = '' if i == 2 else f'<a href="{{{{ goHref }}}}" data-yb-glancego data-yb-skip style="{BODY};font-weight:700;font-size:16px;color:{fg};text-decoration:none;min-height:44px;display:flex;align-items:center">Skip</a>'
     body += (f'<sc-if value="{{{{ {k} }}}}" hint-placeholder-val="{{{{ {"true" if i == 0 else "false"} }}}}"><div class="yb-gl-card" style="position:absolute;inset:0;background:{bg};color:{fg}">{GRAIN}'
              f'<div style="position:absolute;inset:0">{art}</div>'
              f'<div style="position:absolute;left:20px;right:24px;top:20px;display:flex;justify-content:space-between;align-items:center">{back}{skip}</div>'
-             f'<div style="position:absolute;left:28px;right:28px;top:{548 if i < 2 else 520}px;display:flex;flex-direction:column;gap:12px">'
+             f'<div style="position:absolute;left:28px;right:28px;top:{548 if i < 2 else 452}px;display:flex;flex-direction:column;gap:12px">'
              f'<h1 style="margin:0;{DISP};font-weight:900;font-size:36px;line-height:1">{title}</h1>'
              f'<p style="margin:0;{SERIF};font-size:23px;line-height:1.2">{line}</p></div>{foot}</div></sc-if>')
 body += '</div>'
@@ -94,12 +94,13 @@ const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec
 const td=(G&&G.today)||'10 Feb';const mi=Math.max(0,MO.indexOf((td.split(' ')[1]||'Feb').slice(0,3)));
 const wrapSeason=mi===11||mi===0;
 return {c0:c===0,c1:c===1,c2:c===2,next:()=>set({c:Math.min(2,c+1)}),prev:()=>set({c:Math.max(0,c-1)}),
-goLabel:wrapSeason?'Let’s begin':'Pick my petals',goHref:mi===11?'DecHomeNew.dc.html':mi===0?'JanHomeNew.dc.html':'Petals.dc.html'};}"""
+keepLine:mi===11?'It’s December, so start by wrapping this year from what you remember. Then plant hopes for the year ahead.':mi===0?'Wrap last year from memory, or start fresh. Then each December, keep your year as a recap.':'Each December, wrap your seeds into a recap to keep. Then plant hopes for the year ahead.',
+goHref:mi===11?'NameDec.dc.html':mi===0?'NameJan.dc.html':'Name.dc.html'};}"""
 
 html = page('Walk-through', body + CSS, logic=JS)
 open(P + 'YearGlance.dc.html', 'w', encoding='utf-8').write(html)
 cj = json.load(open(P + 'canvas.json'))
-cj['boards']['YearGlance.dc.html'] = {"h": 844, "w": 390, "is_interactive": True, "x": 4230, "y": 2500, "title": "Walk-through: three cards (after Name)"}
+cj['boards']['YearGlance.dc.html'] = {"h": 844, "w": 390, "is_interactive": True, "x": 4230, "y": 2500, "title": "Walk-through: three cards (first open, after the opening screen; replaces Welcome)"}
 if 'YearGlance.dc.html' not in cj['order']:
     cj['order'].insert(cj['order'].index('Petals.dc.html'), 'YearGlance.dc.html')
 json.dump(cj, open(P + 'canvas.json', 'w'), ensure_ascii=False)
@@ -123,5 +124,12 @@ for b in ('WelcomeB', 'DecWelcome', 'JanWelcome'):
     i = s.find('<h1'); j = s.find('</h1>', i)
     if i < 0 or j < 0: print('no h1', b); continue
     s = s[:j + 5] + WHY + s[j + 5:]
+    open(f, 'w', encoding='utf-8').write(s)
+# Name now comes after the cards: its back goes to the walk-through
+for b in ('Name', 'NameDec', 'NameJan'):
+    f = P + b + '.dc.html'
+    try: s = open(f, encoding='utf-8').read()
+    except FileNotFoundError: continue
+    s = re.sub(r'href="(WelcomeB|DecWelcome|JanWelcome)\.dc\.html"', 'href="YearGlance.dc.html"', s)
     open(f, 'w', encoding='utf-8').write(s)
 print('walk ok')

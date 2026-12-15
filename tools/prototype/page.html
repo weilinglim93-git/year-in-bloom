@@ -63,21 +63,21 @@ const BOARDS=/*BOARDS*/null;
 const APPCSS=/*APPCSS*/"";
 const SAMPLEG=/*SAMPLEG*/null;
 const PEOPLE=[
- {id:'feb',date:'10 Feb 2027',today:'10 Feb',mon:'Feb',line:'Opens it in February, a normal month',start:'WelcomeB',shift:true,ff:true,yr:true,
+ {id:'feb',date:'10 Feb 2027',today:'10 Feb',mon:'Feb',line:'Opens it in February, a normal month',start:'YearGlance',shift:true,ff:true,yr:true,
   map:{HomeC:'HomeEmpty',Seeds:'SeedsEmpty'},
   noShift:['PlantHopes','PlantIntro','DecAhead','LetterSeal','MyHopes','PetalReveal','WheelReflect'],
   sub:{DecAhead:[['A letter to you, next December','A letter to you, this December']]},
   tips:['Onboarding: your name, then pick 6 to 12 petals.','After the reveal, plant your first seed. Hopes are optional.','Plant a first seed on Home with the arrow.','Wheel tab: scores come in December. Tap See the June invite to try the one mid-year check-in.','Then jump to October to see a year with seeds.']},
- {id:'sep',date:'1 Sep 2027',today:'1 Sep',mon:'Sep',line:'Starts late in the year',start:'WelcomeB',shift:true,yr:true,late:true,
+ {id:'sep',date:'1 Sep 2027',today:'1 Sep',mon:'Sep',line:'Starts late in the year',start:'YearGlance',shift:true,yr:true,late:true,
   map:{HomeC:'HomeEmpty',Seeds:'SeedsEmpty'},
   noShift:['PlantHopes','PlantIntro','DecAhead','LetterSeal','MyHopes','PetalReveal','WheelReflect'],
   sub:{DecAhead:[['A letter to you, next December','A letter to you, this December']]},
   tips:['Onboarding: your name, then your petals.','Plant a seed from today, or tap Add one from earlier this year.','Wheel tab: June has passed, so you get an optional first look now.','Settings, Keep a copy: save your year to a file. Saving is pretend in this test.']},
- {id:'jan',date:'2 Jan 2027',today:'2 Jan',mon:'Jan',line:'Opens it just after New Year',start:'JanWelcome',
+ {id:'jan',date:'2 Jan 2027',today:'2 Jan',mon:'Jan',line:'Opens it just after New Year',start:'YearGlance',
   map:{HomeC:'JanHomeNew',JanHome:'JanHomeNew',DecHome:'JanHomeNew',DecMoments:'DecMomentsNew',DecWheel:'DecWheelNew',Seeds:'SeedsEmpty',RecapTab:'PastYearsNew',PastYears:'PastYearsNew'},
   sub:{RecapDone:[['Wrapped on 14 Dec','Wrapped on 2 Jan']],SeedsEmpty:[['>2026</span>','>2027</span>']],Seeds:[['>2026</span>','>2027</span>']]},
   tips:['Home asks: wrap last year, or start fresh.','Start fresh: pick your petals, plant a hope in each, a word and a letter.','Wrap last year: words, seeds you remember, petals, your Wheel of Life, then your recap.','After the recap and your card: plant 2027.']},
- {id:'dec',date:'28 Dec 2026',today:'28 Dec',mon:'Dec',line:'Opens it between Christmas and New Year',start:'DecWelcome',
+ {id:'dec',date:'28 Dec 2026',today:'28 Dec',mon:'Dec',line:'Opens it between Christmas and New Year',start:'YearGlance',
   map:{HomeC:'DecHomeNew',DecHome:'DecHomeNew',DecMoments:'DecMomentsNew',DecWheel:'DecWheelNew',Seeds:'SeedsEmpty',RecapTab:'PastYearsNew',PastYears:'PastYearsNew'},
   sub:{RecapDone:[['Wrapped on 14 Dec','Wrapped on 28 Dec']],PastYearsNew:[['background:#18B26B;color:#fff;padding:5px 10px;border-radius:999px">2027','background:#2445FF;color:#fff;padding:5px 10px;border-radius:999px">2026']]},
   tips:['Home goes straight to Wrap my year.','Step 2: jot seeds you remember. Step 3: pick petals, then score your Wheel of Life.','Your recap uses only what you add.','Save your card, then plant 2027. Saving is pretend in this test.']}
@@ -163,7 +163,6 @@ function resolve(n){
   return person.map[n]||n}
 function route(n,via){
   if(!G)return n;
-  if(/^Name(Dec|Jan)?$/.test(cur)&&!/Welcome/.test(n)&&n!=='YearGlance'&&!G.glanced){G.glanced=true;G._gNext=n;return 'YearGlance'}
   if(n==='LetterSeal'&&!(G.letter||'').trim()&&!Object.values(G.hopes||{}).some(x=>(x||'').trim()))n='RecapDone';
   const wrap=ctx==='wrap';
   if(n==='DecPetals'&&cur==='DecMomentsNew'&&!G.seenIntro&&!G.scoredOn)return 'WheelIntro';
@@ -272,7 +271,7 @@ sr.addEventListener('click',e=>{
   if(a.dataset&&a.dataset.yb==='remind'){e.preventDefault();if(G){G.remind=true;go(cur,false)}return}
   if(txt==='Save card'&&G&&cur!=='RecapShare')G._saveNow=true;
   if(TEXT[key]){e.preventDefault();viaShare=(txt==='Share');go(TEXT[key]);return}
-  if(cur==='YearGlance'&&a.hasAttribute&&a.hasAttribute('data-yb-glancego')){e.preventDefault();go(G._gNext||'Petals');return}if(cur==='SplashFirst'){e.preventDefault();go(person.start,false);draw();return}if(cur==='RecapTab'&&txt==='See a sample'){e.preventDefault();sampleView=true;go('RecapA');return}
+  if(cur==='SplashFirst'){e.preventDefault();go(person.start,false);draw();return}if(cur==='RecapTab'&&txt==='See a sample'){e.preventDefault();sampleView=true;go('RecapA');return}
   if(cur==='JanHomeNew'&&/^Start fresh/.test(txt)){e.preventDefault();ctx='fresh';go('Petals');return}
   if(a.localName!=='a')return;
   const h=a.getAttribute('href')||'';
