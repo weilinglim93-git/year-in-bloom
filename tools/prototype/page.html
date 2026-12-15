@@ -271,7 +271,7 @@ sr.addEventListener('click',e=>{
   if(a.dataset&&a.dataset.yb==='remind'){e.preventDefault();if(G){G.remind=true;go(cur,false)}return}
   if(txt==='Save card'&&G&&cur!=='RecapShare')G._saveNow=true;
   if(TEXT[key]){e.preventDefault();viaShare=(txt==='Share');go(TEXT[key]);return}
-  if(cur==='Splash'){e.preventDefault();clearTimeout(window.__ybSp);go(person.start,false);draw();return}if(cur==='RecapTab'&&txt==='See a sample'){e.preventDefault();sampleView=true;go('RecapA');return}
+  if(cur==='SplashFirst'){e.preventDefault();go(person.start,false);draw();return}if(cur==='RecapTab'&&txt==='See a sample'){e.preventDefault();sampleView=true;go('RecapA');return}
   if(cur==='JanHomeNew'&&/^Start fresh/.test(txt)){e.preventDefault();ctx='fresh';go('Petals');return}
   if(a.localName!=='a')return;
   const h=a.getAttribute('href')||'';
@@ -285,7 +285,7 @@ sr.addEventListener('click',e=>{
   if(h.endsWith('.dc.html')){e.preventDefault();go(h.replace('.dc.html',''),true,txt)}
   else{e.preventDefault()}
 });
-function pick(p){person=p;ff=false;uname='';mine=[];seedSel='';hist=[];cur=null;ctx='onboard';sampleView=false;G=newG();go('Splash',false);draw();clearTimeout(window.__ybSp);window.__ybSp=setTimeout(()=>{if(cur==='Splash'){go(person.start,false);draw()}},1500)}
+function pick(p){person=p;ff=false;uname='';mine=[];seedSel='';hist=[];cur=null;ctx='onboard';sampleView=false;G=newG();go('SplashFirst',false);draw()}
 function draw(){
   document.getElementById('who').innerHTML=PEOPLE.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${p===person}"><b>${p.date}</b><span>${p.line}</span></button>`).join('');
   document.getElementById('tips').innerHTML=person.tips.map(t=>`<li>${t}</li>`).join('');
