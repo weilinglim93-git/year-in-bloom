@@ -143,7 +143,7 @@ function src(name,s){let t=s;
   if(G&&!ff&&name==='Backup')t=t.replace(/Last saved 2 Dec[^<]*/,'Not saved yet');
   if(G&&!ff&&G.wrapped&&name==='DecHomeNew')t=t.split('A single word is enough. Or wrap 2026 from what you remember.').join('A single word is enough. Today, yesterday or months ago.');
   if(G&&!ff&&name==='CaptureA'&&G.petals.length){t=t.replace(/const C=\[\{.*?\}\];/s,'const C='+JSON.stringify(G.petals.map(p=>({k:p.k,n:p.n,col:p.c,tint:p.c+'33',fg:'#17142B'})))+';')}
-  if(uname&&!/^Name/.test(name)){t=t.replace(/\bJun\b/g,uname[0].toUpperCase()+uname.slice(1)).replace(/(font-weight:800;font-size:\d+px;[^"]*">)J</g,'$1'+uname[0].toUpperCase()+'<')}
+  if(uname&&!/^Name/.test(name)){t=t.replace(/\bJun\b/g,uname[0].toUpperCase()+uname.slice(1)).replace(/(font-weight:800;font-size:\d+px;[^"]*">)W</g,'$1'+uname[0].toUpperCase()+'<')}
   if(person.shift&&!(person.noShift||[]).includes(name))t=shiftYears(t);
   for(const [a,b] of ((person.sub||{})[name]||[]))t=t.split(a).join(b);
   return t}
@@ -163,6 +163,7 @@ function resolve(n){
   return person.map[n]||n}
 function route(n,via){
   if(!G)return n;
+  if(/^Name(Dec|Jan)?$/.test(cur)&&!/Welcome/.test(n)&&n!=='YearGlance'&&!G.glanced){G.glanced=true;G._gNext=n;return 'YearGlance'}
   if(n==='LetterSeal'&&!(G.letter||'').trim()&&!Object.values(G.hopes||{}).some(x=>(x||'').trim()))n='RecapDone';
   const wrap=ctx==='wrap';
   if(n==='DecPetals'&&cur==='DecMomentsNew'&&!G.seenIntro&&!G.scoredOn)return 'WheelIntro';
@@ -271,7 +272,7 @@ sr.addEventListener('click',e=>{
   if(a.dataset&&a.dataset.yb==='remind'){e.preventDefault();if(G){G.remind=true;go(cur,false)}return}
   if(txt==='Save card'&&G&&cur!=='RecapShare')G._saveNow=true;
   if(TEXT[key]){e.preventDefault();viaShare=(txt==='Share');go(TEXT[key]);return}
-  if(cur==='SplashFirst'){e.preventDefault();go(person.start,false);draw();return}if(cur==='RecapTab'&&txt==='See a sample'){e.preventDefault();sampleView=true;go('RecapA');return}
+  if(cur==='YearGlance'&&/^Sounds good/.test(txt)){e.preventDefault();go(G._gNext||'Petals');return}if(cur==='YearGlance'&&/^Peek/.test(txt)){e.preventDefault();sampleView=true;go('RecapA');return}if(cur==='SplashFirst'){e.preventDefault();go(person.start,false);draw();return}if(cur==='RecapTab'&&txt==='See a sample'){e.preventDefault();sampleView=true;go('RecapA');return}
   if(cur==='JanHomeNew'&&/^Start fresh/.test(txt)){e.preventDefault();ctx='fresh';go('Petals');return}
   if(a.localName!=='a')return;
   const h=a.getAttribute('href')||'';
