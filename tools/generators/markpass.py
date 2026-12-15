@@ -121,14 +121,14 @@ def howto():
            + step(3, 'Wrap it in December', 'Your year, played back to you, to keep.')
            + '</div>')
     s = t.rfind('<svg', 0, m.start())
-    k = t.find('No catching up needed. A single word is enough.', m.end())
+    k = t.find('A single word is enough.', m.end())
     assert s > 0 and k > 0
     k2 = t.find('</div>', k) + len('</div>')
     c = t.rfind('gap:10px;padding:26px 10px">', 0, s)
     if c > 0 and s - c < 60:
         t = t[:c] + 'gap:12px;padding:4px 0 10px">' + t[c + len('gap:10px;padding:26px 10px">'):]
         s = t.rfind('<svg', 0, t.find('Your first seed goes here'))
-        k = t.find('No catching up needed. A single word is enough.'); k2 = t.find('</div>', k) + len('</div>')
+        k = t.find('A single word is enough.'); k2 = t.find('</div>', k) + len('</div>')
     t = t[:s] + box + t[k2:]
     wr(n, t)
 

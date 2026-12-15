@@ -1,7 +1,7 @@
 """Late starters (test round 3: Mei 10 Feb, Priya 1 Sep). Idempotent.
 - PetalReveal: day one starts with a seed, hopes are optional ("Plant my first seed"; links Plant hopes /
   Edit my petals). The prototype swaps back to the hopes-first copy for January "Start fresh".
-- HomeEmpty: "No catching up needed." + "Add one from earlier this year" -> CaptureA.
+- HomeEmpty: "" + "Add one from earlier this year" -> CaptureA.
 - CaptureA: when chip cycles Today / Yesterday / This month / Last month / Earlier this year.
 - Wheel + WheelEmpty: "Started after June?" first-look card (prototype: G.late, no scores yet).
 - New board WheelFirstLook (copy of WheelEmpty with the card shown) on the canvas.
@@ -21,7 +21,7 @@ def rw(name, fn):
 def reveal(t):
     if 'data-yb-late' in t: return t
     t = t.replace('These are your petals. Plant a hope for the year in each, or skip for now.',
-                  'These are your petals. Start with one seed: a moment from this week, big or small. No catching up needed.')
+                  'These are your petals. Start with one seed: a moment from this week, big or small.')
     t = t.replace('<a href="PlantHopes.dc.html" class="yb-btn" style="margin-top:4px;',
                   '<a href="HomeEmpty.dc.html" data-yb-late="1" class="yb-btn" style="margin-top:4px;')
     t = t.replace('text-decoration:none">Plant my hopes</a>', 'text-decoration:none">Plant my first seed</a>', 1)
@@ -36,7 +36,7 @@ def home(t):
     if 'data-yb-earlier' in t: return t
     old = 'max-width:280px">A single word is enough. Today, yesterday or months ago.</div>'
     assert old in t
-    return t.replace(old, 'max-width:280px">No catching up needed. A single word is enough.</div>'
+    return t.replace(old, 'max-width:280px">A single word is enough.</div>'
                      f'<a href="CaptureA.dc.html" data-yb-earlier="1" style="margin-top:4px;display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(23,20,43,.14);{A};font-weight:700;font-size:15px;color:#17142B;text-decoration:none">+ Add one from earlier this year</a>')
 rw('HomeEmpty', home)
 
