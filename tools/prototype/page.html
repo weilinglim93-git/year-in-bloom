@@ -171,7 +171,7 @@ function route(n,via){
   if(n==='Name'&&ctx==='fresh')return home();
   if(cur==='MyHopes'&&HOMES.includes(n))return home();
   return n}
-function go(name,push=true,via=''){
+function go(name,push=true,via=''){if(window.__ybMusic&&window.__ybMusic.on&&!/^(Wheel(CheckIn|Reflect|Intro)|DecWheel(New)?)$/.test(name))window.__ybMusic.toggle();
   if(G&&name==='RecapA')G.recapEnd=(cur==='RecapShare');
   if(G&&cur==='DecAhead'&&name!=='PlantHopes')G.planted=true;
   if(cur==='DecPetals'&&G&&via==='Continue')G.picked=true;
