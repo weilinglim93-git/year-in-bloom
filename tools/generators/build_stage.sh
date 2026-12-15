@@ -19,5 +19,6 @@ python3 fitpass.py stage/project
 python3 letterseal.py stage/project
 python3 suggestpass.py stage/project
 python3 sealhopes.py stage/project
+python3 junepass.py stage/project
 python3 canvasadd.py stage/project
 echo "Boards in tools/generators/stage/project"
