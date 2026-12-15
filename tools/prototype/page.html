@@ -181,7 +181,7 @@ function route(n,via){
   if(n==='Name'&&ctx==='fresh')return home();
   if(cur==='MyHopes'&&HOMES.includes(n))return home();
   return n}
-function go(name,push=true,via=''){if(window.__ybMusic&&window.__ybMusic.on&&!/^(Wheel(CheckIn|Reflect|Intro)|DecWheel(New)?)$/.test(name))window.__ybMusic.toggle();
+function go(name,push=true,via=''){if(name==='RecapA'&&cur!=='RecapShare'&&cur!=='RecapLoading'){go('RecapLoading',push,via);clearTimeout(window.__ybLoad);window.__ybLoad=setTimeout(()=>{if(cur==='RecapLoading')go('RecapA',false)},1300);return}if(window.__ybMusic&&window.__ybMusic.on&&!/^(Wheel(CheckIn|Reflect|Intro)|DecWheel(New)?)$/.test(name))window.__ybMusic.toggle();
   if(G&&name==='RecapA')G.recapEnd=(cur==='RecapShare');
   if(G&&cur==='DecAhead'&&name!=='PlantHopes')G.planted=true;
   if(cur==='DecPetals'&&G&&via==='Continue')G.picked=true;
@@ -193,7 +193,7 @@ function go(name,push=true,via=''){if(window.__ybMusic&&window.__ybMusic.on&&!/^
   if(name==='Nudges'&&G&&!G.nudge)G.nudge={seeds:false,wheel:false};
   if(cur==='DecPetals'&&G&&via==='Continue')G.picked=true;
   if(name==='PetalReveal'&&G)G.started=true;
-  if(!/^Recap(A|Share)$/.test(name))sampleView=false;
+  if(!/^Recap(A|Share|Loading)$/.test(name))sampleView=false;
   syncSeeds();
   window.YIB=(G&&!sampleView)?G:null;
   if(push&&cur)hist.push(cur);
@@ -271,7 +271,7 @@ sr.addEventListener('click',e=>{
   if(a.dataset&&a.dataset.yb==='remind'){e.preventDefault();if(G){G.remind=true;go(cur,false)}return}
   if(txt==='Save card'&&G&&cur!=='RecapShare')G._saveNow=true;
   if(TEXT[key]){e.preventDefault();viaShare=(txt==='Share');go(TEXT[key]);return}
-  if(cur==='RecapTab'&&txt==='See a sample'){e.preventDefault();sampleView=true;go('RecapA');return}
+  if(cur==='Splash'){e.preventDefault();clearTimeout(window.__ybSp);go(person.start,false);draw();return}if(cur==='RecapTab'&&txt==='See a sample'){e.preventDefault();sampleView=true;go('RecapA');return}
   if(cur==='JanHomeNew'&&/^Start fresh/.test(txt)){e.preventDefault();ctx='fresh';go('Petals');return}
   if(a.localName!=='a')return;
   const h=a.getAttribute('href')||'';
@@ -285,7 +285,7 @@ sr.addEventListener('click',e=>{
   if(h.endsWith('.dc.html')){e.preventDefault();go(h.replace('.dc.html',''),true,txt)}
   else{e.preventDefault()}
 });
-function pick(p){person=p;ff=false;uname='';mine=[];seedSel='';hist=[];cur=null;ctx='onboard';sampleView=false;G=newG();go(p.start,false);draw()}
+function pick(p){person=p;ff=false;uname='';mine=[];seedSel='';hist=[];cur=null;ctx='onboard';sampleView=false;G=newG();go('Splash',false);draw();clearTimeout(window.__ybSp);window.__ybSp=setTimeout(()=>{if(cur==='Splash'){go(person.start,false);draw()}},1500)}
 function draw(){
   document.getElementById('who').innerHTML=PEOPLE.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${p===person}"><b>${p.date}</b><span>${p.line}</span></button>`).join('');
   document.getElementById('tips').innerHTML=person.tips.map(t=>`<li>${t}</li>`).join('');
