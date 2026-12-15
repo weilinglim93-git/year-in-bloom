@@ -42,6 +42,8 @@ python3 welcomecopy.py /root/stage/project
 python3 wheelinfo.py /root/stage/project
 python3 glance.py /root/stage/project
 python3 noticepass.py /root/stage/project
+python3 promptpass.py /root/stage/project
+python3 seedcue.py /root/stage/project
 (cd "$(dirname "$0")" && python3 markpass.py /root/stage/project)
 python3 readpass.py /root/stage/project
 python3 noscrollbar.py /root/stage/project
