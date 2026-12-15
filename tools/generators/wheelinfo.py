@@ -14,7 +14,7 @@ SHEET = ('<sc-if value="{{ wiOpen }}" hint-placeholder-val="{{ false }}"><div da
          '<div class="yb-rise" role="dialog" aria-label="What’s a Wheel of Life?" style="position:absolute;left:0;right:0;bottom:0;background:#FAF7F0;border-radius:30px 30px 0 0;padding:12px 24px 30px;display:flex;flex-direction:column;gap:16px">'
          '<span style="align-self:center;width:40px;height:5px;border-radius:999px;background:#D9D5E2"></span>'
          f'<span style="{SER};font-size:34px;line-height:1">What’s a <i>Wheel of Life?</i></span>'
-         + sec('Your life, as a flower', 'Each petal is one part of your life, like Love, Health or Work. Together they make your flower.')
+         + sec('Your life, in petals. Watch it bloom.', 'Each petal is one part of your life, like Love, Health or Work. Together they make your flower.')
          + sec('Why it helps', 'Busy weeks pull your attention to one or two things. Seeing every part side by side helps you notice what you’d like more of.')
          + sec('What happens next', 'Your seeds land on these petals all year. In December you rate each one from 1 to 10 and see your shape.')
          + f'<span style="{H};font-size:15px;color:#4A4560">You can change your petals any time.</span>'
