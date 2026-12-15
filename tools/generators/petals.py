@@ -73,7 +73,7 @@ def picker(nm, ttl, head_html, foot_html, default):
     logic = LOGIC % (json.dumps(CAT), json.dumps(CUSTOM_COLS), json.dumps(default))
     body = f'''{head_html}
 <div style="position:absolute;left:20px;right:20px;top:226px;bottom:136px;overflow-y:auto;display:flex;flex-direction:column;gap:20px;padding:4px 4px 12px">
-{section('Start with these', 'ess', right=RENAME)}
+{section('Consider starting with these', 'ess', right=RENAME)}
 {section('A little more you', 'more', extra=ADD)}</div>
 <div style="position:absolute;left:0;right:0;bottom:128px;height:26px;background:linear-gradient(rgba(250,247,240,0),{PAPER});pointer-events:none"></div>
 {foot_html}'''
