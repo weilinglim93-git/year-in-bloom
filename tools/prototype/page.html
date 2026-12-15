@@ -154,7 +154,7 @@ function route(n,via){
   const wrap=ctx==='wrap';
   if(n==='DecPetals'&&cur==='DecMomentsNew'&&!G.seenIntro&&!G.scoredOn)return 'WheelIntro';
   if(n==='DecWheel'&&wrap&&cur==='WheelIntro'&&!G.picked)return 'DecPetals';
-  if(n==='WheelReflect'&&!Object.keys(G.scores||{}).length)return wrap?'DecPrompts':'Wheel';
+  if(n==='WheelReflect'&&!Object.keys(G.scores||{}).length)return wrap?(cur==='DecPrompts'?'DecWheel':'DecPrompts'):'Wheel';
   if(n==='WheelIntro'&&cur==='DecPetals'&&G.seenIntro)return 'DecWheel';
   if(n==='WheelIntro'&&via==='Check in'&&G.scoredOn)return 'WheelCheckIn';
   if(n==='WheelIntro'&&via==='Continue'&&G.scoredOn)return 'DecWheel';
@@ -169,6 +169,7 @@ function route(n,via){
   if(cur==='MyHopes'&&HOMES.includes(n))return home();
   return n}
 function go(name,push=true,via=''){
+  if(G&&name==='RecapA')G.recapEnd=(cur==='RecapShare');
   if(G&&cur==='DecAhead'&&name!=='PlantHopes')G.planted=true;
   if(cur==='DecPetals'&&G&&via==='Continue')G.picked=true;
   if(G&&cur==='YearTypeReveal'){const t=[...sr.querySelectorAll('h1,div')].map(x=>x.childElementCount?'':x.textContent.trim()).find(x=>/^The [A-Z]/.test(x));if(t&&via==='Add to my recap')G.type=t}
@@ -252,6 +253,7 @@ sr.addEventListener('click',e=>{
   if(a.localName!=='a')return;
   const h=a.getAttribute('href')||'';
   if(a.dataset&&a.dataset.back&&cur==='WheelIntro'&&ctx==='wrap'){e.preventDefault();go('DecPrompts');return}
+  if(a.getAttribute('aria-label')==='Back'&&hist.length){e.preventDefault();go(hist.pop(),false);return}
   if(a.dataset&&a.dataset.back){e.preventDefault();if(hist.length)go(hist.pop(),false);else go(home(),false);return}
   if(cur==='Nudges'&&h.endsWith('.dc.html')){e.preventDefault();if(G&&!G.nudge)G.nudge={seeds:true,wheel:true};if(hist.length)go(hist.pop(),false);else go('Settings');return}
   if(/^Seed(Edit|Date|Delete)$/.test(cur)&&/^Save/.test(txt)&&hist.length){e.preventDefault();let b=hist.pop();while(/^Seed/.test(b)&&hist.length&&b!=='Seeds'&&b!=='SeedsEmpty')b=hist.pop();go(b,false);return}
