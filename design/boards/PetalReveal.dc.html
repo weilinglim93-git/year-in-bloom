@@ -15,7 +15,7 @@
 body{margin:0;background:#FAF7F0}
 a{color:#2445FF}a:hover{color:#1530c0}
 input::placeholder{color:rgba(23,20,43,.38)}
-/*yb-noscrollbar*/*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}</style>
+/*yb-noscrollbar*/*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}/*yb-read*/</style>
 </helmet>
 <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#FFF2F7;color:#17142B"><style>
 @keyframes ybGather{0%{opacity:0;transform:rotate(calc(var(--a) - 140deg)) translateY(-120px) scale(.15)}60%{opacity:1}100%{opacity:.93;transform:rotate(var(--a)) translateY(0) scale(1)}}
@@ -37,10 +37,10 @@ input::placeholder{color:rgba(23,20,43,.38)}
 <div style="position:absolute;left:50%;top:84px;width:320px;height:320px;margin-left:-160px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 0 40px rgba(255,255,255,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 260 260" role="img" aria-label="{ flabel }" style="width:250px;height:250px;overflow:visible"><sc-for list="{{ pet }}" as="p" hint-placeholder-count="9"><path d="{{ p.d }}" fill="{{ p.c }}" opacity=".93" class="yb-gather" style="{{ p.st }}"><title>{{ p.n }}</title></path></sc-for><circle class="yb-core" cx="130" cy="130" r="18" fill="#FFE14D" stroke="#fff" stroke-width="4"></circle></svg></div>
 <div style="position:absolute;left:16px;right:16px;bottom:16px;border-radius:32px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,.85);padding:24px 22px 18px;display:flex;flex-direction:column;gap:12px">
 <h1 class="yb-rise" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1;font-weight:400">Your year <span style="font-style:italic">starts here.</span></h1>
-<p class="yb-rise2" style="margin:0;font-family:'Archivo',sans-serif;font-size:17px;line-height:24px">These are your petals. Plant a hope for the year in each, or skip for now.</p>
+<p class="yb-rise2" style="margin:0;font-family:'Archivo',sans-serif;font-size:17px;line-height:24px">These are your petals. Start with one seed: a moment from this week, big or small. No catching up needed.</p>
 <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ labels }}" as="l" hint-placeholder-count="9"><span class="yb-rise3" style="display:inline-flex;align-items:center;gap:6px;font-family:'Archivo',sans-serif;font-weight:600;font-size:13px;padding:4px 10px 4px 6px;border-radius:999px;background:rgba(255,255,255,.75)"><span style="width:10px;height:10px;border-radius:50%;background:{{ l.c }}"></span>{{ l.n }}</span></sc-for></div>
-<a href="PlantHopes.dc.html" class="yb-btn" style="margin-top:4px;text-align:center;background:#17142B;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;padding:18px;border-radius:999px;text-decoration:none">Plant my hopes</a>
-<div style="display:flex;justify-content:center;gap:18px"><a href="HomeEmpty.dc.html" style="font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;color:#17142B;padding:8px;text-decoration:none">Skip for now</a><a href="Petals.dc.html" style="font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;color:#17142B;padding:8px;text-decoration:none">Edit my petals</a></div></div></div>
+<a href="HomeEmpty.dc.html" data-yb-late="1" class="yb-btn" style="margin-top:4px;text-align:center;background:#17142B;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;padding:18px;border-radius:999px;text-decoration:none">Plant my first seed</a>
+<div style="display:flex;justify-content:center;gap:18px"><a href="PlantHopes.dc.html" style="font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;color:#17142B;padding:8px;text-decoration:none">Plant hopes first</a><a href="Petals.dc.html" style="font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;color:#17142B;padding:8px;text-decoration:none">Edit my petals</a></div></div></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
 class Component extends DCLogic {

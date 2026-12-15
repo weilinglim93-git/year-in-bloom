@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Year in Bloom: try it as three people</title>
-<meta name="claude:search" content="A clickable prototype of the Year in Bloom app inside a phone frame. Pick one of three people who open the app on different dates, February, early January or late December, and tap through onboarding, home, seeds, the December wrap and the recap. Bright cobalt and pink app screens on a cream page.">
+<title>Year in Bloom: try it as four people</title>
+<meta name="claude:search" content="A clickable prototype of the Year in Bloom app inside a phone frame. Pick one of four people who open the app on different dates, February, September, early January or late December, and tap through onboarding, home, seeds, the December wrap and the recap. Bright cobalt and pink app screens on a cream page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 :root{color-scheme:light;--bg:light-dark(#F4F0E8,#14122A);--card:light-dark(#fff,#1F1C3A);--ink:light-dark(#17142B,#F4F0E8);--mut:light-dark(#5C5670,#B9B3CC);--cob:#2445FF;--pink:#FF4FB0;--line:light-dark(#E6E0D6,#302C50)}
@@ -63,11 +63,16 @@ const BOARDS=/*BOARDS*/null;
 const APPCSS=/*APPCSS*/"";
 const SAMPLEG=/*SAMPLEG*/null;
 const PEOPLE=[
- {id:'feb',date:'10 Feb 2027',today:'10 Feb',mon:'Feb',line:'Opens it in February, a normal month',start:'WelcomeB',shift:true,ff:true,
+ {id:'feb',date:'10 Feb 2027',today:'10 Feb',mon:'Feb',line:'Opens it in February, a normal month',start:'WelcomeB',shift:true,ff:true,yr:true,
   map:{HomeC:'HomeEmpty',Seeds:'SeedsEmpty'},
   noShift:['PlantHopes','PlantIntro','DecAhead','LetterSeal','MyHopes','PetalReveal','WheelReflect'],
   sub:{DecAhead:[['A letter to you, next December','A letter to you, this December']]},
-  tips:['Onboarding: your name, then pick 6 to 12 petals.','After the reveal, plant a hope for any petal, or skip.','Plant a first seed on Home with the arrow.','Wheel tab: scores come in December. Tap See the June invite to try the one mid-year check-in.','Then jump to October to see a year with seeds.']},
+  tips:['Onboarding: your name, then pick 6 to 12 petals.','After the reveal, plant your first seed. Hopes are optional.','Plant a first seed on Home with the arrow.','Wheel tab: scores come in December. Tap See the June invite to try the one mid-year check-in.','Then jump to October to see a year with seeds.']},
+ {id:'sep',date:'1 Sep 2027',today:'1 Sep',mon:'Sep',line:'Starts late in the year',start:'WelcomeB',shift:true,yr:true,late:true,
+  map:{HomeC:'HomeEmpty',Seeds:'SeedsEmpty'},
+  noShift:['PlantHopes','PlantIntro','DecAhead','LetterSeal','MyHopes','PetalReveal','WheelReflect'],
+  sub:{DecAhead:[['A letter to you, next December','A letter to you, this December']]},
+  tips:['Onboarding: your name, then your petals.','Plant a seed from today, or tap Add one from earlier this year.','Wheel tab: June has passed, so you get an optional first look now.','Settings, Keep a copy: save your year to a file. Saving is pretend in this test.']},
  {id:'jan',date:'2 Jan 2027',today:'2 Jan',mon:'Jan',line:'Opens it just after New Year',start:'JanWelcome',
   map:{HomeC:'JanHomeNew',JanHome:'JanHomeNew',DecHome:'JanHomeNew',DecMoments:'DecMomentsNew',DecWheel:'DecWheelNew',Seeds:'SeedsEmpty',RecapTab:'PastYearsNew',PastYears:'PastYearsNew'},
   sub:{RecapDone:[['Wrapped on 14 Dec','Wrapped on 2 Jan']],SeedsEmpty:[['>2026</span>','>2027</span>']],Seeds:[['>2026</span>','>2027</span>']]},
@@ -75,20 +80,20 @@ const PEOPLE=[
  {id:'dec',date:'28 Dec 2026',today:'28 Dec',mon:'Dec',line:'Opens it between Christmas and New Year',start:'DecWelcome',
   map:{HomeC:'DecHomeNew',DecHome:'DecHomeNew',DecMoments:'DecMomentsNew',DecWheel:'DecWheelNew',Seeds:'SeedsEmpty',RecapTab:'PastYearsNew',PastYears:'PastYearsNew'},
   sub:{RecapDone:[['Wrapped on 14 Dec','Wrapped on 28 Dec']],PastYearsNew:[['background:#18B26B;color:#fff;padding:5px 10px;border-radius:999px">2027','background:#2445FF;color:#fff;padding:5px 10px;border-radius:999px">2026']]},
-  tips:['Home goes straight to Wrap my year.','Step 2: jot seeds you remember. Step 3: pick petals, then score your Wheel of Life.','Your recap uses only what you add.','Save your card, then plant 2027.']}
+  tips:['Home goes straight to Wrap my year.','Step 2: jot seeds you remember. Step 3: pick petals, then score your Wheel of Life.','Your recap uses only what you add.','Save your card, then plant 2027. Saving is pretend in this test.']}
 ];
 const HOMES=['HomeC','HomeEmpty','JanHome','JanHomeNew','DecHome','DecHomeNew','NewYearHome'];
 const PLANT=['PlantIntro','PlantHopes','DecAhead'];
 const TEXT={'RecapA|Save card':'RecapShare','RecapA|Share':'RecapShare'};let viaShare=false;
 let person=PEOPLE[0],ff=false,uname='',mine=[],seedSel='',cur=null,comp=null,tplEl=null,hist=[],G=null,ctx='onboard',sampleView=false;
-function newG(){return {live:true,year:2027,today:person.today,petals:[],scores:{},scoredOn:'',why:{},notice:'',lift:'',step:'',liftPlanted:false,hopes:{},hwhy:{},word:'',wordWhy:'',letter:'',words:[],seeds:[],jot:['','',''],prompts:{},type:'',sel:'',seedSel:'',seedK:{},nudge:null,nudgeOff:false,lastScores:{},planted:false,wrapped:false,started:false}}
+function newG(){return {live:true,year:2027,today:person.today,petals:[],scores:{},scoredOn:'',why:{},notice:'',lift:'',step:'',liftPlanted:false,hopes:{},hwhy:{},word:'',wordWhy:'',letter:'',words:[],seeds:[],jot:['','',''],prompts:{},type:'',sel:'',seedSel:'',seedK:{},nudge:null,nudgeOff:false,lastScores:{},planted:false,wrapped:false,started:false,late:!!person.late,lastCopy:'',copyOff:false,remind:false}}
 function sampleG(){const g=newG();g.today='14 Oct';g.petals=SAMPLEG.petals.map(p=>Object.assign({},p));g.seeds=SAMPLEG.seeds.map(x=>Object.assign({},x));g.started=true;return g}
 function cut80(v){return v.length>80?v.slice(0,79).trimEnd()+'…':v}
 function syncSeeds(){if(!G)return;const base=ff?SAMPLEG.seeds.map(x=>Object.assign({},x)):[];
   const own=mine.map(m=>({t:m.t,k:G.seedK[m.t]||m.k||'',m:m.m,when:m.when}));
   const jot=(G.jot||[]).map(t=>(t||'').trim()).filter(Boolean).map(t=>({t:t,k:G.seedK[t]||'',m:'',when:''}));
   G.seeds=own.concat(jot,base)}
-function home(){if(ff)return 'HomeC';if(person.id==='feb')return 'HomeEmpty';if(person.id==='dec')return 'DecHomeNew';return (G.wrapped||G.planted||G.started)?'NewYearHome':'JanHomeNew'}
+function home(){if(ff)return 'HomeC';if(person.yr)return 'HomeEmpty';if(person.id==='dec')return 'DecHomeNew';return (G.wrapped||G.planted||G.started)?'NewYearHome':'JanHomeNew'}
 const host=document.getElementById('host');
 const sr=host.attachShadow({mode:'open'});
 class DCLogic{constructor(){this.state={};this.props={}}setState(x){this.state=Object.assign({},this.state,typeof x==='function'?x(this.state,this.props):x);if(this._r&&this._live)this._r()}}
@@ -123,12 +128,16 @@ function hopesN(){return Object.values(G.hopes||{}).filter(x=>(x||'').trim()).le
 function hopesSub(){const n=hopesN();const p=[];if(n)p.push(n+(n>1?' hopes':' hope'));if(G.word)p.push('Word: '+esc(G.word));return p.join(' · ')||'Not yet'}
 function src(name,s){let t=s;
   if(seedSel&&/^Seed(Edit|Date|Delete)$/.test(name)){t=t.split('Penang food trip').join(esc(seedSel));if(mine.some(m=>m.t===seedSel)){t=t.split('12 Oct 2026').join('Today').split("s.sel===undefined?'makan'").join("s.sel===undefined?''")}}
-  if(G&&!sampleView&&/^Recap(Share|Done)$/.test(name)){const n=(G.card&&G.card.words===false)?2:(G.words||[]).length;const big=name==='RecapShare';const fs=big?(n<=3?28:n<=5?24:n<=8?20:16):(n<=3?16:n<=5?14:n<=8?12:11);t=t.replace(/font-size:(28|16)px;font-weight:900;line-height:1">Full, tender\./,'font-size:'+fs+'px;font-weight:900;line-height:1.05">Full, tender.').replace(/(font-style:italic;font-size:(18|11)px;line-height:1\.15)(">Penang food trip)/,'$1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden$3')}
+  if(G&&!sampleView&&/^Recap(Share|Done)$/.test(name)){const n=(G.card&&G.card.words===false)?2:(G.words||[]).length;const big=true;const fs=big?(n<=3?28:n<=5?24:n<=8?20:16):(n<=3?16:n<=5?14:n<=8?12:11);t=t.replace(/font-size:(28|16)px;font-weight:900;line-height:1">Full, tender\./,'font-size:'+fs+'px;font-weight:900;line-height:1.05">Full, tender.').replace(/(font-style:italic;font-size:(18|11)px;line-height:1\.15)(">Penang food trip)/,'$1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden$3')}
   if(G&&!sampleView&&/^Recap(Share|Done)$/.test(name)){t=t.split('Full, tender.').join(esc(wordsLine())).split('Penang food trip · new role · Ah Ma’s 90th').join(seedsLine()).split('>The Free Spirit<').join('>'+esc((G.card&&G.card.type===false)?'':(G.type||''))+'<').split('>6 hopes · rest<').join('>'+hopesSub()+'<');if(!G.planted)t=t.split('<a href="MyHopes.dc.html"').join('<a href="PlantIntro.dc.html"').split('>My 2027 hopes<').join('>Plant 2027<')}
-  if(G&&!ff&&G.wrapped&&name==='DecHomeNew'){t=t.split('Time to wrap').join('You wrapped').split('Your words, your seeds, one recap.').join('Play it again any time.').split('<a href="DecWords.dc.html"').join('<a href="RecapDone.dc.html"').split('Wrap my year').join('See my recap')}
+  if(G&&!ff&&G.wrapped&&name==='DecHomeNew'){t=t.split('Ready to wrap<br>2026?').join('You wrapped<br>2026.').split('About 10 minutes. Stop any time.').join('Play it again any time.').split('<a href="DecWords.dc.html"').join('<a href="RecapDone.dc.html"').split('Wrap my year').join('See my recap')}
+  if(ctx==='fresh'&&name==='PetalReveal'){t=t.split('Start with one seed: a moment from this week, big or small. No catching up needed.').join('Plant a hope for the year in each, or skip for now.').split('href="HomeEmpty.dc.html" data-yb-late="1"').join('href="PlantHopes.dc.html"').split('>Plant my first seed<').join('>Plant my hopes<').replace(/<a href="PlantHopes\.dc\.html"( style="[^"]*">)Plant hopes first<\/a>/,'<a href="HomeEmpty.dc.html"$1Skip for now</a>')}
+  if(G&&!ff&&/^DecHome(New)?$/.test(name)){if(G.wrapped)t=t.replace(/<a href="#" data-yb="remind"[^>]*>[^<]*<\/a>/,'');else{const after=parseInt(person.today)>=26;t=t.replace(/(data-yb="remind"[^>]*>)Remind me on 26 Dec/,'$1'+(G.remind?'✓ We’ll remind you '+(after?'tomorrow':'on 26 Dec'):(after?'Remind me tomorrow':'Remind me on 26 Dec')))}}
+  if(G&&G.late&&/^Wheel(Empty)?$/.test(name))t=t.split(', plus one optional check-in in June.').join('.');
+  if(G&&G.late&&name==='WheelIntro')t=t.split('Twice a year: in your December wrap, and once in June if you like.').join('A first look now, then in your December wrap. After that, twice a year.');
   if(G&&ctx!=='wrap'&&name==='WheelReflect')t=t.replace(/Wrap 202\d · 3 of 4/g,'Check in');
   if(G&&!ff&&!G.wrapped&&name==='NewYearHome')t=t.split('A single word is enough. Your 2026 seeds are safe in Recap.').join('A single word is enough. Today, yesterday or months ago.')
-  if(G&&!ff&&name==='Settings'){t=t.replace(/(>Your petals<\/span><\/span><span[^>]*>)9</,'$1'+(G.petals.length||8)+'<').split('>Last 2 Dec<').join('>Not yet<');if(G.nudge&&(G.nudge.seeds||G.nudge.wheel))t=t.replace(/(>Nudge me<\/span><\/span><span[^>]*>)Off</,'$1On<')}
+  if(G&&!ff&&name==='Settings'){t=t.replace(/(>Your petals<\/span><\/span><span[^>]*>)9</,'$1'+(G.petals.length||8)+'<').split('>Last 2 Dec<').join('>'+(G.lastCopy?(G.lastCopy===G.today?'Today':G.lastCopy):'Not yet')+'<');if(G.nudge&&(G.nudge.seeds||G.nudge.wheel))t=t.replace(/(>Nudge me<\/span><\/span><span[^>]*>)Off</,'$1On<')}
   if(G&&ctx==='wrap'&&!G.picked&&name==='WheelIntro')t=t.split('>Score my petals<').join('>Pick my petals<');
   if(G&&!ff&&name==='Backup')t=t.replace(/Last saved 2 Dec[^<]*/,'Not saved yet');
   if(G&&!ff&&G.wrapped&&name==='DecHomeNew')t=t.split('A single word is enough. Or wrap 2026 from what you remember.').join('A single word is enough. Today, yesterday or months ago.');
@@ -148,7 +157,7 @@ function render(){
 }
 function resolve(n){
   if(HOMES.includes(n))return home();
-  if(n==='RecapTab'&&!ff&&G&&G.wrapped&&person.id!=='feb')return 'RecapDone';
+  if(n==='RecapTab'&&!ff&&G&&G.wrapped&&!person.yr)return 'RecapDone';
   if(ff)return n;
   return person.map[n]||n}
 function route(n,via){
@@ -192,6 +201,7 @@ function go(name,push=true,via=''){if(window.__ybMusic&&window.__ybMusic.on&&!/^
   sr.innerHTML='<style>'+APPCSS+'*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}.scr{position:relative;width:390px;height:844px;overflow:hidden;background:#FAF7F0}'+B.style+'</style><div class="scr"></div>';
   tplEl=document.createElement('template');tplEl.innerHTML=src(name,B.tpl);
   try{const C=new Function('DCLogic',src(name,B.logic)+'\n;return Component;')(DCLogic);comp=new C();comp.props=Object.assign({},B.props);comp.state=comp.state||{};}catch(e){console.error(e);comp={renderVals:()=>({})}}
+  if(name==='RecapShare'&&G&&G._saveNow){comp.state=Object.assign({},comp.state,{toast:'Saved to your photos'});G._saveNow=false}
   comp._r=render;comp._live=true;render();
   document.getElementById('where').textContent=B.title;
   document.getElementById('back').disabled=!hist.length;
@@ -207,7 +217,7 @@ function ownSeeds(){const j=G?(G.jot||[]).map(t=>(t||'').trim()).filter(Boolean)
 let draft='';
 function inject(){
   const scr=sr.querySelector('.scr');if(!scr)return;
-  if(cur==='RecapTab'&&person.id==='feb'){const h=[...scr.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Past years');if(h){const r=h.parentElement;const nx=r.nextElementSibling;const pv=r.previousElementSibling;if(nx)nx.remove();if(pv&&!pv.children.length)pv.remove();r.remove()}}
+  if(cur==='RecapTab'&&person.yr){const h=[...scr.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Past years');if(h){const r=h.parentElement;const nx=r.nextElementSibling;const pv=r.previousElementSibling;if(nx)nx.remove();if(pv&&!pv.children.length)pv.remove();r.remove()}}
   if(cur==='RecapDone'&&G&&!ff){const r=[...scr.querySelectorAll('a')].find(x=>/^Past years/.test(x.textContent.trim()));if(r)(r.parentElement.style.position==='relative'?r.parentElement:r).remove()}
   if(!HOMES.includes(cur)&&!/^Seeds/.test(cur)&&cur!=='RecapShare')return;
   const live=G&&!ff;
@@ -216,6 +226,8 @@ function inject(){
     const cards=[];
     if(hopesN()||G.word)cards.push(`<a data-yb="hopes" href="MyHopes.dc.html" style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:8px 14px 8px 10px;text-decoration:none;color:#17142B">${PETAL}<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:16px">My ${G.year} hopes</span><span style="font-family:'Archivo',sans-serif;font-size:14px;color:#4A4560">${hopesSub()}</span></span><span style="color:#4A4560">${CHEV}</span></a>`);
     if(live&&!G.nudge&&!G.nudgeOff&&!G.nudgeAsked&&ownSeeds().length)cards.push(`<div data-yb="nudge" class="yb-pop" style="height:56px;box-sizing:border-box;display:flex;align-items:center;gap:4px;background:rgba(36,69,255,.07);border-radius:18px;padding:0 8px 0 20px"><span style="flex:1;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B;white-space:nowrap">Nudge me each month?</span><a href="#" data-yb="nudge-off" style="height:40px;display:flex;align-items:center;padding:0 12px;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B;text-decoration:none">Not now</a><a href="#" data-yb="nudge-yes" style="height:36px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:#2445FF;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;text-decoration:none">Yes</a></div>`);
+    if(live&&!G.lastCopy&&!G.copyOff&&ownSeeds().length>=10&&!G.nudgeConfirm)cards.push(`<div data-yb="nudge" class="yb-pop" style="height:56px;box-sizing:border-box;display:flex;align-items:center;gap:4px;background:rgba(24,178,107,.09);border-radius:18px;padding:0 8px 0 20px"><span style="flex:1;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B;white-space:nowrap">Keep a copy of your year?</span><a href="#" data-yb="copy-off" style="height:44px;display:flex;align-items:center;padding:0 12px;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B;text-decoration:none">Not now</a><a href="#" data-yb="copy-yes" style="height:40px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:#2445FF;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;text-decoration:none">Save</a></div>`);
+    if(live&&G.copyConfirm)cards.push(`<div data-yb="nudge" style="height:56px;box-sizing:border-box;display:flex;align-items:center;background:rgba(24,178,107,.09);border-radius:18px;padding:0 20px"><span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B">Copy saved. Find it in <a href="Backup.dc.html" style="color:#2445FF;text-decoration:none">Settings</a>.</span></div>`);
     if(live&&G.nudgeConfirm)cards.push(`<div data-yb="nudge" style="height:56px;box-sizing:border-box;display:flex;align-items:center;background:rgba(36,69,255,.07);border-radius:18px;padding:0 20px"><span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B">Done. Change it in <a href="Nudges.dc.html" style="color:#2445FF;text-decoration:none">Settings</a>.</span></div>`);
     if(cards.length){const box=document.createElement('div');box.style.cssText='display:flex;flex-direction:column;gap:10px';box.innerHTML=cards.join('');
       const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026)$/.test(x.textContent.trim()));
@@ -235,7 +247,7 @@ function inject(){
     const all=[...box.querySelectorAll('a[href="#"]:not([data-yb]),a[href="SeedEdit.dc.html"]')];all.slice(3).forEach(x=>x.remove());
     return}
   const empty=[...scr.querySelectorAll('div')].find(d=>d.firstElementChild&&/^Your first seed goes here$/.test((d.children[1]||{}).textContent||''));
-  if(empty){empty.style.cssText='position:absolute;left:20px;right:20px;top:140px;display:flex;flex-direction:column;gap:10px';empty.innerHTML='<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:19px">'+({feb:'February',jan:'January',dec:'December'}[person.id])+'</div>'+OWN.map(card).join('')}
+  if(empty){empty.style.cssText='position:absolute;left:20px;right:20px;top:140px;display:flex;flex-direction:column;gap:10px';empty.innerHTML='<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:19px">'+({feb:'February',sep:'September',jan:'January',dec:'December'}[person.id])+'</div>'+OWN.map(card).join('')}
 }
 sr.addEventListener('click',e=>{
   const b=e.composedPath().find(x=>x.localName==='button');if(!b)return;
@@ -243,7 +255,7 @@ sr.addEventListener('click',e=>{
   const inp=[...sr.querySelectorAll('input,textarea')].find(x=>/seed|plant|words/i.test((x.getAttribute('aria-label')||'')+(x.getAttribute('placeholder')||'')))||sr.querySelector('input');
   const v=inp&&inp.value.trim();if(!v)return;
   let k='';const on=sr.querySelector('button[aria-pressed=true]');if(on&&G){const p=G.petals.find(p=>p.n===on.textContent.trim());if(p)k=p.k}
-  draft='';mine.unshift({t:cut80(v),when:'Just now',m:person.mon,k:k});if(G&&k)G.seedK[cut80(v)]=k;
+  const db=sr.querySelector('button[aria-label^="Change date"]');const w=db?db.textContent.replace('▾','').trim():'';draft='';mine.unshift({t:cut80(v),when:(!w||w==='Today')?'Just now':w,m:person.mon,k:k});if(G&&k)G.seedK[cut80(v)]=k;
 },true);
 sr.addEventListener('keydown',e=>{if(e.key==='Enter'&&HOMES.includes(cur)&&e.target.localName==='input'){const b=sr.querySelector('button[aria-label="Save seed"]');if(b){e.preventDefault();b.click()}}});
 sr.addEventListener('input',e=>{if(HOMES.includes(cur)&&e.target.localName==='input')draft=e.target.value;if(/^Name/.test(cur)&&e.target.localName==='input'){const v=e.target.value.trim().replace(/[<>&"']/g,'');uname=v.slice(0,20)}});
@@ -251,9 +263,13 @@ sr.addEventListener('click',e=>{
   const path=e.composedPath();const a=path.find(x=>x.localName==='a'||x.localName==='button');if(!a)return;
   const txt=(a.textContent||'').trim();const key=cur+'|'+txt;
   if(a.dataset&&a.dataset.yb==='nudge-off'){e.preventDefault();if(G){G.nudgeOff=true;G.nudgeAsked=true}render();return}if(a.dataset&&a.dataset.yb==='nudge-yes'){e.preventDefault();if(G){G.nudge={seeds:true,wheel:false};G.nudgeAsked=true;G.nudgeConfirm=true;setTimeout(()=>{if(G){G.nudgeConfirm=false;if(HOMES.includes(cur))render()}},2400)}render();return}
+  if(a.dataset&&a.dataset.yb==='copy-off'){e.preventDefault();if(G)G.copyOff=true;render();return}
+  if(a.dataset&&a.dataset.yb==='copy-yes'){e.preventDefault();if(G){G.lastCopy=G.today;G.copyConfirm=true;setTimeout(()=>{if(G){G.copyConfirm=false;if(HOMES.includes(cur))render()}},2400)}render();return}
+  if(a.dataset&&a.dataset.yb==='remind'){e.preventDefault();if(G){G.remind=true;go(cur,false)}return}
+  if(txt==='Save card'&&G&&cur!=='RecapShare')G._saveNow=true;
   if(TEXT[key]){e.preventDefault();viaShare=(txt==='Share');go(TEXT[key]);return}
   if(cur==='RecapTab'&&txt==='See a sample'){e.preventDefault();sampleView=true;go('RecapA');return}
-  if(cur==='JanHomeNew'&&txt==='Start fresh'){e.preventDefault();ctx='fresh';go('Petals');return}
+  if(cur==='JanHomeNew'&&/^Start fresh/.test(txt)){e.preventDefault();ctx='fresh';go('Petals');return}
   if(a.localName!=='a')return;
   const h=a.getAttribute('href')||'';
   if(a.dataset&&a.dataset.back&&cur==='WheelIntro'&&ctx==='wrap'){e.preventDefault();go('DecPrompts');return}

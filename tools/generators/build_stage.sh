@@ -35,6 +35,11 @@ python3 junetab.py stage/project
 python3 janhome.py stage/project
 python3 polishpass.py stage/project
 python3 arrowpass.py stage/project
+python3 decinvite.py stage/project
+python3 latepass.py stage/project
+python3 keepcopy.py stage/project
+python3 sharepass.py stage/project
+python3 readpass.py stage/project
 python3 noscrollbar.py stage/project
 python3 canvasadd.py stage/project
 echo "Boards in tools/generators/stage/project"
