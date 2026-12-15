@@ -51,7 +51,7 @@ h1 i{color:var(--cob)}
     <div class="now">
       <small>You're on</small>
       <strong id="where">…</strong>
-      <div class="row"><button id="back" type="button">Back</button><button id="restart" type="button">Start over</button><button id="ff" type="button" class="pri" hidden>Jump to October, with seeds</button></div>
+      <div class="row"><button id="back" type="button">Back</button><button id="restart" type="button">Start over</button><button id="ff" type="button" class="pri" hidden>Jump to October, with seeds</button><button id="june" type="button" hidden>See the June invite</button></div>
       <ul class="tips" id="tips"></ul>
     </div>
   </section>
@@ -67,7 +67,7 @@ const PEOPLE=[
   map:{HomeC:'HomeEmpty',Seeds:'SeedsEmpty'},
   noShift:['PlantHopes','PlantIntro','DecAhead','LetterSeal','MyHopes','PetalReveal','WheelReflect'],
   sub:{DecAhead:[['A letter to you, next December','A letter to you, this December']]},
-  tips:['Onboarding: your name, then pick 6 to 12 petals.','After the reveal, plant a hope for any petal, or skip.','Plant a first seed on Home with the arrow.','Wheel tab: Check in scores each petal 1 to 10.','Then jump to October to see a year with seeds.']},
+  tips:['Onboarding: your name, then pick 6 to 12 petals.','After the reveal, plant a hope for any petal, or skip.','Plant a first seed on Home with the arrow.','Wheel tab: scores come in December. Tap See the June invite to try the one mid-year check-in.','Then jump to October to see a year with seeds.']},
  {id:'jan',date:'2 Jan 2027',today:'2 Jan',mon:'Jan',line:'Opens it just after New Year',start:'JanWelcome',
   map:{HomeC:'JanHomeNew',JanHome:'JanHomeNew',DecHome:'JanHomeNew',DecMoments:'DecMomentsNew',DecWheel:'DecWheelNew',Seeds:'SeedsEmpty',RecapTab:'PastYearsNew',PastYears:'PastYearsNew'},
   sub:{RecapDone:[['Wrapped on 14 Dec','Wrapped on 2 Jan']],SeedsEmpty:[['>2026</span>','>2027</span>']],Seeds:[['>2026</span>','>2027</span>']]},
@@ -269,12 +269,14 @@ function pick(p){person=p;ff=false;uname='';mine=[];seedSel='';hist=[];cur=null;
 function draw(){
   document.getElementById('who').innerHTML=PEOPLE.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${p===person}"><b>${p.date}</b><span>${p.line}</span></button>`).join('');
   document.getElementById('tips').innerHTML=person.tips.map(t=>`<li>${t}</li>`).join('');
+  document.getElementById('june').hidden=!person.ff;
   const f=document.getElementById('ff');f.hidden=!person.ff;f.textContent=ff?'Back to day one':'Jump to October, with seeds';
   document.getElementById('dateTag').textContent='Phone date: '+person.date+(ff?' → October':'');
 }
 document.getElementById('who').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(PEOPLE[+b.dataset.i])});
 document.getElementById('back').addEventListener('click',()=>{if(hist.length)go(hist.pop(),false)});
 document.getElementById('restart').addEventListener('click',()=>pick(person));
+document.getElementById('june').addEventListener('click',()=>{go('HomeJune',true)});
 document.getElementById('ff').addEventListener('click',()=>{ff=!ff;hist=[];cur=null;mine=[];ctx='year';sampleView=false;G=ff?sampleG():newG();go(ff?'HomeC':person.start,false);draw()});
 const scr=document.getElementById('screen'),pw=document.getElementById('pw');
 function fit(){const avail=Math.min(window.innerHeight-90,pw.parentElement.clientWidth*844/390-40);const k=Math.max(.5,Math.min(1,avail/844));host.style.transform=`scale(${k})`;scr.style.width=390*k+'px';scr.style.height=844*k+'px'}

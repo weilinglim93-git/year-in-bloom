@@ -24,7 +24,7 @@ outh('WheelIntro', 'What’s a Wheel of Life?', f'''{subhead('', 'Wheel.dc.html'
 <div style="{BODY};font-size:16px;line-height:1.45">Your life, split into petals like Love, Health and Work. Rate how satisfied you feel with each, from 1 to 10. Join the dots and you see your shape: where life feels full and where it feels thin.</div>
 <div style="{BODY};font-size:16px;line-height:1.45;background:#fff;border-radius:18px;padding:12px 16px">It shows how things feel right now. A low petal can have many reasons.</div>
 {para('How many petals?', 'Most people pick 8. Anywhere from 6 to 12 works. Choose the parts your life is made of.')}
-{para('How often?', 'Whenever life shifts, or every few months. What you do with it matters more than how often.')}
+{para('How often?', 'Twice a year: in your December wrap, and once in June if you like. What you do with it matters more than how often.')}
 </div>
 <div style="position:absolute;left:24px;right:24px;bottom:30px;display:flex;flex-direction:column;gap:2px">{btn('Score my petals', 'DecWheel.dc.html')}{textlink('Not now', 'Wheel.dc.html').replace('<a ', '<a data-back="1" ')}</div>''', INTRO_LOGIC, '#F4F6FC')
 
