@@ -23,10 +23,11 @@ else:
     t = one(t, '>Your shape is a starting point. What do you notice?</div>',
             '>The longer the petal, the higher your score. Most shapes are uneven, and that’s normal.</div>')
     OLD_SVG = '<div style="display:flex;justify-content:center"><svg viewBox="-6 -6 212 212" role="img" aria-label="Your Wheel of Life" style="width:190px;height:190px;overflow:visible">'
+    # her ask 1:49pm: no dotted rings (confusing) and no example answers in the +1 boxes (they skip people's own thinking)
     RINGS = ('<circle cx="100" cy="100" r="94" fill="none" stroke="#17142B" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 4"></circle>'
              '<circle cx="100" cy="100" r="62.5" fill="none" stroke="#17142B" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 4"></circle>')
     NEW_SVG = ('<div data-yb-key="1" style="position:relative;flex:none;height:290px;margin:0 -10px">'
-               '<svg viewBox="-6 -6 212 212" role="img" aria-label="Your Wheel of Life" style="position:absolute;left:50%;top:145px;width:200px;height:200px;transform:translate(-50%,-50%);overflow:visible">' + RINGS)
+               '<svg viewBox="-6 -6 212 212" role="img" aria-label="Your Wheel of Life" style="position:absolute;left:50%;top:145px;width:200px;height:200px;transform:translate(-50%,-50%);overflow:visible">')
     t = one(t, OLD_SVG, NEW_SVG)
     t = one(t, '<polygon points="{{ poly }}" fill="rgba(255,255,255,.18)" stroke="#17142B" stroke-width="2" stroke-linejoin="round"></polygon>',
             '<polygon points="{{ poly }}" fill="rgba(255,255,255,.18)" stroke="#17142B" stroke-opacity=".7" stroke-width="1.6" stroke-linejoin="round"></polygon>')
@@ -34,8 +35,7 @@ else:
               f'{A};font-size:{{{{ b.fs }}}};line-height:1.15;color:#17142B;background:rgba(255,255,255,.78);border-radius:10px;padding:2px 7px;{{{{ b.pos }}}}">'
               '{{ b.n }} <b style="font-variant-numeric:tabular-nums">{{ b.v }}</b></span></sc-for>')
     t = one(t, '<circle cx="100" cy="100" r="11" fill="#FFE14D" stroke="#17142B" stroke-width="1.5"></circle></svg></div>',
-            '<circle cx="100" cy="100" r="11" fill="#FFE14D" stroke="#17142B" stroke-width="1.5"></circle></svg>' + LABELS + '</div>'
-            f'<div style="text-align:center;{A};font-size:13px;color:#4A4560;margin-top:-6px">Dotted rings mark 5 and 10.</div>')
+            '<circle cx="100" cy="100" r="11" fill="#FFE14D" stroke="#17142B" stroke-width="1.5"></circle></svg>' + LABELS + '</div>')
     t = one(t, '>Fullest: <b>{{ fullest }}</b>', '>Most full: <b>{{ fullest }}</b>')
     t = one(t, '>Thinnest: <b>{{ lowest }}</b>', '>Most room to grow: <b>{{ lowest }}</b>')
     KIND = (f'<sc-if value="{{{{ lowNote }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="text-align:center;font-family:\'Instrument Serif\',serif;font-style:italic;font-size:19px;line-height:1.3;color:#3C3752;padding:0 8px">'
@@ -78,9 +78,7 @@ if 'data-yb-plus' not in t:
             f'{A};font-size:16px;line-height:1.4;color:#17142B;box-shadow:inset 0 0 0 1px #E6E1EF;resize:none;min-height:60px"></textarea></label></sc-for>'
             f'<sc-if value="{{{{ hasPlus }}}}" hint-placeholder-val="{{{{ true }}}}"><span style="{A};font-size:14px;line-height:1.4;color:#4A4560">{{{{ plusNote }}}}</span></sc-if></div>')
     t = t[:i] + PLUS + t[j:]
-    LOG = ("const PH={love:'One proper date a month',family:'Sunday dinner, phones down',friends:'One catch-up a month',health:'A walk twice a week, in bed by 12',work:'Leaving on time twice a week',"
-           "money:'Putting a little aside each month',growth:'Ten minutes of reading before bed',fun:'One new thing a month',makan:'Cooking at home once a week',rest:'One slow Sunday a month'};"
-           "const work=s.w!==undefined?s.w:(G?(G.work||(G.lift?[G.lift]:[])):['health','money']);"
+    LOG = ("const work=s.w!==undefined?s.w:(G?(G.work||(G.lift?[G.lift]:[])):['health','money']);"
            "const plusT=s.pt!==undefined?s.pt:(G?(G.plus||{}):{health:'Swim once a week, even a short one'});"
            "const sealedAll=!!(G&&G.planted);"
            "const savePlus=(k,v)=>{const pt=Object.assign({},plusT,{[k]:v});if(G){const old=(G.plus||{})[k]||'';G.plus=pt;"
@@ -92,7 +90,7 @@ if 'data-yb-plus' not in t:
            "dot:on?'background:'+a.c:'box-shadow:inset 0 0 0 1.5px '+a.c};}),"
            "plus:work.map(k=>A.find(a=>a.k===k)).filter(Boolean).map(a=>{const v=sc[a.k];return {n:a.n,v:v||'–',dot:'background:'+a.c,"
            "ask:!v?'What would a little better look like?':v>=10?'What would keeping it at 10 look like?':'What would a '+(v+1)+' look like?',"
-           "ph:PH[a.k]||'Something small you’d notice',text:plusT[a.k]||'',type:(e)=>savePlus(a.k,e.target.value)};}),"
+           "ph:'In your own words',text:plusT[a.k]||'',type:(e)=>savePlus(a.k,e.target.value)};}),"
            "hasPlus:work.length>0,plusNote:sealedAll?'These go under your hopes as “Since then” lines, or become a hope on an empty petal.':'These become the first hopes on those petals when you plant 2027. You can change them there.',")
     t = one(t, "return {labels:labels,", LOG + "return {" + RET + "labels:labels,")
     # the old single-petal chips key is now overridden: drop it

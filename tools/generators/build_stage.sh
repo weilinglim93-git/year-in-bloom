@@ -23,5 +23,6 @@ python3 junepass.py stage/project
 python3 junehome.py stage/project
 python3 slowpass.py stage/project
 python3 shapekey.py stage/project
+python3 scorepass.py stage/project
 python3 canvasadd.py stage/project
 echo "Boards in tools/generators/stage/project"
