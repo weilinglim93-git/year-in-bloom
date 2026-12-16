@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Her ask (16 Dec 3:38pm): more introduction at the start, "like a garden journey".
-Rewrites the walk-through (board YearGlance, same name so routing keeps working) as ONE soft-focus garden
+Writes board GardenJourney (was the walk-through for 2 hours; she then chose the gradient cards back) as ONE soft-focus garden
 that pans as you go: 5 stops (blur -> seed -> flower -> December opens -> every year leaves a flower),
 Skip on every stop, back from stop 2. Style: the deck's Soft focus garden + swirl (pinwheel) petals.
 Old three cards stay in gen/glance.py. Idempotent (rewrites the board)."""
@@ -135,8 +135,8 @@ body = (f'<div data-yb-glance data-yb-garden style="width:390px;height:844px;pos
         '<sc-if value="{{ notFirst }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ prev }}" aria-label="Back"'
         f' style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:{INK};cursor:pointer;padding:0">{BACK}</button></sc-if>'
         '<sc-if value="{{ first }}" hint-placeholder-val="{{ true }}"><span style="width:44px;height:44px"></span></sc-if>'
-        '<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><a href="{{ goHref }}" data-yb-glancego data-yb-skip '
-        f'style="{BODY};font-weight:700;font-size:16px;color:{INK};text-decoration:none;min-height:44px;display:flex;align-items:center">Skip</a></sc-if></div>'
+        '<a href="{{ goHref }}" data-yb-glancego data-yb-skip '
+        f'style="{BODY};font-weight:700;font-size:16px;color:{INK};text-decoration:none;min-height:44px;display:flex;align-items:center">Skip</a></div>'
         # words
         f'<div style="position:absolute;left:28px;right:28px;top:548px;display:flex;flex-direction:column;gap:10px">'
         f'<h1 style="margin:0;{DISP};font-weight:900;font-size:30px;line-height:1.02">{{{{ title }}}}</h1>'
@@ -147,9 +147,9 @@ body = (f'<div data-yb-glance data-yb-garden style="width:390px;height:844px;pos
         f'<div aria-label="{{{{ stepLabel }}}}" style="display:flex;align-items:center;gap:6px">{dots}</div>'
         f'<button type="button" onClick="{{{{ next }}}}" aria-label="Next" class="yb-btn" style="width:64px;height:64px;border-radius:50%;border:0;background:{INK};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">{ARROW}</button></div></sc-if>'
         '<sc-if value="{{ last }}" hint-placeholder-val="{{ false }}">'
-        f'<div style="position:absolute;left:28px;right:28px;bottom:28px;display:flex;flex-direction:column;gap:12px">'
-        f'<a href="{{{{ goHref }}}}" data-yb-glancego class="yb-btn" style="display:block;text-align:center;background:{INK};color:#fff;{BODY};font-weight:700;font-size:18px;padding:19px;border-radius:999px;text-decoration:none">Let’s go</a>'
-        f'<p style="margin:0;text-align:center;{BODY};font-size:14px;color:#4A4560">Free, and all yours. Your year lives on this phone.</p></div></sc-if>'
+        f'<div style="position:absolute;left:28px;right:28px;bottom:36px;display:flex;align-items:center;justify-content:space-between">'
+        f'<div aria-label="{{{{ stepLabel }}}}" style="display:flex;align-items:center;gap:6px">{dots}</div>'
+        f'<a href="YearGlance.dc.html" data-yb-gwcards="1" aria-label="Next" class="yb-btn" style="width:64px;height:64px;border-radius:50%;background:{INK};color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none">{ARROW}</a></div></sc-if>'
         '</div>')
 
 CSS = '''<style>/*yb-garden*/
@@ -175,7 +175,7 @@ JS = ("renderVals(){const s=this.state||{};const set=(o)=>this.setState(o);const
       "const G=(typeof YIB!=='undefined'&&YIB&&YIB.live)?YIB:null;\n"
       "const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\n"
       "const td=(G&&G.today)||'10 Feb';const mi=Math.max(0,MO.indexOf((td.split(' ')[1]||'Feb').slice(0,3)));\n"
-      "const KEEP=mi===11?'It’s December, so start by wrapping this year from what you remember. Your first flower opens now.':mi===0?'Wrap last year from memory, or start fresh. Every year you wrap leaves a flower in your garden.':'Wrap your year into a recap to keep, plant hopes for the next, and watch your garden grow.';\n"
+      "const KEEP='Wrap your year into a recap to keep, plant hopes for the next, and watch your garden grow.';\n"
       "const ST=" + json.dumps(STOPS, ensure_ascii=False) + ";\n"
       "const D={};for(let i=0;i<N;i++){D['d'+i+'w']=i===c?'22px':'8px';D['d'+i+'c']=i<=c?'#17142B':'rgba(23,20,43,.2)';}\n"
       "return Object.assign(D,{c0:c===0,first:c===0,notFirst:c>0,last:c===N-1,notLast:c<N-1,sx:(-c*390)+'px',sceneCls:'yb-gw-s'+c,\n"
@@ -184,9 +184,18 @@ JS = ("renderVals(){const s=this.state||{};const set=(o)=>this.setState(o);const
       "goHref:mi===11?'NameDec.dc.html':mi===0?'NameJan.dc.html':'Name.dc.html'});}")
 
 html = _page('Walk-through', body + CSS, logic=JS)
-open(P + 'YearGlance.dc.html', 'w', encoding='utf-8').write(html)
+open(P + 'GardenJourney.dc.html', 'w', encoding='utf-8').write(html)
 cj = json.load(open(P + 'canvas.json'))
+# 16 Dec 6:08pm HER PICK: garden first, then the three gradient cards (YearGlance), then Name.
+# Skip on any garden stop skips both. SplashFirst's Begin now opens the garden.
 if 'YearGlance.dc.html' in cj['boards']:
-    cj['boards']['YearGlance.dc.html']['title'] = 'Walk-through: a garden journey (first open, after the opening screen)'
+    cj['boards']['YearGlance.dc.html']['title'] = 'Walk-through 2 of 2: three cards (after the garden journey)'
+cj['boards']['GardenJourney.dc.html'] = {'h': 844, 'w': 390, 'is_interactive': True, 'x': 4700, 'y': 2500,
+    'title': 'Walk-through 1 of 2: a garden journey (first open, after the opening screen)'}
+cj['boards']['GardenJourney.dc.html']['title'] = 'Walk-through 1 of 2: a garden journey (first open, after the opening screen)'
+if 'GardenJourney.dc.html' not in cj.get('order', []):
+    o = cj.setdefault('order', []); o.insert(o.index('YearGlance.dc.html') + 1 if 'YearGlance.dc.html' in o else len(o), 'GardenJourney.dc.html')
 json.dump(cj, open(P + 'canvas.json', 'w'), ensure_ascii=False)
+sf = open(P + 'SplashFirst.dc.html').read().replace('href="YearGlance.dc.html"', 'href="GardenJourney.dc.html"')
+open(P + 'SplashFirst.dc.html', 'w').write(sf)
 print('garden walk ok')

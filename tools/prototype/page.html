@@ -63,21 +63,21 @@ const BOARDS=/*BOARDS*/null;
 const APPCSS=/*APPCSS*/"";
 const SAMPLEG=/*SAMPLEG*/null;
 const PEOPLE=[
- {id:'feb',date:'10 Feb 2027',today:'10 Feb',mon:'Feb',line:'Opens it in February, a normal month',start:'YearGlance',shift:true,ff:true,yr:true,
+ {id:'feb',date:'10 Feb 2027',today:'10 Feb',mon:'Feb',line:'Opens it in February, a normal month',start:'GardenJourney',shift:true,ff:true,yr:true,
   map:{HomeC:'HomeEmpty',Seeds:'SeedsEmpty'},
   noShift:['PlantHopes','PlantIntro','DecAhead','LetterSeal','MyHopes','PetalReveal','WheelReflect'],
   sub:{DecAhead:[['A letter to you, next December','A letter to you, this December']]},
   tips:['Onboarding: your name, then pick 6 to 12 petals.','After the reveal, plant your first seed. Hopes are optional.','Plant a first seed on Home with the arrow.','Wheel tab: scores come in December. Tap See the June invite to try the one mid-year check-in.','Then jump to October to see a year with seeds.']},
- {id:'sep',date:'1 Sep 2027',today:'1 Sep',mon:'Sep',line:'Starts late in the year',start:'YearGlance',shift:true,yr:true,late:true,
+ {id:'sep',date:'1 Sep 2027',today:'1 Sep',mon:'Sep',line:'Starts late in the year',start:'GardenJourney',shift:true,yr:true,late:true,
   map:{HomeC:'HomeEmpty',Seeds:'SeedsEmpty'},
   noShift:['PlantHopes','PlantIntro','DecAhead','LetterSeal','MyHopes','PetalReveal','WheelReflect'],
   sub:{DecAhead:[['A letter to you, next December','A letter to you, this December']]},
   tips:['Onboarding: your name, then your petals.','Plant a seed from today, or tap Add one from earlier this year.','Wheel tab: June has passed, so you get an optional first look now.','Settings, Keep a copy: save your year to a file. Saving is pretend in this test.']},
- {id:'jan',date:'2 Jan 2027',today:'2 Jan',mon:'Jan',line:'Opens it just after New Year',start:'YearGlance',
+ {id:'jan',date:'2 Jan 2027',today:'2 Jan',mon:'Jan',line:'Opens it just after New Year',start:'GardenJourney',
   map:{HomeC:'JanHomeNew',JanHome:'JanHomeNew',DecHome:'JanHomeNew',DecMoments:'DecMomentsNew',DecWheel:'DecWheelNew',Seeds:'SeedsEmpty',RecapTab:'PastYearsNew',PastYears:'PastYearsNew'},
   sub:{RecapDone:[['Wrapped on 14 Dec','Wrapped on 2 Jan']],SeedsEmpty:[['>2026</span>','>2027</span>']],Seeds:[['>2026</span>','>2027</span>']]},
   tips:['Home asks: wrap last year, or start fresh.','Start fresh: pick your petals, plant a hope in each, a word and a letter.','Wrap last year: words, seeds you remember, petals, your Wheel of Life, then your recap.','After the recap and your card: plant 2027.']},
- {id:'dec',date:'28 Dec 2026',today:'28 Dec',mon:'Dec',line:'Opens it between Christmas and New Year',start:'YearGlance',
+ {id:'dec',date:'28 Dec 2026',today:'28 Dec',mon:'Dec',line:'Opens it between Christmas and New Year',start:'GardenJourney',
   map:{HomeC:'DecHomeNew',DecHome:'DecHomeNew',DecMoments:'DecMomentsNew',DecWheel:'DecWheelNew',Seeds:'SeedsEmpty',RecapTab:'PastYearsNew',PastYears:'PastYearsNew'},
   sub:{RecapDone:[['Wrapped on 14 Dec','Wrapped on 28 Dec']],PastYearsNew:[['background:#18B26B;color:#fff;padding:5px 10px;border-radius:999px">2027','background:#2445FF;color:#fff;padding:5px 10px;border-radius:999px">2026']]},
   tips:['Home goes straight to Wrap my year.','Step 2: jot seeds you remember. Step 3: pick petals, then score your Wheel of Life.','Your recap uses only what you add.','Save your card, then plant 2027. Saving is pretend in this test.']}
@@ -104,7 +104,7 @@ const one=t=>{const m=(t||'').match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);return m&
 function DISP(e){const f=this.__h&&this.__h[e.type];if(f)try{f(e)}catch(err){console.error(err)}}
 /* Scoring screens update in place instead of being rebuilt on every tap. Rebuilding re-created the blurred
    background layers each time, which is what made taps on the numbers feel laggy on a phone. */
-const MORPH=new Set(['WheelCheckIn','DecWheel','DecWheelNew','SeedEdit','PlantHopes','YearGlance']);/*yb-feelp*//*yb-hwhy*/
+const MORPH=new Set(['WheelCheckIn','DecWheel','DecWheelNew','SeedEdit','PlantHopes','GardenJourney']);/*yb-feelp*//*yb-hwhy*/
 function feelShow(sel){setTimeout(()=>{const el=sr.querySelector(sel);if(!el)return;const box=el.closest('div[style*="overflow-y:auto"]');if(!box)return;const sv=[...sr.querySelectorAll('a')].find(x=>/^Save changes$/.test(x.textContent.trim()));const b=box.getBoundingClientRect();const lim=Math.min(b.bottom,sv?sv.getBoundingClientRect().top:b.bottom)-16;const r=el.getBoundingClientRect();const k=box.offsetHeight?b.height/box.offsetHeight:1;const over=(r.bottom-lim)/k;if(over>0)box.scrollTo({top:Math.min(box.scrollTop+over,box.scrollHeight-box.clientHeight),behavior:'smooth'})},120)}
 function morph(a,b){
   if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
@@ -145,19 +145,19 @@ function hopesSub(){const n=hopesN();const p=[];if(n)p.push(n+(n>1?' hopes':' ho
 function src(name,s){let t=s;
   if(seedSel&&/^Seed(Edit|Date|Delete)$/.test(name)){t=t.split('Penang food trip').join(esc(seedSel));if(mine.some(m=>m.t===seedSel)){t=t.split('12 Oct 2026').join('Today').split("s.sel===undefined?'makan'").join("s.sel===undefined?''")}}
   if(G&&!sampleView&&/^Recap(Share|Done)$/.test(name)){const n=(G.card&&G.card.words===false)?2:(G.words||[]).length;const big=true;const fs=big?(n<=3?28:n<=5?24:n<=8?20:16):(n<=3?16:n<=5?14:n<=8?12:11);t=t.replace(/font-size:(28|16)px;font-weight:900;line-height:1">Full, tender\./,'font-size:'+fs+'px;font-weight:900;line-height:1.05">Full, tender.').replace(/(font-style:italic;font-size:(18|11)px;line-height:1\.15)(">Penang food trip)/,'$1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden$3')}
-  if(G&&!sampleView&&/^Recap(Share|Done)$/.test(name)){t=t.split('Full, tender.').join(esc(wordsLine())).split('Penang food trip · new role · Ah Ma’s 90th').join(seedsLine()).split('>The Free Spirit<').join('>'+esc((G.card&&G.card.type===false)?'':(G.type||''))+'<').split('>6 hopes · rest<').join('>'+hopesSub()+'<');if(!G.planted)t=t.split('<a href="MyHopes.dc.html"').join('<a href="PlantIntro.dc.html"').split('>My 2027 hopes<').join('>Plant 2027<')}
-  if(G&&!ff&&G.wrapped&&name==='DecHomeNew'){t=t.split('Ready to wrap<br>2026?').join('You wrapped<br>2026.').split('About 10 minutes. Stop any time.').join('Play it again any time.').split('<a href="DecWords.dc.html"').join('<a href="RecapDone.dc.html"').split('Wrap my year').join('See my recap')}
+  if(G&&!sampleView&&/^Recap(Share|Done)$/.test(name)){t=t.split('Full, tender.').join(esc(wordsLine())).split('Penang food trip · new role · Ah Ma’s 90th').join(seedsLine()).split('>The Free Spirit<').join('>'+esc((G.card&&G.card.type===false)?'':(G.type||''))+'<').split('>6 hopes · rest<').join('>'+hopesSub()+'<');if(!G.planted)t=t.split('<a href="MyHopes.dc.html"').join('<a href="PlantIntro.dc.html"').split('>My hopes<').join('>Plant my hopes<')}
+  if(G&&!ff&&G.wrapped&&name==='DecHomeNew'){t=t.split('Ready to wrap<br>your year?').join('You wrapped<br>your year.').split('About 10 minutes. Stop any time.').join('Play it again any time.').split('<a href="DecWords.dc.html"').join('<a href="RecapDone.dc.html"').split('Wrap my year').join('See my recap')}
   if(ctx==='fresh'&&name==='PetalReveal'){t=t.split('Start with one seed: a moment from this week, big or small.').join('Plant a hope for the year in each, or skip for now.').split('href="HomeEmpty.dc.html" data-yb-late="1"').join('href="PlantHopes.dc.html"').split('>Plant my first seed<').join('>Plant my hopes<').replace(/<a href="PlantHopes\.dc\.html"( style="[^"]*">)Plant hopes first<\/a>/,'<a href="HomeEmpty.dc.html"$1Skip for now</a>')}
   if(G&&!ff&&/^DecHome(New)?$/.test(name)){if(G.wrapped)t=t.replace(/<a href="#" data-yb="remind"[^>]*>[^<]*<\/a>/,'');else{const after=parseInt(person.today)>=26;t=t.replace(/(data-yb="remind"[^>]*>)Remind me on 26 Dec/,'$1'+(G.remind?'✓ We’ll remind you '+(after?'tomorrow':'on 26 Dec'):(after?'Remind me tomorrow':'Remind me on 26 Dec')))}}
   if(G&&G.late&&/^Wheel(Empty)?$/.test(name))t=t.split(', plus one optional check-in in June.').join('.');
   if(G&&G.late&&name==='WheelIntro')t=t.split('Twice a year: in your December wrap, and once in June if you like.').join('A first look now, then in your December wrap. After that, twice a year.');
   if(G&&!ff&&name==='RecapTab'){const n=ownSeeds().length;t=t.split('>24 seeds, month by month<').join('>'+(n?n+(n===1?' seed':' seeds')+', month by month':'Your first seeds start now')+'<')}
-  if(G&&ctx!=='wrap'&&name==='WheelReflect')t=t.replace(/Wrap 202\d · 3 of 4/g,'Check in');
-  if(G&&!ff&&!G.wrapped&&name==='NewYearHome')t=t.split('A single word is enough. Your 2026 seeds are safe in Recap.').join('A single word is enough. Today, yesterday or months ago.')
+  if(G&&ctx!=='wrap'&&name==='WheelReflect')t=t.replace(/(Wrap 202\d|Your wrap) · 3 of 4/g,'Check in');
+  if(G&&!ff&&!G.wrapped&&name==='NewYearHome')t=t.split('A single word is enough. Last year’s seeds are safe in Recap.').join('A single word is enough. Today, yesterday or months ago.')
   if(G&&!ff&&name==='Settings'){t=t.replace(/(>Your petals<\/span><\/span><span[^>]*>)9</,'$1'+(G.petals.length||8)+'<').split('>Last 2 Dec<').join('>'+(G.lastCopy?(G.lastCopy===G.today?'Today':G.lastCopy):'Not yet')+'<');if(G.nudge&&(G.nudge.seeds||G.nudge.wheel))t=t.replace(/(>Nudge me<\/span><\/span><span[^>]*>)Off</,'$1On<')}
   if(G&&ctx==='wrap'&&!G.picked&&name==='WheelIntro')t=t.split('>Score my petals<').join('>Pick my petals<');
   if(G&&!ff&&name==='Backup')t=t.replace(/Last saved 2 Dec[^<]*/,'Not saved yet');
-  if(G&&!ff&&G.wrapped&&name==='DecHomeNew')t=t.split('A single word is enough. Or wrap 2026 from what you remember.').join('A single word is enough. Today, yesterday or months ago.');
+  if(G&&!ff&&G.wrapped&&name==='DecHomeNew')t=t.split('A single word is enough. Or wrap this year from what you remember.').join('A single word is enough. Today, yesterday or months ago.');
   if(G&&!ff&&name==='CaptureA'&&G.petals.length){t=t.replace(/const C=\[\{.*?\}\];/s,'const C='+JSON.stringify(G.petals.map(p=>({k:p.k,n:p.n,col:p.c,tint:p.c+'33',fg:'#17142B'})))+';')}
   if(uname&&!/^Name/.test(name)){t=t.replace(/\bWei\b/g,uname[0].toUpperCase()+uname.slice(1)).replace(/(font-weight:800;font-size:\d+px;[^"]*">)W</g,'$1'+uname[0].toUpperCase()+'<')}
   if(person.shift&&!(person.noShift||[]).includes(name))t=shiftYears(t);
@@ -279,7 +279,7 @@ function dpClick(e){if(cur!=='SeedDate')return false;const path=e.composedPath()
 /*yb-tour*/
 const TOUR=[
  {f:scr=>scr.querySelector('input[type=text],input:not([type])'),t:'Plant a seed here.',l:'A few words about a moment. Today, yesterday or months ago.',pad:10},
- {f:scr=>{const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026|End of 2027)$/.test(x.textContent.trim()));return h?h.parentElement.parentElement:tabEl(scr,'Seeds')},t:'Your seeds grow here.',l:'The newest show on Home. All of them live in Seeds.',pad:8},
+ {f:scr=>{const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026|End of 2027|End of last year)$/.test(x.textContent.trim()));return h?h.parentElement.parentElement:tabEl(scr,'Seeds')},t:'Your seeds grow here.',l:'The newest show on Home. All of them live in Seeds.',pad:8},
  {f:scr=>tabEl(scr,'Wheel'),t:'Your flower lives here.',l:'Each petal is a part of your life. You score them in December.',pad:6},
  {f:scr=>tabEl(scr,'Recap'),t:'Your year, wrapped.',l:'Each December your seeds become a recap to keep. Past years stay here.',pad:6}];
 function tabEl(scr,n){return [...scr.querySelectorAll('a')].find(a=>a.textContent.trim()===n&&/\.dc\.html$/.test(a.getAttribute('href')||''))}
@@ -325,14 +325,14 @@ function inject(){
     if(live&&G.cue)cards.push(`<div data-yb="nudge" data-yb-cuecard class="yb-pop" style="display:flex;flex-direction:column;gap:10px;background:rgba(36,69,255,.07);border-radius:20px;padding:14px 16px"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;color:#17142B">Planted. Who or where?</span><span style="font-family:'Archivo',sans-serif;font-size:14px;color:#17142B">It helps you remember “${esc(G.cue.t)}” in December.</span></span><span style="display:flex;gap:8px;align-items:center"><input data-yb-cue aria-label="Who or where" placeholder="with Ma, at Bedok…" style="all:unset;flex:1;min-width:0;height:44px;border-radius:14px;background:#fff;padding:0 14px;font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:#17142B"><a href="#" data-yb="cue-add" style="height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:#2445FF;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;text-decoration:none">Add</a><a href="#" data-yb="cue-skip" style="height:44px;display:flex;align-items:center;padding:0 8px;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B;text-decoration:none">Skip</a></span></div>`);
     if(live&&G.nudgeConfirm)cards.push(`<div data-yb="nudge" style="height:56px;box-sizing:border-box;display:flex;align-items:center;background:rgba(36,69,255,.07);border-radius:18px;padding:0 20px"><span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B">Done. Change it in <a href="Nudges.dc.html" style="color:#2445FF;text-decoration:none">Settings</a>.</span></div>`);
     if(cards.length){const box=document.createElement('div');box.style.cssText='display:flex;flex-direction:column;gap:10px';box.innerHTML=cards.join('');
-      const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026)$/.test(x.textContent.trim()));
+      const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026|End of last year)$/.test(x.textContent.trim()));
       const sl=scr.querySelector('[data-yb-slot]');if(h)h.parentElement.before(box);else if(sl)sl.after(box);else{const p=[...scr.querySelectorAll('p')].find(x=>/^New here\?/.test(x.textContent.trim()));if(p)p.after(box)}}
   }
   if(cur==='RecapShare'&&viaShare){[...scr.querySelectorAll('*')].filter(x=>x.childElementCount<3&&/Saved to your photos/.test(x.textContent)&&x.textContent.trim().length<30).forEach(x=>x.style.visibility='hidden')}
   if(HOMES.includes(cur)){const inp=scr.querySelector('input[type=text],input:not([type])');if(inp){if(draft&&!inp.value){inp.value=draft;inp.dispatchEvent(new Event('input',{bubbles:true}))}}}
   const OWN=ff?mine:ownSeeds();
   if(!OWN.length)return;
-  const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026)$/.test(x.textContent.trim()));
+  const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026|End of last year)$/.test(x.textContent.trim()));
   if(h){const box=h.parentElement.parentElement;
     [...box.children].forEach(c=>{if(/Your first (2027 )?seed goes here|No seeds yet, and that/.test(c.textContent))c.remove()});
     const wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;gap:10px';
@@ -352,7 +352,7 @@ sr.addEventListener('click',e=>{
   let k='';const on=sr.querySelector('button[aria-pressed=true]');if(on&&G){const p=G.petals.find(p=>p.n===on.textContent.trim());if(p)k=p.k}
   const db=sr.querySelector('button[aria-label^="Change date"]');const w=db?db.textContent.replace('▾','').trim():'';draft='';mine.unshift({t:cut80(v),when:(!w||w==='Today')?((G&&G.today)||person.today||'Today'):w,m:person.mon,k:k});if(G&&k)G.seedK[cut80(v)]=k;if(G&&!ff&&!G.cueOff&&G.cueDay!==person.today&&VAGUE(v)){G.cue={t:cut80(v)};G.cueDay=person.today}
 },true);
-/*yb-gardenp*/{let gx=null,gy=null;sr.addEventListener('pointerdown',e=>{if(cur==='YearGlance'){gx=e.clientX;gy=e.clientY}},true);sr.addEventListener('pointerup',e=>{if(cur!=='YearGlance'||gx===null)return;const dx=e.clientX-gx,dy=e.clientY-gy;gx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const b=sr.querySelector(dx<0?'button[aria-label="Next"]':'button[aria-label="Back"]');if(b)b.click()}},true)}
+/*yb-gardenp*/{let gx=null,gy=null;sr.addEventListener('pointerdown',e=>{if(cur==='GardenJourney'){gx=e.clientX;gy=e.clientY}},true);sr.addEventListener('pointerup',e=>{if(cur!=='GardenJourney'||gx===null)return;const dx=e.clientX-gx,dy=e.clientY-gy;gx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const b=sr.querySelector(dx<0?'button[aria-label="Next"]':'button[aria-label="Back"]');if(b)b.click()}},true)}
 sr.addEventListener('keydown',e=>{if(cur==='SeedEdit'&&e.key==='Enter'&&e.target.getAttribute&&e.target.getAttribute('aria-label')==='Your own feeling word'){e.preventDefault();const v=e.target.value.trim().replace(/[<>&"']/g,'').slice(0,20);if(v&&comp){const w=v[0].toUpperCase()+v.slice(1).toLowerCase();const st=comp.state||{};const cur0=st.fl||((G&&seedSel&&(G.seedFeel||{})[seedSel])||[]);if(!cur0.includes(w)){const nv=cur0.concat(w);if(G&&seedSel)G.seedFeel=Object.assign({},G.seedFeel||{},{[seedSel]:nv});comp.setState({fl:nv})}e.target.value=''}return}if(cur==='SeedDate'&&(e.key==='Enter'||e.key===' ')&&e.target.dataset&&(e.target.dataset.ybMon||e.target.dataset.ybQd)){e.preventDefault();e.target.click();return}if(e.key==='Enter'&&e.target.hasAttribute&&e.target.hasAttribute('data-yb-cue')){e.preventDefault();const b=sr.querySelector('[data-yb=cue-add]');if(b)b.click();return}if(e.key==='Enter'&&HOMES.includes(cur)&&e.target.localName==='input'){const b=sr.querySelector('button[aria-label="Save seed"]');if(b){e.preventDefault();b.click()}}});
 sr.addEventListener('input',e=>{if(HOMES.includes(cur)&&e.target.localName==='input'&&!e.target.hasAttribute('data-yb-cue'))draft=e.target.value;if(/^Name/.test(cur)&&e.target.localName==='input'){const v=e.target.value.trim().replace(/[<>&"']/g,'');uname=v.slice(0,20)}});
 sr.addEventListener('click',e=>{if(tourClick(e))return;const tp=e.composedPath().find(x=>x.dataset&&x.dataset.ybTourplay);if(tp&&G){e.preventDefault();e.stopPropagation();G.tourStep=0;G.toured=false;go(home())}},true);

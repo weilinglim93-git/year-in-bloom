@@ -7,7 +7,7 @@ if '/*yb-tour*/' in s: print('tourpage: already'); sys.exit()
 HELP=r'''/*yb-tour*/
 const TOUR=[
  {f:scr=>scr.querySelector('input[type=text],input:not([type])'),t:'Plant a seed here.',l:'A few words about a moment. Today, yesterday or months ago.',pad:10},
- {f:scr=>{const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026|End of 2027)$/.test(x.textContent.trim()));return h?h.parentElement.parentElement:tabEl(scr,'Seeds')},t:'Your seeds grow here.',l:'The newest show on Home. All of them live in Seeds.',pad:8},
+ {f:scr=>{const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026|End of 2027|End of last year)$/.test(x.textContent.trim()));return h?h.parentElement.parentElement:tabEl(scr,'Seeds')},t:'Your seeds grow here.',l:'The newest show on Home. All of them live in Seeds.',pad:8},
  {f:scr=>tabEl(scr,'Wheel'),t:'Your flower lives here.',l:'Each petal is a part of your life. You score them in December.',pad:6},
  {f:scr=>tabEl(scr,'Recap'),t:'Your year, wrapped.',l:'Each December your seeds become a recap to keep. Past years stay here.',pad:6}];
 function tabEl(scr,n){return [...scr.querySelectorAll('a')].find(a=>a.textContent.trim()===n&&/\.dc\.html$/.test(a.getAttribute('href')||''))}
