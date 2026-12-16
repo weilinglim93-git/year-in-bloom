@@ -29,47 +29,61 @@ def HILL():
     d = f'M-10 {GROUND+6}' + ''.join(f' C{o+90} {GROUND-14} {o+260} {GROUND+2} {o+400} {GROUND-4}' for o in range(0, W*N, W))
     return (f'<path d="{d} V560 H-10Z" fill="url(#gcH)"></path>'
             f'<path d="{d}" stroke="#fff" stroke-opacity=".7" stroke-width="2.4" fill="none" stroke-linecap="round"></path>')
-# stop 0: the blur (lilac-sky): soft blobs, blurred words, one sharp cobalt seed
+# stop 0: every part of life (lilac): one flower with uneven petals, three petal tags
 o = 0
 haze = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" opacity="{op}" filter="url(#gcB)"></circle>' for x, y, r, c, op in
-               ((70, 150, 44, '#fff', .55), (310, 120, 36, YEL, .5), (230, 300, 40, PINK, .35), (90, 360, 30, '#fff', .5)))
-fog = ''.join(f'<text x="{x}" y="{y}" filter="url(#gcT)" opacity=".7" style="font-family:\'Instrument Serif\',serif;font-style:italic;font-size:{s}px" fill="#fff">{t}</text>'
-              for x, y, s, t in ((34, 120, 23, 'that Tuesday…'), (200, 196, 25, 'March?'), (40, 262, 21, 'who was there again'), (210, 352, 23, 'the dinner, maybe')))
-drop = (f'<g class="yb-gw-fall"><path d="M195 170 C188 240 204 300 196 {GROUND-12}" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-dasharray="1 8" stroke-linecap="round" fill="none"></path>'
-        + stk(f'<g transform="translate(196 {GROUND-14}) rotate(18)"><ellipse rx="10" ry="15" fill="{COB}"></ellipse></g>') + '</g>')
-S0 = haze + fog + hill(0) + drop + spark(330, 300, 9, '#fff')
-# stop 1: seeds (cobalt card): ivory seeds + sprouts as stickers
+               ((60, 120, 44, '#fff', .55), (330, 110, 36, YEL, .5), (320, 360, 40, PINK, .3), (70, 380, 30, '#fff', .5)))
+S0 = (haze + stk(stem(195, GROUND - 4, 300, True) + pinflower(195, 236, [84, 62, 74, 46, 58, 70, 42, 76], None, 'yb-gw-turn', 10))
+      + spark(332, 300, 9, '#fff') + spark(52, 200, 7, '#fff'))
+# stop 1: write a few words, pick a petal (cobalt): one seed card, one big seed dropping in
 o = 390
-sd = [(30, 2, -20, YEL), (62, -2, 30, PINK), (92, 4, -40, '#fff'), (130, -1, 10, SKY), (168, 3, 50, CORAL), (204, 0, -15, YEL), (240, 4, 25, LIL), (272, -2, -35, '#fff'), (312, 3, 15, PINK), (346, 1, -25, SKY)]
-S1 = hill(o) + stk(''.join(seed(o + x, GROUND - 4 + dy, r, c) for x, dy, r, c in sd) + sprout(o + 112, GROUND - 2) + sprout(o + 288, GROUND - 1)) \
-     + spark(o + 330, 92, 15, YEL) + spark(o + 40, 410, 9, PINK)
-# stop 2: the flower (pink-coral card): pinwheel sticker, seeds flying in
+def big(x, y, rot, c, k=1.9):
+    return f'<g transform="translate({x} {y}) scale({k})">{seed(0, 0, rot, c)}</g>'
+S1 = (f'<path d="M{o+195} 286 C{o+186} 340 {o+204} 380 {o+196} {GROUND-30}" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"></path>'
+      + stk(big(o + 196, GROUND - 22, 18, YEL) + big(o + 70, GROUND - 6, -25, PINK, 1.4) + big(o + 318, GROUND - 6, 30, SKY, 1.4)
+            + sprout(o + 120, GROUND - 2) + sprout(o + 272, GROUND - 1))
+      + spark(o + 340, 300, 12, YEL) + spark(o + 44, 330, 8, PINK))
+# stop 2: ten seconds, whenever you like (pink): flower filling, seeds flying in
 o = 780
-S2 = (hill(o) + stk(stem(o + 195, GROUND - 4, 300, True) + pinflower(o + 195, 250, [62] * 8, 24, 'yb-gw-turn', 10))
-      + ''.join(f'<path d="M{o+a} {b} Q{o+c} {d} {o+e} {f}" stroke="#fff" stroke-opacity=".85" stroke-width="2.2" stroke-dasharray="1 8" stroke-linecap="round" fill="none"></path>' + stk(seed(o + a, b, 20, col))
-                for a, b, c, d, e, f, col in ((44, 382, 90, 300, 150, 262, YEL), (350, 396, 320, 330, 246, 276, SKY), (330, 150, 300, 180, 244, 218, '#fff')))
+S2 = (stk(stem(o + 195, GROUND - 4, 300, True) + pinflower(o + 195, 250, [70, 52, 64, 40, 50, 62, 30, 66], 24, 'yb-gw-turn', 10))
+      + ''.join(f'<path d="M{o+a} {b} Q{o+c} {d} {o+e} {f}" stroke="#fff" stroke-opacity=".85" stroke-width="2.2" stroke-dasharray="1 8" stroke-linecap="round" fill="none"></path>' + stk(big(o + a, b, 10, col, 1.3))
+                for a, b, c, d, e, f, col in ((44, 382, 90, 300, 150, 262, YEL), (350, 396, 320, 330, 246, 276, SKY), (330, 130, 300, 170, 244, 212, '#fff')))
       + spark(o + 52, 120, 14, YEL) + spark(o + 348, 250, 9, '#fff'))
-# stop 3: December night: full bloom, white dotted ring, fairy lights
+# stop 3: December night: full bloom, dotted ring, two scores, a recap card
 o = 1170
 lens = [96, 70, 88, 54, 104, 78, 62, 92]
-lights = ''.join(f'<circle cx="{o+x}" cy="{y}" r="3.4" fill="{YEL}"></circle><circle cx="{o+x}" cy="{y}" r="9" fill="{YEL}" opacity=".25"></circle>' for x, y in ((20, 380), (70, 392), (120, 398), (270, 396), (320, 388), (368, 378)))
-S3 = (hill(o) + f'<path d="M{o+10} 378 Q{o+100} 412 {o+190} 398 T{o+380} 376" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" fill="none"></path>' + lights
+lights = ''.join(f'<circle cx="{o+x}" cy="{y}" r="3.4" fill="{YEL}"></circle><circle cx="{o+x}" cy="{y}" r="9" fill="{YEL}" opacity=".25"></circle>' for x, y in ((270, 396), (320, 388), (368, 378)))
+def score(x, y, n):
+    return (f'<g transform="translate({x} {y})"><circle r="17" fill="#fff"></circle>'
+            f'<text text-anchor="middle" dy="6.5" style="font-family:\'Instrument Serif\',serif;font-size:21px" fill="{INK}">{n}</text></g>')
+S3 = (f'<path d="M{o+200} 398 Q{o+290} 404 {o+380} 376" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" fill="none"></path>' + lights
       + f'<circle cx="{o+195}" cy="226" r="114" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 10"></circle>'
       + stk(stem(o + 195, GROUND - 4, 330, True) + pinflower(o + 195, 226, lens, None, 'yb-gw-open', 11))
-      + spark(o + 340, 70, 8, '#fff') + spark(o + 60, 150, 6, '#fff') + f'<circle cx="{o+330}" cy="120" r="16" fill="#fff" opacity=".9"></circle><circle cx="{o+338}" cy="114" r="14" fill="#3B2A8C"></circle>')
-# stop 4: garden (yellow-green-lilac card)
+      + score(o + 232, 112, 8) + score(o + 262, 282, 4)
+      + spark(o + 340, 70, 8, '#fff') + spark(o + 60, 120, 6, '#fff') + f'<circle cx="{o+330}" cy="130" r="16" fill="#fff" opacity=".9"></circle><circle cx="{o+338}" cy="124" r="14" fill="#2A2470"></circle>')
+# stop 4: garden (yellow-green-lilac) + a sealed hope packet
 o = 1560
-S4 = (hill(o) + stk(tulip(o + 36, 322, ORG) + daisy(o + 92, 278) + dots4(o + 146, 318, COB)
+S4 = (stk(tulip(o + 36, 322, ORG) + daisy(o + 92, 278) + dots4(o + 146, 318, COB)
       + stem(o + 204, GROUND - 2, 252, True) + pinflower(o + 204, 238, [48, 40, 45, 34, 50, 42, 37, 46], None, '', 8)
-      + lav(o + 262, 300) + ring(o + 312, 268) + bud(o + 356, 372)) + spark(o + 340, 120, 14, PINK) + spark(o + 40, 150, 10, COB))
-def wchip(x, y, r, t):
-    return (f'<div style="position:absolute;left:{x}px;top:{y}px;transform:rotate({r}deg);background:#fff;color:{INK};border-radius:999px;padding:8px 15px;'
-            f"font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;white-space:nowrap;box-shadow:0 6px 18px rgba(23,20,43,.16)\">{t}</div>")
-CH = (wchip(390 + 26, 160, -3, 'Kopi with Ma before work') + wchip(390 + 92, 244, 2, 'Failed my driving test. Again.') + wchip(390 + 48, 328, -2, 'Rainy run at East Coast')
-      + ''.join(f'<span style="position:absolute;left:{x}px;top:{y}px;background:#fff;color:{INK};border-radius:999px;padding:5px 11px;font-family:Archivo,sans-serif;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 4px 12px rgba(23,20,43,.14)">{t}</span>'
-                for x, y, t in ((780 + 222, 118, 'Love'), (780 + 36, 208, 'Family'), (780 + 262, 300, 'Health')))
-      + f'<span style="position:absolute;left:{1170+272}px;top:340px;transform:rotate(8deg);background:{YEL};color:{INK};border-radius:999px;padding:7px 13px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:18px;box-shadow:0 6px 16px rgba(23,20,43,.2)">+1</span>'
-      + f'<span style="position:absolute;left:{1170+24}px;top:96px;font-family:Archivo,sans-serif;font-size:13px;font-weight:700;color:#fff">a full ten</span>')
+      + lav(o + 262, 300)) + spark(o + 340, 120, 14, PINK) + spark(o + 40, 150, 10, COB))
+CHIP = "font-family:Archivo,sans-serif;font-size:14px;font-weight:700;border-radius:999px;padding:6px 11px;white-space:nowrap"
+def tag(x, y, t, c):
+    return (f'<span style="position:absolute;left:{x}px;top:{y}px;display:flex;align-items:center;gap:6px;background:#fff;color:{INK};{CHIP};box-shadow:0 4px 12px rgba(23,20,43,.12)">'
+            f'<span style="width:9px;height:9px;border-radius:50%;background:{c}"></span>{t}</span>')
+SEEDCARD = (f'<div style="position:absolute;left:{390+26}px;top:96px;width:338px;box-sizing:border-box;background:#fff;color:{INK};border-radius:24px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px rgba(23,20,43,.2)">'
+            f'<span style="font-family:Archivo,sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;color:#4A4560">PLANT A SEED</span>'
+            f'<span style="font-family:Archivo,sans-serif;font-weight:600;font-size:20px;display:flex;align-items:center">Kopi with Ma before work<span style="width:2px;height:22px;background:{COB};margin-left:2px"></span></span>'
+            f'<span style="display:flex;gap:6px;align-items:center"><span style="background:{CORAL};color:#fff;{CHIP}">Family</span><span style="background:rgba(23,20,43,.07);{CHIP}">Work</span><span style="background:rgba(23,20,43,.07);{CHIP}">Friends</span>'
+            f'<span style="flex:1"></span><span style="background:{INK};color:#fff;{CHIP};padding:8px 14px">Plant it</span></span></div>')
+RECAP = (f'<div style="position:absolute;left:{1170+12}px;top:352px;width:174px;box-sizing:border-box;transform:rotate(-3deg);background:#fff;color:{INK};border-radius:16px;padding:10px 12px;box-shadow:0 10px 24px rgba(0,0,0,.25)">'
+         f'<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;color:#4A4560">HIGH OF THE YEAR</div>'
+         f"<div style=\"font-family:'Instrument Serif',serif;font-size:17px;line-height:1.1\">Passed my driving test</div></div>")
+PACKET = (f'<div style="position:absolute;left:{1560+296}px;top:330px;width:70px;height:92px;transform:rotate(7deg);background:{PAPER};border-radius:8px 8px 10px 10px;box-shadow:0 10px 22px rgba(23,20,43,.22);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">'
+          f'<span style="position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,{PINK} 0 8px,#FF7A9A 8px 16px)"></span>'
+          f"<span style=\"margin-top:12px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:24px;color:{INK}\">+1</span>"
+          f'<span style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:.06em;color:#4A4560">SEALED</span></div>')
+CH = (tag(78, 120, 'Work', COB) + tag(262, 150, 'Family', CORAL) + tag(282, 270, 'Friends', SKY)
+      + SEEDCARD + RECAP + PACKET)
 SCENE = (f'<svg viewBox="0 0 {W*N} 560" width="{W*N}" height="560" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible"><defs>{STK}</defs>'
          f'{HILL()}{S0}{S1}{S2}{S3}{S4}</svg>' + CH)
 BG = ['linear-gradient(170deg,#B9A6FF 0%,#C9C2FF 45%,#9FD8FF 100%)',
@@ -104,7 +118,7 @@ body = (f'<div data-yb-glance data-yb-garden data-yb-gcards style="width:390px;h
         f'<div style="position:absolute;left:28px;right:28px;bottom:26px;display:flex;flex-direction:column;gap:12px">'
         f'<div aria-label="{{{{ stepLabel }}}}" style="display:flex;align-items:center;gap:6px">{dots}</div>'
         f'<a href="{{{{ goHref }}}}" data-yb-glancego class="yb-btn" style="display:block;text-align:center;background:{INK};color:#fff;{F_B};font-weight:700;font-size:18px;padding:19px;border-radius:999px;text-decoration:none">Let’s go</a>'
-        f'<p style="margin:0;text-align:center;{F_B};font-size:14px;color:{INK}">Free, and all yours. Your year lives on this phone.</p></div></sc-if>'
+        f'<p style="margin:0;text-align:center;{F_B};font-size:14px;color:{INK}">Free, no account. Your year stays on this phone.</p></div></sc-if>'
         '</div>')
 CSS = '''<style>/*yb-gcards*/
 @keyframes ybGwFall{0%{transform:translateY(-120px);opacity:0}70%{transform:translateY(6px);opacity:1}100%{transform:none}}
@@ -116,17 +130,17 @@ CSS = '''<style>/*yb-gcards*/
 @media (prefers-reduced-motion:reduce){[data-yb-gwscene],[data-yb-gcards] div{transition:none!important}.yb-gw-fall,.yb-gw-turn,.yb-gw-open{animation:none!important}}
 </style>'''
 STOPS = [
-    ('By December, most of the year is a blur.', 'Year in Bloom keeps your moments, so you can see your whole year.'),
-    ('Every moment is a seed.', 'The good bits fade fast. Keep a few words about a moment, any day. Heavy ones too.'),
-    ('Your seeds grow a flower.', 'Each seed lands on a petal, a part of your life. See what feels full, and what needs care.'),
-    ('In December, it opens.', 'Score each petal from 1 to 10 and see your year whole. Then ask: what would a +1 look like?'),
-    ('Every year leaves a flower.', '{{KEEP}}'),
+    ('A check-in for every part of your life.', 'By December, most of the year is a blur. Note what happens as you go, and see how your year really went.'),
+    ('Write a few words. Pick a petal.', 'Something happened? Note it in one line and tag the part of life it touched. Good days and hard ones.'),
+    ('Ten seconds, whenever you like.', 'No streaks. Plant when something happens and your flower fills, so you see where your year is going.'),
+    ('In December, wrap up your year.', 'Score each petal from 1 to 10, then get a recap of your highs and lows, in your own words.'),
+    ('Plant hopes. Grow a garden.', '{{KEEP}}'),
 ]
 JS = ("renderVals(){const s=this.state||{};const set=(o)=>this.setState(o);const N=5;const c=Math.max(0,Math.min(N-1,s.c||0));\n"
       "const G=(typeof YIB!=='undefined'&&YIB&&YIB.live)?YIB:null;\n"
       "const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\n"
       "const td=(G&&G.today)||'10 Feb';const mi=Math.max(0,MO.indexOf((td.split(' ')[1]||'Feb').slice(0,3)));\n"
-      "const KEEP=mi===11?'It’s December, so start by wrapping this year from what you remember. Then plant hopes for the year ahead.':mi===0?'Wrap last year from memory, or start fresh. Then each December, keep your year as a recap.':'Each December, wrap your seeds into a recap to keep. Then plant hopes for the year ahead.';\n"
+      "const KEEP=mi===11?'It’s December, so wrap up this year first. Then plant hopes for the year ahead, and every year adds a flower.':mi===0?'Wrap up last year from memory, or start fresh. Then plant hopes, and every year adds a flower.':'Choose what a +1 looks like for each petal, sealed till next December. Every year adds a flower.';\n"
       "const ST=" + json.dumps(STOPS, ensure_ascii=False) + ";const FG=" + json.dumps(FG) + ";\n"
       "const fg=FG[c];const dark=fg==='#fff';\n"
       "const D={fg:fg,bbg:dark?'#fff':'#17142B',bfg:dark?'#17142B':'#fff'};for(let i=0;i<N;i++){D['o'+i]=i===c?'1':'0';D['d'+i+'w']=i===c?'22px':'8px';D['d'+i+'c']=i<=c?fg:(dark?'rgba(255,255,255,.4)':'rgba(23,20,43,.22)');}\n"
