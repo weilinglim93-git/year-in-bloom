@@ -101,6 +101,21 @@ const get=(p,sc)=>{let c=sc;for(const k of p.split('.')){if(c==null)return undef
 const HOLE=/\{\{\s*([\w.$]+)\s*\}\}/g;
 const fill=(t,sc)=>t.replace(HOLE,(_,p)=>{const v=get(p,sc);return v==null?'':String(v)});
 const one=t=>{const m=(t||'').match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);return m&&m[1]};
+function DISP(e){const f=this.__h&&this.__h[e.type];if(f)try{f(e)}catch(err){console.error(err)}}
+/* Scoring screens update in place instead of being rebuilt on every tap. Rebuilding re-created the blurred
+   background layers each time, which is what made taps on the numbers feel laggy on a phone. */
+const MORPH=new Set(['WheelCheckIn','DecWheel','DecWheelNew']);
+function morph(a,b){
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  if(a.nodeType!==1)return;
+  for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+  for(const at of b.attributes)if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+  a.__h=b.__h;if(b.__l)for(const ev of b.__l){if(!(a.__l||(a.__l=new Set())).has(ev)){a.__l.add(ev);a.addEventListener(ev,DISP)}}
+  if((a.localName==='textarea'||a.localName==='input')&&a!==sr.activeElement&&a.value!==b.value)a.value=b.value;
+  const ac=[...a.childNodes],bc=[...b.childNodes];
+  for(let k=0;k<Math.max(ac.length,bc.length);k++){if(k>=ac.length)a.appendChild(bc[k]);else if(k>=bc.length)ac[k].remove();else morph(ac[k],bc[k])}
+}
 function build(n,sc,out){
   if(n.nodeType===3){out.push(document.createTextNode(fill(n.data,sc)));return}
   if(n.nodeType!==1)return;
@@ -113,7 +128,7 @@ function build(n,sc,out){
     if(/^on/i.test(nm)){const p=one(a.value),f=p&&get(p,sc);
       if(typeof f==='function'){const low=nm.toLowerCase();const typ=(n.getAttribute('type')||'').toLowerCase();
         const ev=low==='onchange'?((tag==='textarea'||(tag==='input'&&!/checkbox|radio|file/.test(typ)))?'input':'change'):low.slice(2);
-        el.addEventListener(ev,e=>{try{f(e)}catch(err){console.error(err)}})}
+        (el.__h||(el.__h={}))[ev]=f;(el.__l||(el.__l=new Set())).add(ev);el.addEventListener(ev,DISP)}
       continue}
     try{el.setAttribute(nm,fill(a.value,sc))}catch(e){}}
   for(const c of n.childNodes){const arr=[];build(c,sc,arr);for(const x of arr)el.appendChild(x)}
@@ -143,7 +158,7 @@ function src(name,s){let t=s;
   if(G&&!ff&&name==='Backup')t=t.replace(/Last saved 2 Dec[^<]*/,'Not saved yet');
   if(G&&!ff&&G.wrapped&&name==='DecHomeNew')t=t.split('A single word is enough. Or wrap 2026 from what you remember.').join('A single word is enough. Today, yesterday or months ago.');
   if(G&&!ff&&name==='CaptureA'&&G.petals.length){t=t.replace(/const C=\[\{.*?\}\];/s,'const C='+JSON.stringify(G.petals.map(p=>({k:p.k,n:p.n,col:p.c,tint:p.c+'33',fg:'#17142B'})))+';')}
-  if(uname&&!/^Name/.test(name)){t=t.replace(/\bJun\b/g,uname[0].toUpperCase()+uname.slice(1)).replace(/(font-weight:800;font-size:\d+px;[^"]*">)W</g,'$1'+uname[0].toUpperCase()+'<')}
+  if(uname&&!/^Name/.test(name)){t=t.replace(/\bWei\b/g,uname[0].toUpperCase()+uname.slice(1)).replace(/(font-weight:800;font-size:\d+px;[^"]*">)W</g,'$1'+uname[0].toUpperCase()+'<')}
   if(person.shift&&!(person.noShift||[]).includes(name))t=shiftYears(t);
   for(const [a,b] of ((person.sub||{})[name]||[]))t=t.split(a).join(b);
   return t}
@@ -152,7 +167,9 @@ function render(){
   if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)){idx=[...sr.querySelectorAll('input,textarea')].indexOf(ae);try{sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}}
   let vals={};try{vals=comp.renderVals()||{}}catch(e){console.error(e)}
   const out=[];for(const c of tplEl.content.childNodes)build(c,vals,out);
-  const scr=sr.querySelector('.scr');scr.replaceChildren(...out);
+  const scr=sr.querySelector('.scr');
+  if(MORPH.has(cur)&&scr.__b===cur&&scr.childNodes.length===out.length){[...scr.childNodes].forEach((c,k)=>morph(c,out[k]))}else scr.replaceChildren(...out);
+  scr.__b=cur;
   inject();
   if(idx>=0){const el=[...sr.querySelectorAll('input,textarea')][idx];if(el){el.focus({preventScroll:true});try{sel&&el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
 }
