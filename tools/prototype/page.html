@@ -104,7 +104,7 @@ const one=t=>{const m=(t||'').match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);return m&
 function DISP(e){const f=this.__h&&this.__h[e.type];if(f)try{f(e)}catch(err){console.error(err)}}
 /* Scoring screens update in place instead of being rebuilt on every tap. Rebuilding re-created the blurred
    background layers each time, which is what made taps on the numbers feel laggy on a phone. */
-const MORPH=new Set(['WheelCheckIn','DecWheel','DecWheelNew','SeedEdit','PlantHopes']);/*yb-feelp*//*yb-hwhy*/
+const MORPH=new Set(['WheelCheckIn','DecWheel','DecWheelNew','SeedEdit','PlantHopes','YearGlance']);/*yb-feelp*//*yb-hwhy*/
 function feelShow(sel){setTimeout(()=>{const el=sr.querySelector(sel);if(!el)return;const box=el.closest('div[style*="overflow-y:auto"]');if(!box)return;const sv=[...sr.querySelectorAll('a')].find(x=>/^Save changes$/.test(x.textContent.trim()));const b=box.getBoundingClientRect();const lim=Math.min(b.bottom,sv?sv.getBoundingClientRect().top:b.bottom)-16;const r=el.getBoundingClientRect();const k=box.offsetHeight?b.height/box.offsetHeight:1;const over=(r.bottom-lim)/k;if(over>0)box.scrollTo({top:Math.min(box.scrollTop+over,box.scrollHeight-box.clientHeight),behavior:'smooth'})},120)}
 function morph(a,b){
   if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
@@ -172,6 +172,8 @@ function render(){
   if(MORPH.has(cur)&&scr.__b===cur&&scr.childNodes.length===out.length){[...scr.childNodes].forEach((c,k)=>morph(c,out[k]))}else scr.replaceChildren(...out);
   scr.__b=cur;
   inject();
+  try{tourDraw(scr)}catch(err){console.error(err)}
+  if(cur==='HowItWorks'&&G&&!ff&&!scr.querySelector('[data-yb-tourplay]')){const b=document.createElement('a');b.href='#';b.setAttribute('data-yb-tourplay','1');b.textContent='Show me around the app ›';b.style.cssText='display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px auto 0;font-family:Archivo,sans-serif;font-weight:700;font-size:15px;color:#2445FF;text-decoration:none';const na=[...scr.querySelectorAll('p,div,span')].find(e=>e.children.length===0&&/^No account needed/.test(e.textContent.trim()));if(na)na.insertAdjacentElement('afterend',b);else{b.style.cssText+=';position:absolute;left:0;right:0;bottom:120px;z-index:5';scr.appendChild(b)}}
   if(idx>=0){const el=[...sr.querySelectorAll('input,textarea')][idx];if(el){el.focus({preventScroll:true});try{sel&&el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
 }
 function resolve(n){
@@ -274,6 +276,36 @@ function dpClick(e){if(cur!=='SeedDate')return false;const path=e.composedPath()
   else if(el.dataset.ybMon){if(el.getAttribute('aria-disabled')==='true')return true;const d=new Date(dp.y,dp.m+(+el.dataset.ybMon),1);dp.y=d.getFullYear();dp.m=d.getMonth()}
   else if(el.dataset.ybQd){const v={Today:t,Yesterday:addD(t,-1),'Last week':addD(t,-7)}[el.dataset.ybQd];dp.sel=v;dp.y=v.getFullYear();dp.m=v.getMonth()}
   render();return true}
+/*yb-tour*/
+const TOUR=[
+ {f:scr=>scr.querySelector('input[type=text],input:not([type])'),t:'Plant a seed here.',l:'A few words about a moment. Today, yesterday or months ago.',pad:10},
+ {f:scr=>{const h=[...scr.querySelectorAll('h2')].find(x=>/^(Lately|End of 2026|End of 2027)$/.test(x.textContent.trim()));return h?h.parentElement.parentElement:tabEl(scr,'Seeds')},t:'Your seeds grow here.',l:'The newest show on Home. All of them live in Seeds.',pad:8},
+ {f:scr=>tabEl(scr,'Wheel'),t:'Your flower lives here.',l:'Each petal is a part of your life. You score them in December.',pad:6},
+ {f:scr=>tabEl(scr,'Recap'),t:'Your year, wrapped.',l:'Each December your seeds become a recap to keep. Past years stay here.',pad:6}];
+function tabEl(scr,n){return [...scr.querySelectorAll('a')].find(a=>a.textContent.trim()===n&&/\.dc\.html$/.test(a.getAttribute('href')||''))}
+function tourDraw(scr){
+  if(!G||ff||window.__ybNoTour||!HOMES.includes(cur))return;
+  if(G.tourStep===undefined){if(G.toured||!scr.querySelector('input[type=text],input:not([type])'))return;G.tourStep=0}
+  if(G.tourStep===null)return;
+  let i=G.tourStep,el=null;while(i<TOUR.length&&!(el=TOUR[i].f(scr)))i++;
+  if(i>=TOUR.length){G.tourStep=null;G.toured=true;return}
+  G.tourStep=i;const st=TOUR[i];const R=scr.getBoundingClientRect(),r=el.getBoundingClientRect();const k=R.width/390||1;
+  const x=(r.left-R.left)/k-st.pad,y=(r.top-R.top)/k-st.pad,w=r.width/k+st.pad*2,h=r.height/k+st.pad*2;
+  const below=y+h<480;const card=below?('top:'+Math.round(y+h+14)+'px'):('bottom:'+Math.round(844-y+14)+'px');
+  const n=TOUR.length,last=i===n-1;
+  const ov=document.createElement('div');ov.setAttribute('data-yb-tour','next');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Quick tour, '+(i+1)+' of '+n);
+  ov.style.cssText='position:absolute;inset:0;z-index:60;cursor:pointer';
+  ov.innerHTML='<div aria-hidden="true" style="position:absolute;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;border-radius:22px;box-shadow:0 0 0 2000px rgba(23,20,43,.55),0 0 0 3px #FAF7F0 inset;transition:all .35s cubic-bezier(.3,1,.4,1);pointer-events:none"></div>'+
+   '<div style="position:absolute;left:20px;right:20px;'+card+';background:#FAF7F0;border-radius:22px;padding:18px 18px 14px;box-shadow:0 12px 32px rgba(23,20,43,.25);cursor:default" class="yb-rise">'+
+   '<div style="font-family:Archivo,sans-serif;font-size:13px;font-weight:700;color:#4A4560;margin-bottom:6px">'+(i+1)+' of '+n+'</div>'+
+   '<div style="font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:22px;line-height:1.1;color:#17142B;margin-bottom:6px">'+st.t+'</div>'+
+   '<div style="font-family:\'Instrument Serif\',serif;font-size:19px;line-height:1.25;color:#17142B">'+st.l+'</div>'+
+   '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">'+
+   (last?'<span></span>':'<button type="button" data-yb-tour="skip" style="all:unset;cursor:pointer;font-family:Archivo,sans-serif;font-weight:700;font-size:15px;color:#4A4560;min-height:44px;display:flex;align-items:center">Skip tour</button>')+
+   '<button type="button" data-yb-tour="next" style="all:unset;cursor:pointer;background:#17142B;color:#fff;font-family:Archivo,sans-serif;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px">'+(last?'Done':'Next')+'</button></div></div>';
+  scr.appendChild(ov)}
+function tourClick(e){if(!G||G.tourStep===undefined||G.tourStep===null)return false;const t=e.composedPath().find(x=>x.dataset&&x.dataset.ybTour);if(!t)return false;
+  e.preventDefault();e.stopPropagation();if(t.dataset.ybTour==='skip'){G.tourStep=null;G.toured=true}else{G.tourStep++;if(G.tourStep>=TOUR.length){G.tourStep=null;G.toured=true}}render();return true}
 function inject(){
   const scr=sr.querySelector('.scr');if(!scr)return;
   if(cur!=='SeedDate')dp=null;if(/^Seed(Edit|Date|Delete)$/.test(cur)&&seedSel)dateChips(scr);if(cur==='SeedDate')datePicker(scr);
@@ -320,8 +352,10 @@ sr.addEventListener('click',e=>{
   let k='';const on=sr.querySelector('button[aria-pressed=true]');if(on&&G){const p=G.petals.find(p=>p.n===on.textContent.trim());if(p)k=p.k}
   const db=sr.querySelector('button[aria-label^="Change date"]');const w=db?db.textContent.replace('▾','').trim():'';draft='';mine.unshift({t:cut80(v),when:(!w||w==='Today')?((G&&G.today)||person.today||'Today'):w,m:person.mon,k:k});if(G&&k)G.seedK[cut80(v)]=k;if(G&&!ff&&!G.cueOff&&G.cueDay!==person.today&&VAGUE(v)){G.cue={t:cut80(v)};G.cueDay=person.today}
 },true);
+/*yb-gardenp*/{let gx=null,gy=null;sr.addEventListener('pointerdown',e=>{if(cur==='YearGlance'){gx=e.clientX;gy=e.clientY}},true);sr.addEventListener('pointerup',e=>{if(cur!=='YearGlance'||gx===null)return;const dx=e.clientX-gx,dy=e.clientY-gy;gx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const b=sr.querySelector(dx<0?'button[aria-label="Next"]':'button[aria-label="Back"]');if(b)b.click()}},true)}
 sr.addEventListener('keydown',e=>{if(cur==='SeedEdit'&&e.key==='Enter'&&e.target.getAttribute&&e.target.getAttribute('aria-label')==='Your own feeling word'){e.preventDefault();const v=e.target.value.trim().replace(/[<>&"']/g,'').slice(0,20);if(v&&comp){const w=v[0].toUpperCase()+v.slice(1).toLowerCase();const st=comp.state||{};const cur0=st.fl||((G&&seedSel&&(G.seedFeel||{})[seedSel])||[]);if(!cur0.includes(w)){const nv=cur0.concat(w);if(G&&seedSel)G.seedFeel=Object.assign({},G.seedFeel||{},{[seedSel]:nv});comp.setState({fl:nv})}e.target.value=''}return}if(cur==='SeedDate'&&(e.key==='Enter'||e.key===' ')&&e.target.dataset&&(e.target.dataset.ybMon||e.target.dataset.ybQd)){e.preventDefault();e.target.click();return}if(e.key==='Enter'&&e.target.hasAttribute&&e.target.hasAttribute('data-yb-cue')){e.preventDefault();const b=sr.querySelector('[data-yb=cue-add]');if(b)b.click();return}if(e.key==='Enter'&&HOMES.includes(cur)&&e.target.localName==='input'){const b=sr.querySelector('button[aria-label="Save seed"]');if(b){e.preventDefault();b.click()}}});
 sr.addEventListener('input',e=>{if(HOMES.includes(cur)&&e.target.localName==='input'&&!e.target.hasAttribute('data-yb-cue'))draft=e.target.value;if(/^Name/.test(cur)&&e.target.localName==='input'){const v=e.target.value.trim().replace(/[<>&"']/g,'');uname=v.slice(0,20)}});
+sr.addEventListener('click',e=>{if(tourClick(e))return;const tp=e.composedPath().find(x=>x.dataset&&x.dataset.ybTourplay);if(tp&&G){e.preventDefault();e.stopPropagation();G.tourStep=0;G.toured=false;go(home())}},true);
 sr.addEventListener('click',e=>{const M=window.__ybMusic;if(G&&G.music==='on'&&G.slow&&M&&!M.on&&/^(WheelCheckIn|DecWheel(New)?)$/.test(cur)){const t=e.composedPath().find(x=>x.getAttribute&&(x.getAttribute('role')==='radio'||(x.localName==='button'&&/^(Next|Decide later|See my shape)/.test((x.textContent||'').trim()))));if(t)M.toggle()}},true);
 sr.addEventListener('click',e=>{
   if(dpClick(e))return;
