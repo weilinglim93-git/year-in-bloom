@@ -54,6 +54,7 @@ python3 hopewhy.py /root/stage/project
 python3 hopeideas.py /root/stage/project
 python3 musicpass.py /root/stage/project
 python3 gardenwalk.py /root/stage/project
+python3 gardencards.py /root/stage/project
 python3 noyears.py /root/stage/project
 python3 readpass.py /root/stage/project
 python3 noscrollbar.py /root/stage/project

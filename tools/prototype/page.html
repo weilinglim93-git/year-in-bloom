@@ -43,7 +43,7 @@ h1 i{color:var(--cob)}
 .row button{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;background:light-dark(#F1EDF7,#2A2650)}
 .row button.pri{background:var(--ink);color:var(--bg)}
 .row button:focus-visible{outline:3px solid var(--cob)}
-.row button[hidden],#gstyle[hidden]{display:none}#gstyle{flex-wrap:wrap}
+.row button[hidden],#gstyle[hidden],#istyle[hidden]{display:none}#gstyle{flex-wrap:wrap}
 .tips{margin:4px 0 0;padding-left:20px;color:var(--mut);font-size:15px}
 .tips li{margin:3px 0}
 .stage{display:flex;justify-content:center;position:sticky;top:12px}
@@ -66,6 +66,7 @@ h1 i{color:var(--cob)}
       <small>You're on</small>
       <strong id="where">…</strong>
       <div class="row"><button id="back" type="button">Back</button><button id="restart" type="button">Start over</button><button id="ff" type="button" class="pri" hidden>Jump to October, with seeds</button><button id="june" type="button" hidden>See the June invite</button></div>
+      <div class="row" id="istyle" hidden><small style="width:100%;margin:6px 0 -2px">Intro style</small><button type="button" data-i="cards" class="pri">Gradient garden (new)</button><button type="button" data-i="journey">Garden, then cards</button></div>
       <div class="row" id="gstyle" hidden><small style="width:100%;margin:6px 0 -2px">Garden pictures</small><button type="button" data-g="soft" class="pri">Soft focus</button><button type="button" data-g="book">Picture book</button><button type="button" data-g="line">One line</button><button type="button" data-g="drawn">Drawn</button></div>
       <ul class="tips" id="tips"></ul>
     </div>
@@ -119,7 +120,7 @@ const one=t=>{const m=(t||'').match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);return m&
 function DISP(e){const f=this.__h&&this.__h[e.type];if(f)try{f(e)}catch(err){console.error(err)}}
 /* Scoring screens update in place instead of being rebuilt on every tap. Rebuilding re-created the blurred
    background layers each time, which is what made taps on the numbers feel laggy on a phone. */
-const MORPH=new Set(['WheelCheckIn','DecWheel','DecWheelNew','SeedEdit','PlantHopes','GardenJourney']);/*yb-feelp*//*yb-hwhy*/
+const MORPH=new Set(['WheelCheckIn','DecWheel','DecWheelNew','SeedEdit','PlantHopes','GardenJourney','GardenCards']);/*yb-feelp*//*yb-hwhy*/
 function feelShow(sel){setTimeout(()=>{const el=sr.querySelector(sel);if(!el)return;const box=el.closest('div[style*="overflow-y:auto"]');if(!box)return;const sv=[...sr.querySelectorAll('a')].find(x=>/^Save changes$/.test(x.textContent.trim()));const b=box.getBoundingClientRect();const lim=Math.min(b.bottom,sv?sv.getBoundingClientRect().top:b.bottom)-16;const r=el.getBoundingClientRect();const k=box.offsetHeight?b.height/box.offsetHeight:1;const over=(r.bottom-lim)/k;if(over>0)box.scrollTo({top:Math.min(box.scrollTop+over,box.scrollHeight-box.clientHeight),behavior:'smooth'})},120)}
 function morph(a,b){
   if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
@@ -180,8 +181,10 @@ function src(name,s){let t=s;
   return t}
 
 /*yb-gart*/
-window.__ybGStyle=window.__ybGStyle||'soft';
+window.__ybGStyle=window.__ybGStyle||'soft';window.__ybIntro=window.__ybIntro||'cards';
+document.getElementById('istyle').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;window.__ybIntro=b.dataset.i;go('GardenJourney',false)});
 function gardenArt(scr){
+  {const is=document.getElementById('istyle');if(is){is.hidden=!/^Garden(Journey|Cards)$/.test(cur);is.querySelectorAll('button').forEach(b=>b.classList.toggle('pri',b.dataset.i===(window.__ybIntro||'cards')))}}
   const gs=document.getElementById('gstyle');if(gs)gs.hidden=cur!=='GardenJourney';
   const st=window.__ybGStyle;
   if(cur!=='GardenJourney'){delete scr.dataset.gstyle;return}
@@ -213,7 +216,9 @@ function render(){
   if(cur==='HowItWorks'&&G&&!ff&&!scr.querySelector('[data-yb-tourplay]')){const b=document.createElement('a');b.href='#';b.setAttribute('data-yb-tourplay','1');b.textContent='Show me around the app ›';b.style.cssText='display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px auto 0;font-family:Archivo,sans-serif;font-weight:700;font-size:15px;color:#2445FF;text-decoration:none';const na=[...scr.querySelectorAll('p,div,span')].find(e=>e.children.length===0&&/^No account needed/.test(e.textContent.trim()));if(na)na.insertAdjacentElement('afterend',b);else{b.style.cssText+=';position:absolute;left:0;right:0;bottom:120px;z-index:5';scr.appendChild(b)}}
   if(idx>=0){const el=[...sr.querySelectorAll('input,textarea')][idx];if(el){el.focus({preventScroll:true});try{sel&&el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
 }
-function resolve(n){
+function resolve(n){/*yb-istyle*/
+  if(n==='GardenJourney'&&window.__ybIntro!=='journey')return 'GardenCards';
+  if(n==='YearGlance'&&/^Name/.test(cur||'')&&window.__ybIntro!=='journey')return 'GardenCards';
   if(HOMES.includes(n))return home();
   if(n==='RecapTab'&&!ff&&G&&G.wrapped&&!person.yr)return 'RecapDone';
   if(ff)return n;
@@ -389,7 +394,7 @@ sr.addEventListener('click',e=>{
   let k='';const on=sr.querySelector('button[aria-pressed=true]');if(on&&G){const p=G.petals.find(p=>p.n===on.textContent.trim());if(p)k=p.k}
   const db=sr.querySelector('button[aria-label^="Change date"]');const w=db?db.textContent.replace('▾','').trim():'';draft='';mine.unshift({t:cut80(v),when:(!w||w==='Today')?((G&&G.today)||person.today||'Today'):w,m:person.mon,k:k});if(G&&k)G.seedK[cut80(v)]=k;if(G&&!ff&&!G.cueOff&&G.cueDay!==person.today&&VAGUE(v)){G.cue={t:cut80(v)};G.cueDay=person.today}
 },true);
-/*yb-gardenp*/{let gx=null,gy=null;sr.addEventListener('pointerdown',e=>{if(cur==='GardenJourney'){gx=e.clientX;gy=e.clientY}},true);sr.addEventListener('pointerup',e=>{if(cur!=='GardenJourney'||gx===null)return;const dx=e.clientX-gx,dy=e.clientY-gy;gx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const b=sr.querySelector(dx<0?'button[aria-label="Next"]':'button[aria-label="Back"]');if(b)b.click()}},true)}
+/*yb-gardenp*/{let gx=null,gy=null;sr.addEventListener('pointerdown',e=>{if(/^Garden(Journey|Cards)$/.test(cur)){gx=e.clientX;gy=e.clientY}},true);sr.addEventListener('pointerup',e=>{if(!/^Garden(Journey|Cards)$/.test(cur)||gx===null)return;const dx=e.clientX-gx,dy=e.clientY-gy;gx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const b=sr.querySelector(dx<0?'button[aria-label="Next"]':'button[aria-label="Back"]');if(b)b.click()}},true)}
 sr.addEventListener('keydown',e=>{if(cur==='SeedEdit'&&e.key==='Enter'&&e.target.getAttribute&&e.target.getAttribute('aria-label')==='Your own feeling word'){e.preventDefault();const v=e.target.value.trim().replace(/[<>&"']/g,'').slice(0,20);if(v&&comp){const w=v[0].toUpperCase()+v.slice(1).toLowerCase();const st=comp.state||{};const cur0=st.fl||((G&&seedSel&&(G.seedFeel||{})[seedSel])||[]);if(!cur0.includes(w)){const nv=cur0.concat(w);if(G&&seedSel)G.seedFeel=Object.assign({},G.seedFeel||{},{[seedSel]:nv});comp.setState({fl:nv})}e.target.value=''}return}if(cur==='SeedDate'&&(e.key==='Enter'||e.key===' ')&&e.target.dataset&&(e.target.dataset.ybMon||e.target.dataset.ybQd)){e.preventDefault();e.target.click();return}if(e.key==='Enter'&&e.target.hasAttribute&&e.target.hasAttribute('data-yb-cue')){e.preventDefault();const b=sr.querySelector('[data-yb=cue-add]');if(b)b.click();return}if(e.key==='Enter'&&HOMES.includes(cur)&&e.target.localName==='input'){const b=sr.querySelector('button[aria-label="Save seed"]');if(b){e.preventDefault();b.click()}}});
 sr.addEventListener('input',e=>{if(HOMES.includes(cur)&&e.target.localName==='input'&&!e.target.hasAttribute('data-yb-cue'))draft=e.target.value;if(/^Name/.test(cur)&&e.target.localName==='input'){const v=e.target.value.trim().replace(/[<>&"']/g,'');uname=v.slice(0,20)}});
 sr.addEventListener('click',e=>{if(tourClick(e))return;const tp=e.composedPath().find(x=>x.dataset&&x.dataset.ybTourplay);if(tp&&G){e.preventDefault();e.stopPropagation();G.tourStep=0;G.toured=false;go(home())}},true);
