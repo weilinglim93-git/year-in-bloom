@@ -62,7 +62,7 @@ INFO = (SHEET_BG + SHEET.format(a='What’s a Wheel of Life?', k='info') +
  f'<span style="{H}">What’s a Wheel of Life?</span>'
  f'<span style="{P}">A popular coaching exercise. Each petal is one part of your life. You score how satisfied you feel with it, from 1 (not at all) to 10 (fully).</span>'
  f'<span style="{P}">There are no right answers. Your score is just yours, and the petal grows to match it.</span>'
- f'<span style="{P}">You score twice a year: in your December wrap, and once in June if you like.</span>'
+ f'<span style="{P}">You score in your December wrap. In June you get one optional check-in, which you can skip.</span>'
  f'<button type="button" onClick="{{{{ closeSheets }}}}" style="{BTN}background:#17142B;color:#FAF7F0">Back to {{{{ name }}}}</button>'
  '</div></div>')
 
@@ -130,12 +130,12 @@ def score_board(s, name):
     assert 'pick:()=>set(n),st:n===v' in s, (name, 'pick')
     s = s.replace('pick:()=>set(n),st:n===v', 'pick:()=>{if(this._mv){this._mv=false;return;}set(n);},st:n===v', 1)
     assert 'mini:PETS(' in s, (name, 'minijs')
-    s, n = re.subn(r"jog:\(JOG\[cur\.k\]\|\|'[^']*'\),", "jog:((EMP[cur.k]||[])[1]||JOG[cur.k]||'When did this part of life feel good this year?'),emptyLine:((EMP[cur.k]||[])[0]||'No seeds here yet.'),", s)
+    s, n = re.subn(r"jog:\(JOG\[cur\.k\]\|\|'[^']*'\),", "jog:((EMP[cur.k]||[])[1]||JOG[cur.k]||'When did this part of life feel good this year?'),emptyLine:('No '+cur.n+' seeds yet. A thought to help you score, no need to answer:'),", s)
     assert n == 1, (name, 'jogjs')
     extra = (MARK + "const DRG=(e,me)=>{const t=e.currentTarget;const box=t&&t.parentElement;if(!box)return;const r=box.getBoundingClientRect();const k=r.width/390||1;"
       "const x=(e.clientX-r.left)/k,y=(e.clientY-r.top)/k;let best=0,bd=46;DP.forEach((p,q)=>{const d=Math.hypot(p[0]+24-x,p[1]+24-y);if(d<bd){bd=d;best=q+1;}});"
       "if(best&&best!==v){this._mv=true;set(best);try{navigator.vibrate&&navigator.vibrate(6)}catch(err){}}};"
-      "const asked=!!(s.asked||(G&&G.slowAsked));const offer=!!G&&!asked&&i===0&&done===0;"
+      "const asked=!!(s.asked||(G&&G.slowAsked));const offer=false;/* her call 16 Dec: no pace question; the wind button is enough */"
       "const pace=(n)=>{if(G){G.slow=n;G.slowAsked=true;}if(!n&&MU.on)MU.toggle();clearTimeout(this._bt);this.setState({slow:n,asked:true,so:false,br:n?'on':'done'});"
       "if(n){this._bt=setTimeout(()=>{if((this.state||{}).br==='on')this.setState({br:'done'});},16000);}};")
     s = s.replace('return {discs:', extra + 'return {dragStart:(e)=>{this._dg=true;this._mv=false;try{e.target.setPointerCapture&&e.target.setPointerCapture(e.pointerId)}catch(err){}},'
@@ -161,7 +161,7 @@ def ties(s, name):
         return s, False
     L = 'sco' if 'const sco=' in s else 'scored'
     assert 'const ' + L + '=' in s, (name, 'list')
-    s = s.replace(old, f"fullest:hi?{AND}({L}.filter(a=>sc[a.k]===sc[hi.k]).map(a=>a.n)):'',lowest:lo?{AND}({L}.filter(a=>sc[a.k]===sc[lo.k]).map(a=>a.n)):''", 1)
+    s = s.replace(old, f"fullest:hi?{AND}({L}.filter(a=>sc[a.k]===sc[hi.k]).map(a=>a.n))+' · '+sc[hi.k]:'',lowest:lo?{AND}({L}.filter(a=>sc[a.k]===sc[lo.k]).map(a=>a.n))+' · '+sc[lo.k]:''", 1)
     return s, True
 
 def notice(s):
@@ -194,4 +194,10 @@ for b in TIES:
     if b == 'WheelReflect':
         s, c2 = notice(s); c = c or c2
     if c: open(p, 'w').write(s); changed.append(b)
+# 16 Dec: say plainly how often you score (her question: twice a year, or a setting?)
+_wi = os.path.join(D, 'WheelIntro.dc.html')
+if os.path.exists(_wi):
+    _s = open(_wi).read()
+    _n = _s.replace('Twice a year: in your December wrap, and once in June if you like.', 'In your December wrap. In June you get one optional check-in, which you can skip.')
+    if _n != _s: open(_wi, 'w').write(_n); changed.append('WheelIntro')
 print('calmpass:', ', '.join(changed) or 'nothing to do')
