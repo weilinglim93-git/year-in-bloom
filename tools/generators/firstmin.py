@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prompt 1 of her 'next update' inspo doc (16 Dec): the first minute.
 - SplashFirst: wordmark at the top, the one-line mark draws itself (stem 1.6s, ends at the pink heart),
-  the heart pulses once, the five petals open from it; "Your year, in bloom." + one line + "Start my flower".
+  the heart pulses once, the five petals open from it; "Your year, in bloom." + one line + "Begin".
   Reduced motion = finished mark, no animation.
 - Petals + DecPetals ("Make it yours."): start with NO petals, only the pink centre. Each tap springs a petal
   from the centre (0.5s, small overshoot), tapping again folds it away. Counter "0 of 6" ->
@@ -49,7 +49,7 @@ if MARK not in s:
            f'<div style="position:absolute;left:32px;right:32px;top:470px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">'
            f'<h1 class="yb-in" style="margin:0;font-family:\'Instrument Serif\',serif;font-weight:400;font-size:44px;line-height:1.02;color:#FFF6E6;animation-delay:2.7s">Your year, <i>in bloom.</i></h1>'
            f'<p class="yb-in" style="margin:0;font-family:\'Archivo\',sans-serif;font-size:18px;line-height:1.4;color:#FFF4DE;max-width:300px;animation-delay:2.95s">Save small moments all year.<br>See them bloom in December.</p></div>'
-           f'<a href="YearGlance.dc.html" data-yb-begin class="yb-in" style="position:absolute;left:50%;bottom:64px;margin-left:-118px;width:236px;height:58px;border-radius:999px;background:#FFF4DE;color:#2445FF;font-family:\'Archivo\',sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;animation-delay:3.2s">Start my flower'
+           f'<a href="YearGlance.dc.html" data-yb-begin class="yb-in" style="position:absolute;left:50%;bottom:64px;margin-left:-118px;width:236px;height:58px;border-radius:999px;background:#FFF4DE;color:#2445FF;font-family:\'Archivo\',sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;animation-delay:3.2s">Begin'
            f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>')
     s = s[:a] + new + s[e:]
     s = s.replace('<title>First open</title>', '<title>First open</title>')
