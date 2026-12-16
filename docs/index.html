@@ -3,6 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="By December, most of the year is a blur. Plant each moment as a seed, and watch every part of your life grow.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Year in Bloom">
+<meta property="og:description" content="By December, most of the year is a blur. Plant each moment as a seed, and watch every part of your life grow.">
+<meta property="og:image" content="https://weilinglim93-git.github.io/year-in-bloom/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small garden of bright flowers beside the words: By December, most of the year is a blur.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2445FF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Year in Bloom: try it as four people</title>
 <meta name="claude:search" content="A clickable prototype of the Year in Bloom app inside a phone frame. Pick one of four people who open the app on different dates, February, September, early January or late December, and tap through onboarding, home, seeds, the December wrap and the recap. Bright cobalt and pink app screens on a cream page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
@@ -29,7 +43,7 @@ h1 i{color:var(--cob)}
 .row button{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;background:light-dark(#F1EDF7,#2A2650)}
 .row button.pri{background:var(--ink);color:var(--bg)}
 .row button:focus-visible{outline:3px solid var(--cob)}
-.row button[hidden]{display:none}
+.row button[hidden],#gstyle[hidden]{display:none}#gstyle{flex-wrap:wrap}
 .tips{margin:4px 0 0;padding-left:20px;color:var(--mut);font-size:15px}
 .tips li{margin:3px 0}
 .stage{display:flex;justify-content:center;position:sticky;top:12px}
@@ -52,6 +66,7 @@ h1 i{color:var(--cob)}
       <small>You're on</small>
       <strong id="where">…</strong>
       <div class="row"><button id="back" type="button">Back</button><button id="restart" type="button">Start over</button><button id="ff" type="button" class="pri" hidden>Jump to October, with seeds</button><button id="june" type="button" hidden>See the June invite</button></div>
+      <div class="row" id="gstyle" hidden><small style="width:100%;margin:6px 0 -2px">Garden pictures</small><button type="button" data-g="soft" class="pri">Soft focus</button><button type="button" data-g="book">Picture book</button><button type="button" data-g="line">One line</button><button type="button" data-g="drawn">Drawn</button></div>
       <ul class="tips" id="tips"></ul>
     </div>
   </section>
@@ -114,7 +129,7 @@ function morph(a,b){
   for(const at of b.attributes)if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
   a.__h=b.__h;if(b.__l)for(const ev of b.__l){if(!(a.__l||(a.__l=new Set())).has(ev)){a.__l.add(ev);a.addEventListener(ev,DISP)}}
   if((a.localName==='textarea'||a.localName==='input')&&a!==sr.activeElement&&a.value!==b.value)a.value=b.value;
-  const ac=[...a.childNodes],bc=[...b.childNodes];
+  const ac=[...a.childNodes].filter(n=>!n.__keep),bc=[...b.childNodes];/*yb-gart*/
   for(let k=0;k<Math.max(ac.length,bc.length);k++){if(k>=ac.length)a.appendChild(bc[k]);else if(k>=bc.length)ac[k].remove();else morph(ac[k],bc[k])}
 }
 function build(n,sc,out){
@@ -163,6 +178,27 @@ function src(name,s){let t=s;
   if(person.shift&&!(person.noShift||[]).includes(name))t=shiftYears(t);
   for(const [a,b] of ((person.sub||{})[name]||[]))t=t.split(a).join(b);
   return t}
+
+/*yb-gart*/
+window.__ybGStyle=window.__ybGStyle||'soft';
+function gardenArt(scr){
+  const gs=document.getElementById('gstyle');if(gs)gs.hidden=cur!=='GardenJourney';
+  const st=window.__ybGStyle;
+  if(cur!=='GardenJourney'){delete scr.dataset.gstyle;return}
+  if(!sr.querySelector('style[data-gart]')){const css=document.createElement('style');css.setAttribute('data-gart','1');
+    css.textContent='.scr[data-gstyle] [data-yb-gwscene],.scr[data-gstyle] .yb-gw-light{display:none!important}[data-yb-gart]{position:absolute;left:0;top:0;width:390px;height:530px;background-repeat:no-repeat;background-size:2409px 530px;transition:background-position .8s cubic-bezier(.45,.05,.2,1)}[data-yb-gart]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(250,247,240,0),#FAF7F0)}@media(prefers-reduced-motion:reduce){[data-yb-gart]{transition:none}}';
+    sr.appendChild(css)}
+  const root=scr.querySelector('[data-yb-garden]');if(!root)return;
+  let art=root.querySelector(':scope>[data-yb-gart]');
+  if(st==='drawn'){delete scr.dataset.gstyle;if(art)art.remove();return}
+  scr.dataset.gstyle=st;
+  const sc=root.querySelector('[data-yb-gwscene]');const m=sc&&/yb-gw-s(\d)/.exec(sc.getAttribute('class')||'');const c=m?+m[1]:0;
+  if(!art){art=document.createElement('div');art.setAttribute('data-yb-gart','1');art.setAttribute('aria-hidden','true');art.__keep=true;root.insertBefore(art,root.firstChild)}
+  const url='garden/'+st+'.jpg';if(art.dataset.u!==url){art.style.backgroundImage='url("'+url+'")';art.dataset.u=url}
+  art.style.backgroundPosition=(-(c*481.8+45.9)).toFixed(1)+'px 0';
+}
+document.getElementById('gstyle').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;window.__ybGStyle=b.dataset.g;
+  document.querySelectorAll('#gstyle button').forEach(x=>x.classList.toggle('pri',x===b));render()});
 function render(){
   const ae=sr.activeElement;let idx=-1,sel=null;
   if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)){idx=[...sr.querySelectorAll('input,textarea')].indexOf(ae);try{sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}}
@@ -173,6 +209,7 @@ function render(){
   scr.__b=cur;
   inject();
   try{tourDraw(scr)}catch(err){console.error(err)}
+  try{gardenArt(scr)}catch(err){console.error(err)}
   if(cur==='HowItWorks'&&G&&!ff&&!scr.querySelector('[data-yb-tourplay]')){const b=document.createElement('a');b.href='#';b.setAttribute('data-yb-tourplay','1');b.textContent='Show me around the app ›';b.style.cssText='display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px auto 0;font-family:Archivo,sans-serif;font-weight:700;font-size:15px;color:#2445FF;text-decoration:none';const na=[...scr.querySelectorAll('p,div,span')].find(e=>e.children.length===0&&/^No account needed/.test(e.textContent.trim()));if(na)na.insertAdjacentElement('afterend',b);else{b.style.cssText+=';position:absolute;left:0;right:0;bottom:120px;z-index:5';scr.appendChild(b)}}
   if(idx>=0){const el=[...sr.querySelectorAll('input,textarea')][idx];if(el){el.focus({preventScroll:true});try{sel&&el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
 }
@@ -318,7 +355,7 @@ function inject(){
   if(HOMES.includes(cur)&&G){
     scr.querySelectorAll('[data-yb=hopes],[data-yb=nudge]:not([data-yb-keep])').forEach(x=>x.remove());const keep=scr.querySelector('[data-yb-keep]');if(keep&&(!live||G.nudge||G.nudgeOff))keep.remove();
     const cards=[];
-    if(hopesN()||G.word)cards.push(`<a data-yb="hopes" href="MyHopes.dc.html" style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:8px 14px 8px 10px;text-decoration:none;color:#17142B">${PETAL}<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:16px">My ${G.year} hopes</span><span style="font-family:'Archivo',sans-serif;font-size:14px;color:#4A4560">${hopesSub()}</span></span><span style="color:#4A4560">${CHEV}</span></a>`);
+    if(hopesN()||G.word)cards.push(`<a data-yb="hopes" href="MyHopes.dc.html" style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:8px 14px 8px 10px;text-decoration:none;color:#17142B">${PETAL}<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:16px">My hopes</span><span style="font-family:'Archivo',sans-serif;font-size:14px;color:#4A4560">${hopesSub()}</span></span><span style="color:#4A4560">${CHEV}</span></a>`);
     if(live&&!G.nudge&&!G.nudgeOff&&!G.nudgeAsked&&ownSeeds().length>=3)cards.push(`<div data-yb="nudge" class="yb-pop" style="height:64px;box-sizing:border-box;display:flex;align-items:center;gap:4px;background:rgba(36,69,255,.07);border-radius:18px;padding:0 8px 0 20px"><span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B;white-space:nowrap">Nudge me each month?</span><span style="font-family:'Archivo',sans-serif;font-size:13px;color:#4A4560;white-space:nowrap">A gentle note on the 1st, 8pm</span></span><a href="#" data-yb="nudge-off" style="height:40px;display:flex;align-items:center;padding:0 12px;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B;text-decoration:none">Not now</a><a href="#" data-yb="nudge-yes" style="height:36px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:#2445FF;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;text-decoration:none">Yes</a></div>`);
     if(live&&!G.lastCopy&&!G.copyOff&&ownSeeds().length>=10&&!G.nudgeConfirm)cards.push(`<div data-yb="nudge" class="yb-pop" style="height:56px;box-sizing:border-box;display:flex;align-items:center;gap:4px;background:rgba(24,178,107,.09);border-radius:18px;padding:0 8px 0 20px"><span style="flex:1;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B;white-space:nowrap">Keep a copy of your year?</span><a href="#" data-yb="copy-off" style="height:44px;display:flex;align-items:center;padding:0 12px;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B;text-decoration:none">Not now</a><a href="#" data-yb="copy-yes" style="height:40px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:#2445FF;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;text-decoration:none">Save</a></div>`);
     if(live&&G.copyConfirm)cards.push(`<div data-yb="nudge" style="height:56px;box-sizing:border-box;display:flex;align-items:center;background:rgba(24,178,107,.09);border-radius:18px;padding:0 20px"><span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;color:#17142B">Copy saved. Find it in <a href="Backup.dc.html" style="color:#2445FF;text-decoration:none">Settings</a>.</span></div>`);
