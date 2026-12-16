@@ -5,12 +5,14 @@
 and a December night), the garden pieces as die-cut stickers with a white edge, white chips, sparkles,
 round button, Skip on every stop. Replaces BOTH the garden journey and the three cards (5 screens, not 8).
 Last stop: "Let's go" -> Name (by month). Idempotent (rewrites the board)."""
-import sys, json, math
+import sys, os, json, math
 sys.path.insert(0, '/mnt/project-files/yib-playground/gen')
 P = sys.argv[1].rstrip('/') + '/'
 _src = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'gardenwalk.py')).read(); _src = _src[:_src.index("html = _page(")]
 _ns = {}; _a = sys.argv; sys.argv = ['x', P]; exec(compile(_src, 'gardenwalk', 'exec'), _ns); sys.argv = _a
 globals().update({k: v for k, v in _ns.items() if not k.startswith('__')})
+import importlib.util as _iu
+_sp=_iu.spec_from_file_location('flowers', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'flowers.py'));FL=_iu.module_from_spec(_sp);_sp.loader.exec_module(FL)
 
 STK = ('<filter id="gcS" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius="3.2" result="d"></feMorphology>'
        '<feFlood flood-color="#fff"></feFlood><feComposite in2="d" operator="in" result="w"></feComposite>'
@@ -33,7 +35,7 @@ def HILL():
 o = 0
 haze = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" opacity="{op}" filter="url(#gcB)"></circle>' for x, y, r, c, op in
                ((60, 120, 44, '#fff', .55), (330, 110, 36, YEL, .5), (320, 360, 40, PINK, .3), (70, 380, 30, '#fff', .5)))
-S0 = (haze + stk(stem(195, GROUND - 4, 300, True) + pinflower(195, 236, [84, 62, 74, 46, 58, 70, 42, 76], None, 'yb-gw-turn', 10))
+S0 = (haze + stk(stem(195, GROUND - 4, 300, True) + FL.flower('star', 195, 236, [78]*8, FL.COLS8, cls='yb-gw-turn'))
       + spark(332, 300, 9, '#fff') + spark(52, 200, 7, '#fff'))
 # stop 1: write a few words, pick a petal (cobalt): one seed card, one big seed dropping in
 o = 390
@@ -45,26 +47,26 @@ S1 = (f'<path d="M{o+195} 286 C{o+186} 340 {o+204} 380 {o+196} {GROUND-30}" stro
       + spark(o + 340, 300, 12, YEL) + spark(o + 44, 330, 8, PINK))
 # stop 2: ten seconds, whenever you like (pink): flower filling, seeds flying in
 o = 780
-S2 = (stk(stem(o + 195, GROUND - 4, 300, True) + pinflower(o + 195, 250, [70, 52, 64, 40, 50, 62, 30, 66], 24, 'yb-gw-turn', 10))
+S2 = (stk(stem(o + 195, GROUND - 4, 300, True) + FL.flower('star', o + 195, 250, [66, 50, 60, 42, 54, 62, 36, 58], FL.COLS8, cls='yb-gw-turn', hw=21, coreR=13))
       + ''.join(f'<path d="M{o+a} {b} Q{o+c} {d} {o+e} {f}" stroke="#fff" stroke-opacity=".85" stroke-width="2.2" stroke-dasharray="1 8" stroke-linecap="round" fill="none"></path>' + stk(big(o + a, b, 10, col, 1.3))
                 for a, b, c, d, e, f, col in ((44, 382, 90, 300, 150, 262, YEL), (350, 396, 320, 330, 246, 276, SKY), (330, 130, 300, 170, 244, 212, '#fff')))
       + spark(o + 52, 120, 14, YEL) + spark(o + 348, 250, 9, '#fff'))
 # stop 3: December night: full bloom, dotted ring, two scores, a recap card
 o = 1170
-lens = [96, 70, 88, 54, 104, 78, 62, 92]
+lens = [98, 84, 92, 66, 100, 88, 80, 94]
 lights = ''.join(f'<circle cx="{o+x}" cy="{y}" r="3.4" fill="{YEL}"></circle><circle cx="{o+x}" cy="{y}" r="9" fill="{YEL}" opacity=".25"></circle>' for x, y in ((270, 396), (320, 388), (368, 378)))
 def score(x, y, n):
     return (f'<g transform="translate({x} {y})"><circle r="17" fill="#fff"></circle>'
             f'<text text-anchor="middle" dy="6.5" style="font-family:\'Instrument Serif\',serif;font-size:21px" fill="{INK}">{n}</text></g>')
 S3 = (f'<path d="M{o+200} 398 Q{o+290} 404 {o+380} 376" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" fill="none"></path>' + lights
       + f'<circle cx="{o+195}" cy="226" r="114" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 10"></circle>'
-      + stk(stem(o + 195, GROUND - 4, 330, True) + pinflower(o + 195, 226, lens, None, 'yb-gw-open', 11))
+      + stk(stem(o + 195, GROUND - 4, 330, True) + FL.flower('star', o + 195, 226, lens, FL.COLS8, cls='yb-gw-open', hw=24, coreR=15))
       + score(o + 232, 112, 8) + score(o + 262, 282, 4)
       + spark(o + 340, 70, 8, '#fff') + spark(o + 60, 120, 6, '#fff') + f'<circle cx="{o+330}" cy="130" r="16" fill="#fff" opacity=".9"></circle><circle cx="{o+338}" cy="124" r="14" fill="#2A2470"></circle>')
 # stop 4: garden (yellow-green-lilac) + a sealed hope packet
 o = 1560
 S4 = (stk(tulip(o + 36, 322, ORG) + daisy(o + 92, 278) + dots4(o + 146, 318, COB)
-      + stem(o + 204, GROUND - 2, 252, True) + pinflower(o + 204, 238, [48, 40, 45, 34, 50, 42, 37, 46], None, '', 8)
+      + stem(o + 204, GROUND - 2, 252, True) + FL.flower('star', o + 204, 238, [48]*8, FL.COLS8, hw=13, coreR=9)
       + lav(o + 262, 300)) + spark(o + 340, 120, 14, PINK) + spark(o + 40, 150, 10, COB))
 CHIP = "font-family:Archivo,sans-serif;font-size:14px;font-weight:700;border-radius:999px;padding:6px 11px;white-space:nowrap"
 def tag(x, y, t, c):
@@ -73,7 +75,7 @@ def tag(x, y, t, c):
 SEEDCARD = (f'<div style="position:absolute;left:{390+26}px;top:96px;width:338px;box-sizing:border-box;background:#fff;color:{INK};border-radius:24px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px rgba(23,20,43,.2)">'
             f'<span style="font-family:Archivo,sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;color:#4A4560">PLANT A SEED</span>'
             f'<span style="font-family:Archivo,sans-serif;font-weight:600;font-size:20px;display:flex;align-items:center">Kopi with Ma before work<span style="width:2px;height:22px;background:{COB};margin-left:2px"></span></span>'
-            f'<span style="display:flex;gap:6px;align-items:center"><span style="background:{CORAL};color:#fff;{CHIP}">Family</span><span style="background:rgba(23,20,43,.07);{CHIP}">Work</span><span style="background:rgba(23,20,43,.07);{CHIP}">Friends</span>'
+            f'<span style="display:flex;gap:6px;align-items:center"><span style="background:{ORG};color:#fff;{CHIP}">Family</span><span style="background:rgba(23,20,43,.07);{CHIP}">Work</span><span style="background:rgba(23,20,43,.07);{CHIP}">Friends</span>'
             f'<span style="flex:1"></span><span style="background:{INK};color:#fff;{CHIP};padding:8px 14px">Plant it</span></span></div>')
 RECAP = (f'<div style="position:absolute;left:{1170+12}px;top:352px;width:174px;box-sizing:border-box;transform:rotate(-3deg);background:#fff;color:{INK};border-radius:16px;padding:10px 12px;box-shadow:0 10px 24px rgba(0,0,0,.25)">'
          f'<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;color:#4A4560">HIGH OF THE YEAR</div>'
@@ -82,7 +84,7 @@ PACKET = (f'<div style="position:absolute;left:{1560+296}px;top:330px;width:70px
           f'<span style="position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,{PINK} 0 8px,#FF7A9A 8px 16px)"></span>'
           f"<span style=\"margin-top:12px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:24px;color:{INK}\">+1</span>"
           f'<span style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:.06em;color:#4A4560">SEALED</span></div>')
-CH = (tag(78, 120, 'Work', COB) + tag(262, 150, 'Family', CORAL) + tag(282, 270, 'Friends', SKY)
+CH = (tag(84, 118, 'Love', PINK) + tag(262, 150, 'Family', ORG) + tag(282, 270, 'Friends', SKY)
       + SEEDCARD + RECAP + PACKET)
 SCENE = (f'<svg viewBox="0 0 {W*N} 560" width="{W*N}" height="560" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible"><defs>{STK}</defs>'
          f'{HILL()}{S0}{S1}{S2}{S3}{S4}</svg>' + CH)
