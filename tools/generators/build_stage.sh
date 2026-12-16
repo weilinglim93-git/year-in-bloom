@@ -49,6 +49,9 @@ python3 seasonpass.py /root/stage/project
 python3 firstmin.py /root/stage/project
 python3 calmpass.py /root/stage/project
 python3 shapegroup.py /root/stage/project
+python3 seedfeel.py /root/stage/project
+python3 hopewhy.py /root/stage/project
+python3 musicpass.py /root/stage/project
 python3 readpass.py /root/stage/project
 python3 noscrollbar.py /root/stage/project
 python3 canvasadd.py /root/stage/project
